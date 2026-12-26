@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actions Audit | Find what your GitHub Actions bill is paying for</title>
+  <meta name="description" content="A fixed-price audit of your GitHub Actions bill. We read your workflow files and usage report and send a plain report with the expensive workflows and the exact fixes.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js" defer></script>
+  <script src="/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="#price">Price</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Find out what your GitHub Actions bill is paying for.</h1>
+      <p class="lede">Send us your workflow files and your usage report. You get a plain report with the minutes, the workflows that cost the most, and the exact changes that cut them. Fixed price, no call needed.</p>
+      <p class="cta-row">
+        <a class="button" href="#price">See the price</a>
+        <a class="button button-quiet" href="/sample/">Read a sample report</a>
+      </p>
+    </section>
+
+    <section class="wrap band" aria-labelledby="finds">
+      <h2 id="finds">What the audit looks for</h2>
+      <ul class="cards">
+        <li>
+          <h3>Runs that fire twice</h3>
+          <p>A workflow on both push and pull request, with no branch filter, runs every commit twice.</p>
+        </li>
+        <li>
+          <h3>Hosted macOS minutes</h3>
+          <p>macOS runners bill at about ten times Linux. We show which jobs need a Mac and which do not.</p>
+        </li>
+        <li>
+          <h3>Runs nobody needs</h3>
+          <p>Without a concurrency rule, a run for an old commit keeps going after a newer one starts.</p>
+        </li>
+        <li>
+          <h3>Jobs split too finely</h3>
+          <p>Each job bills its own rounded-up minute. Short jobs in a chain can often be one job.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><strong>You buy the audit.</strong> One fixed price, paid by card.</li>
+        <li><strong>You send two files.</strong> Your <code>.github/workflows</code> folder and the usage report from GitHub billing (Settings, Billing and licensing, Usage, Get usage report, 30 days, CSV). Reply to your Stripe receipt email with them, or write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>.</li>
+        <li><strong>You get the report within 5 business days.</strong> Every finding with the workflow it is in, the YAML change that fixes it, what the window cost by runner and by workflow, and the fixes ranked by estimated dollars saved.</li>
+      </ol>
+    </section>
+
+    <section class="wrap band" id="access" aria-labelledby="access-h">
+      <h2 id="access-h">What access we need</h2>
+      <p>None. The two files above are all we need for the audit, and we do not ask for any other source code.</p>
+      <ul class="facts">
+        <li>We never ask for an access token, a login or secrets. Please do not send one.</li>
+        <li>We delete the copies we keep of your files 30 days after we deliver your report, or 30 days after the Deep Dive if you ask for one. The <a href="/privacy/">privacy page</a> names the companies that process them for us.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="price" aria-labelledby="price-h">
+      <h2 id="price-h">Price</h2>
+      <div class="price-card">
+        <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+        <p class="launch" data-launch hidden>Launch offer: <strong>$390</strong> with the launch code, for a limited time.</p>
+        <div data-checkout="audit">
+          <p class="notice" data-checkout-off>Checkout is not open yet. This page is a preview.</p>
+          <p data-checkout-on hidden>
+            <a class="button" data-buy href="#price">Buy the audit</a>
+          </p>
+          <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        </div>
+        <p class="small">Delivered within 5 business days of receiving your files.</p>
+        <!-- REFUNDS -->
+        <p class="small" data-refunds>Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/terms/">Read the terms</a>.</p>
+        <!-- /REFUNDS -->
+        <p class="small">Minutes saved are estimates, with the method stated beside each figure. The report is not a savings guarantee.</p>
+      </div>
+      <!-- DEEP DIVE -->
+      <!-- /DEEP DIVE -->
+    </section>
+
+    <section class="wrap band" aria-labelledby="who-h">
+      <h2 id="who-h">Who it is for</h2>
+      <ul class="cards">
+        <li>
+          <h3>A surprise bill</h3>
+          <p>You run a small software business, and GitHub just charged your account for minutes, or your jobs stopped at the limit.</p>
+        </li>
+        <li>
+          <h3>Workflows you inherited</h3>
+          <p>You run engineering at a small studio and nobody remembers why the CI does what it does.</p>
+        </li>
+        <li>
+          <h3>Many client repos</h3>
+          <p>You run an agency, and every client's pipeline was copied from the last one.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <h3>Do you guarantee a lower bill?</h3>
+      <div data-faq-guarantee>
+          <!-- FINDINGS GUARANTEE -->
+          <p>No. The report shows estimated minutes saved, with the method beside each figure, and it is not a savings guarantee.</p>
+          <!-- /FINDINGS GUARANTEE -->
+      </div>
+      <!-- CLEAN RESULT -->
+      <h3>What if the audit finds nothing?</h3>
+      <p>A clean result is a delivered audit, so there is no refund for it. You do get a free Deep Dive on the same repository if you ask within 30 days of delivery. It covers:</p>
+      <ul class="facts">
+        <li>Up to 90 days of usage instead of 30</li>
+        <li>Install steps with no cache, and cache keys that change on every run</li>
+        <li>Matrix entries and path filters that repeat work</li>
+        <li>How often each scheduled workflow is set to run</li>
+        <li>Artifact retention settings that add storage charges</li>
+        <li>Runner size: how much sooner a larger runner would have to finish to cost less</li>
+      </ul>
+      <p>It works from your workflow folder and usage reports only, and we deliver it within 5 business days of receiving them. GitHub's detailed usage report covers 31 days at most, so for the longer window we ask you for two more reports, one for each earlier month. The <a href="/terms/">terms</a> have the details.</p>
+      <!-- /CLEAN RESULT -->
+      <!-- DELIVERY AND REFUNDS -->
+      <h3>How long does it take?</h3>
+      <p>We deliver the report within 5 business days of receiving complete files. If we need anything else, we ask once, by email, within 1 business day.</p>
+      <h3>Can I get my money back?</h3>
+      <p>Yes, in full, if you cancel before we deliver, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you are able to provide. The <a href="/terms/">terms</a> have the details.</p>
+      <!-- /DELIVERY AND REFUNDS -->
+      <h3>Do you change my workflows for me?</h3>
+      <p>No. The audit is findings only. You get the exact change for each finding and decide what to apply.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of service | Actions Audit</title>
+  <meta name="description" content="Terms of service for the Actions Audit, a fixed-price review of your GitHub Actions workflows and usage by MC AI Studio LLC.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Terms of service</h1>
+    <p>These terms are between MC AI Studio LLC, a New York limited liability company, 442 Lorimer St PMB 283, Brooklyn, NY 11206 ("we"), and the business buying the audit ("you"). They are for business customers only, and you confirm you are buying for a business. You accept them by checking the box at checkout.</p>
+
+    <h2>1. What you get</h2>
+    <p>We review your GitHub Actions workflows and usage data and deliver a written report within 5 business days of receiving complete intake materials. The report covers patterns that increase billed minutes (for example duplicate triggers, runs that do not cancel, hosted macOS) and the recommended changes. The audit is findings only. We do not change your code, open pull requests, host runners, or manage your account. You decide whether to implement anything, and you do the implementing.</p>
+    <p><strong>Deep Dive.</strong> A Deep Dive is a free second review of the same repository, for an audit that finds nothing (section 3). It goes further than the audit, and it covers:</p>
+    <ul>
+      <li>A longer usage window: up to 90 days of usage instead of 30, so a busy week does not hide the pattern.</li>
+      <li>Caching: install steps with no cache, and cache keys that change on every run so the cache can never be reused.</li>
+      <li>Matrix and path filters: matrix entries that repeat work, and workflows that run on changes they do not need to see.</li>
+      <li>Scheduled runs: how often each scheduled workflow is set to run, and where a less frequent schedule or a check that skips unchanged code would cut runs.</li>
+      <li>Storage: artifact retention settings that add storage charges, beside the storage cost in your usage report.</li>
+      <li>Runner size: how much sooner a larger runner would have to finish to cost less overall. Larger runners have higher per-minute rates, and on some GitHub plans (currently Team and Enterprise Cloud) their cost can draw from the plan's included compute usage, so we show the cost both ways.</li>
+    </ul>
+    <p>A Deep Dive uses the same two kinds of file as the audit (section 5) and nothing else. GitHub's detailed usage report covers 31 days at most, so for the longer window we ask you for two more reports, one for each earlier month. If you send only the one you have, we work from that. It is findings only, and we deliver it within 5 business days of receiving those materials.</p>
+
+    <h2>2. Price</h2>
+    <p>The list price is $590 per repository audit. A launch discount may apply where offered at checkout. Payment is in full at checkout through Stripe, in US dollars. Prices exclude any taxes we are required to collect.</p>
+
+    <h2>3. Delivery, cancellation and refunds</h2>
+    <ul>
+      <li><strong>Delivery:</strong> we deliver your report within 5 business days of receiving complete intake materials. If we need anything else, we will ask once, by email, within 1 business day.</li>
+      <li><strong>Cancel before delivery:</strong> you may cancel for a full refund any time before we deliver.</li>
+      <li><strong>Late delivery:</strong> if we have not delivered within 10 business days of complete intake, you may ask for a full refund, and you keep the report if it arrives later.</li>
+      <li><strong>Audit cannot be run:</strong> if we cannot run the audit with the materials you are able to provide, for example because no usage data is available for the repository, we will refund in full.</li>
+      <li><strong>A clean result is a delivered audit:</strong> if your report finds no recommended change, the audit has been delivered and no refund is due. Instead, we will run a Deep Dive on the same repository at no charge if you ask within 30 days of delivery. The Deep Dive is described in section 1. A Deep Dive that also finds nothing is a delivered Deep Dive.</li>
+      <li><strong>Only refunds:</strong> these are the only refunds available, except where the law requires otherwise. No refund depends on whether you implement anything.</li>
+      <li><strong>How to ask:</strong> email <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>. Refunds go back to your original payment method through Stripe.</li>
+    </ul>
+    <p>The Deep Dive is free, so the refund rules in this section apply to the audit only.</p>
+
+    <h2>4. No guarantee of results</h2>
+    <p>Estimated savings are estimates based on past usage and published rates. We do not guarantee any reduction in your actual bill. Actual results depend on your future usage, GitHub's pricing and billing changes, and whether and how you implement the recommendations.</p>
+
+    <h2>5. Your data and access</h2>
+    <ul>
+      <li><strong>What you send:</strong> two files, your <code>.github/workflows</code> folder and GitHub's usage report CSV. Reply to your Stripe receipt email with them, or write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>. For a Deep Dive, we also ask for up to two earlier usage reports (section 1).</li>
+      <li><strong>What not to send:</strong> access tokens, passwords, secrets, job logs, or any source code other than your workflow files. We do not need any of them. If you send one, we delete our copy and tell you.</li>
+      <li><strong>Deletion:</strong> we delete the copies we keep of your files 30 days after we deliver your audit report, or 30 days after we deliver the Deep Dive if you ask for one. We keep a log of the deletion date. This covers our own copies. Each subprocessor handles what it receives under its own terms, linked in the notice below.</li>
+      <li><strong>Processing:</strong> we process your data using the subprocessors listed in our <a href="/privacy/#subprocessors">privacy notice</a>.</li>
+    </ul>
+    <p>Short version: your workflow files and usage report, no account access, no secrets, no other source code. We delete the copies we keep on the dates above.</p>
+
+    <h2>6. Your authority</h2>
+    <p>You confirm that you are authorized to share the files and data you send, including any needed approval from your organization.</p>
+
+    <h2>7. Who we do not serve</h2>
+    <p>We do not accept engagements from banks, fintechs, trading platforms, payments companies or market-data vendors. If we find that you are in one of these sectors, we will cancel and refund in full. We run a conflict check before each engagement and may decline any order with a full refund.</p>
+
+    <h2>8. Confidentiality</h2>
+    <p>We keep your files, data and report confidential and use them only to perform the audit and any Deep Dive. We share them only with the subprocessors listed in our <a href="/privacy/#subprocessors">privacy notice</a>, or where the law requires it. We will not publish your repository names, usernames or results. Any sample or case study we publish uses only our own repositories, or redacted and anonymized material with your written permission.</p>
+
+    <h2>9. Limitation of liability</h2>
+    <p>To the maximum extent the law allows, our total liability for anything relating to the audit is limited to the fee you paid. Neither party is liable for indirect, incidental, special or consequential damages, or for lost profits. The report is provided "as is", without warranties except those stated here.</p>
+
+    <h2>10. Independence</h2>
+    <p>We are an independent service, not affiliated with or endorsed by GitHub or Microsoft. We are not affiliated with any employer of our members.</p>
+
+    <h2>11. Governing law</h2>
+    <p>These terms are governed by the laws of New York, without regard to conflict-of-laws rules. Disputes go to the state or federal courts in Kings County, New York, except that either party may bring a claim in small claims court if it qualifies.</p>
+
+    <h2>12. Changes</h2>
+    <p>We may update these terms for future orders. The terms you accepted at checkout govern your order.</p>
+
+    <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

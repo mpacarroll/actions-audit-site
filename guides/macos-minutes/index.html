@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why GitHub Actions bills macOS at ten times Linux | Actions Audit</title>
+  <meta name="description" content="A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Why GitHub Actions bills macOS at ten times Linux</h1>
+    <p class="notice" data-guide-draft><strong>Draft guide.</strong> Not published yet.</p>
+    <p>If your GitHub Actions bill jumped after you added an iOS build, the macOS runner is almost always the reason. A minute on a standard hosted macOS runner costs about ten times a minute on a standard Linux runner, and every minute is paid for out of the same allowance.</p>
+
+    <h2>How GitHub charges for minutes</h2>
+    <p>Each GitHub-hosted runner has its own price per minute. The minutes your plan includes are now a dollar amount, and each minute is taken out of it at its runner's rate. At GitHub's list prices when we checked (November 2026):</p>
+    <ul>
+      <li>Linux, 2 cores: $0.006 a minute.</li>
+      <li>Windows, 2 cores: $0.010 a minute.</li>
+      <li>macOS, 3 or 4 cores: $0.062 a minute.</li>
+    </ul>
+    <p>Each job is also rounded up to a whole minute. A 30 minute iOS build costs about $1.86 on hosted macOS, against $0.18 for 30 minutes on Linux. GitHub Free includes $12 of usage a month, so six of those builds use almost all of it. GitHub Pro and Team include $18. GitHub's <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> has the current rates, and its <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing page</a> has what each plan includes.</p>
+
+    <h2>How to spot it in your usage report</h2>
+    <ul>
+      <li>Download the report: in your billing settings, open the usage page and choose Get usage report. GitHub emails you a link.</li>
+      <li>Look at the <code>sku</code> column. Rows that say <code>Compute - MACOS</code> are the macOS minutes.</li>
+      <li>Add up <code>net_amount</code> for those rows and compare it to the total. In many repositories with one iOS job, macOS is most of the bill while being a small share of the minutes.</li>
+      <li>The <code>workflow_path</code> column tells you which file each row came from.</li>
+    </ul>
+
+    <h2>Which jobs need a Mac</h2>
+    <p>Only steps that use Apple's tools need macOS: <code>xcodebuild</code>, code signing, the iOS simulator, and uploads to App Store Connect. Everything else in a typical mobile workflow runs on Linux:</p>
+    <ul>
+      <li>Installing dependencies, linting and type checks.</li>
+      <li>JavaScript or TypeScript unit tests.</li>
+      <li>Android builds.</li>
+      <li>Generating native projects, for example <code>npx expo prebuild</code>, when nothing after it needs Xcode in the same job.</li>
+    </ul>
+
+    <h2>The fixes, from cheapest to most work</h2>
+    <ol>
+      <li><strong>Move the Linux work out of the macOS job.</strong> Run tests and lint in a Linux job, and start the macOS job only after they pass, with <code>needs:</code>.</li>
+      <li><strong>Run the Mac job less often.</strong> Build iOS on pushes to <code>main</code> or on a label, not on every pull request update:
+    <pre><code>on:
+  push:
+    branches: [main]</code></pre></li>
+      <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build when a new commit arrives:
+    <pre><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true</code></pre></li>
+      <li><strong>Run the job on a Mac you already own.</strong> A self-hosted runner on your own Mac does not use hosted minutes:
+    <pre><code>runs-on: [self-hosted, macOS]</code></pre>
+      Keep it on private repositories only, because a self-hosted runner runs whatever code a workflow gives it.</li>
+    </ol>
+
+    <h2>What the audit does with this</h2>
+    <p>The audit finds every hosted macOS job across your workflows, shows what it cost in your report window by runner and by workflow, and ranks the fixes by the minutes each one is estimated to save.</p>
+
+    <p class="cta-row">
+      <a class="button" href="/sample/">Read a sample report</a>
+      <a class="button button-quiet" href="/#price">See the price</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

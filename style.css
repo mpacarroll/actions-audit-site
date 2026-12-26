@@ -1,0 +1,80 @@
+/* Studio navy #1F2A44, Otto's pick for this product on hq#1456 (2026-11-27). It sits
+   in the dark blue stream with MC AI Studio (hq notes/stream-colors.md). */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #475066;
+  --line: #858c9b;
+  --accent: #1f2a44;
+  --accent-ink: #ffffff;
+  --code-bg: #eaedf2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121722;
+    --surface: #1b2232;
+    --ink: #eceff4;
+    --muted: #b8c0d0;
+    --line: #6b7488;
+    --accent: #d5dcea;
+    --accent-ink: #1f2a44;
+    --code-bg: #263048;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+.brand { font-weight: 700; text-decoration: none; font-size: 1.125rem; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+nav a { display: inline-block; padding: 10px 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 0 0 16px; }
+h3 { font-size: 1.0625rem; margin: 0 0 6px; }
+.hero { padding-top: 56px; padding-bottom: 40px; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 42rem; }
+section { padding-top: 32px; padding-bottom: 32px; }
+.band { border-top: 1px solid var(--line); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.button {
+  display: inline-block; min-height: 44px; padding: 10px 20px; border-radius: 6px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+  border: 2px solid var(--accent);
+}
+.button-quiet { background: transparent; color: var(--ink); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.cards p { margin: 0; color: var(--muted); }
+.steps li, .facts li { margin-bottom: 8px; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.95em; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { padding: 0; background: none; }
+.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; max-width: 34rem; }
+.price-card + .price-card { margin-top: 16px; }
+.price-card-top h3 { margin-top: 0; }
+.price { margin: 0 0 8px; }
+.amount { font-size: 2.4rem; font-weight: 700; }
+.unit { color: var(--muted); }
+.notice { border-left: 4px solid var(--line); padding: 4px 12px; color: var(--muted); }
+.small { font-size: 0.95rem; color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0; font-size: 0.95rem; color: var(--muted); }
+.report { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 16px; margin-bottom: 24px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.legal h2 { font-size: 1.25rem; margin-top: 28px; }
+.legal { max-width: 46rem; }

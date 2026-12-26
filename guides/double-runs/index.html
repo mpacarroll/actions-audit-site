@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop GitHub Actions from running every commit twice | Actions Audit</title>
+  <meta name="description" content="A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Stop GitHub Actions from running every commit twice</h1>
+    <p class="notice" data-guide-draft><strong>Draft guide.</strong> Not published yet.</p>
+    <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the runs you expected, the cause is usually one line at the top of a workflow file.</p>
+
+    <h2>The pattern</h2>
+    <p>A workflow that starts like this runs on every push to any branch, and again for every push to a branch with an open pull request:</p>
+    <pre><code>on:
+  push:
+  pull_request:</code></pre>
+    <p>When you push a commit to a branch that has a pull request open, GitHub starts two runs: one for the push event and one for the pull request event. They test the same code. You are billed for both.</p>
+
+    <h2>How to spot it</h2>
+    <ul>
+      <li>On a pull request, the checks list shows each job twice, once marked "push" and once marked "pull_request".</li>
+      <li>In the Actions tab, filter by a branch with an open pull request. Each commit has two runs of the same workflow.</li>
+      <li>In your billing usage report, the workflow's run count is close to double the number of commits pushed.</li>
+    </ul>
+
+    <h2>The fix</h2>
+    <p>Keep pull request runs for every branch, and limit push runs to the branch you merge into:</p>
+    <pre><code>on:
+  push:
+    branches: [main]
+  pull_request:</code></pre>
+    <p>Feature branches now run once, through the pull request. A merge to <code>main</code> still runs once, through the push.</p>
+
+    <h2>While you are in the file</h2>
+    <p>Add a concurrency rule, so a run for an old commit stops when a newer commit starts:</p>
+    <pre><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true</code></pre>
+    <p>Without it, pushing three quick fixes to a pull request runs the whole workflow three times to the end.</p>
+
+    <h2>Check every workflow, not just one</h2>
+    <p>Each file in <code>.github/workflows</code> has its own trigger. A repository often has the fix in its main CI file and the old pattern in a lint, test or build file copied from somewhere else.</p>
+
+    <h2>What the audit does with this</h2>
+    <p>The audit checks every workflow for this pattern, along with hosted macOS jobs, missing concurrency rules and jobs split into many short billed minutes. Each finding comes with the exact change and the minutes it is estimated to save, from your own usage report.</p>
+    <p class="cta-row">
+      <a class="button" href="/sample/">Read a sample report</a>
+      <a class="button button-quiet" href="/#price">See the price</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

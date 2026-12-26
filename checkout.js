@@ -1,0 +1,65 @@
+// Checkout flag for Actions Audit (hq#1456, hq#2535). Off in production.
+// test: config says "test", or the host is a Cloudflare Pages preview. Opens only
+//       Stripe test-mode links.
+// live: only when config says "live". Opens only live links, on every host, and
+//       never falls back to a test link.
+// Two plans share the flag: the audit (with the launch code) and the Deep Dive
+// (never with the launch code). The code, and every [data-launch] line on the page,
+// need launchOffer: true as well. A plan with no link for the mode stays closed.
+(function (root) {
+  "use strict";
+
+  var TEST_LINK = /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/;
+  // A test link has an underscore after "test", so it can never match this one.
+  var LIVE_LINK = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/;
+  var LINKS = {
+    test: { audit: "testPaymentLink", "deep-dive": "deepDiveTestPaymentLink" },
+    live: { audit: "livePaymentLink", "deep-dive": "deepDiveLivePaymentLink" }
+  };
+
+  function decide(config, hostname, plan) {
+    var cfg = config || {};
+    var which = plan || "audit";
+    // A branch or commit preview has a label in front of the project's own
+    // pages.dev name. The bare <project>.pages.dev is production and stays off.
+    var preview = /^[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev$/i.test(hostname || "");
+    var mode = cfg.checkout === "live" ? "live" : (cfg.checkout === "test" || preview) ? "test" : "";
+    if (!Object.prototype.hasOwnProperty.call(LINKS.test, which)) return { state: "off", reason: "unknown plan" };
+    if (!mode) return { state: "off" };
+    var key = LINKS[mode][which];
+    var link = typeof cfg[key] === "string" ? cfg[key] : "";
+    if (!(mode === "live" ? LIVE_LINK : TEST_LINK).test(link)) return { state: "off", reason: "no " + mode + " link" };
+    var href = link;
+    if (which === "audit" && cfg.launchOffer === true && cfg.launchCode && /^[A-Z0-9]{3,20}$/.test(cfg.launchCode)) {
+      href += "?prefilled_promo_code=" + encodeURIComponent(cfg.launchCode);
+    }
+    return { state: mode, href: href };
+  }
+
+  function applyBox(box, result) {
+    var on = result.state === "test" || result.state === "live";
+    box.querySelector("[data-checkout-off]").hidden = on;
+    box.querySelector("[data-checkout-on]").hidden = !on;
+    box.querySelector("[data-checkout-test]").hidden = result.state !== "test";
+    if (on) box.querySelector("[data-buy]").setAttribute("href", result.href);
+  }
+
+  function apply(doc, config, hostname) {
+    var boxes = doc.querySelectorAll("[data-checkout]");
+    for (var i = 0; i < boxes.length; i++) {
+      applyBox(boxes[i], decide(config, hostname, boxes[i].getAttribute("data-checkout") || "audit"));
+    }
+    var offer = Boolean(config && config.launchOffer === true);
+    var lines = doc.querySelectorAll("[data-launch]");
+    for (var j = 0; j < lines.length; j++) lines[j].hidden = !offer;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { decide: decide, apply: apply };
+  }
+  if (root && root.document) {
+    var run = function () { apply(root.document, root.AUDIT_CONFIG, root.location.hostname); };
+    if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", run);
+    else run();
+  }
+})(typeof window !== "undefined" ? window : null);
