@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stop GitHub Actions from running every commit twice | Actions Audit</title>
   <meta name="description" content="A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.">
-  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/double-runs/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stop GitHub Actions from running every commit twice">
+  <meta property="og:description" content="A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/double-runs/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Stop GitHub Actions from running every commit twice","description":"A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/double-runs/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,12 +25,13 @@
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
         <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Stop GitHub Actions from running every commit twice</h1>
-    <p class="notice" data-guide-draft><strong>Draft guide.</strong> Not published yet.</p>
     <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the runs you expected, the cause is usually one line at the top of a workflow file.</p>
 
     <h2>The pattern</h2>
@@ -58,12 +66,25 @@
     <h2>Check every workflow, not just one</h2>
     <p>Each file in <code>.github/workflows</code> has its own trigger. A repository often has the fix in its main CI file and the old pattern in a lint, test or build file copied from somewhere else.</p>
 
-    <h2>What the audit does with this</h2>
-    <p>The audit checks every workflow for this pattern, along with hosted macOS jobs, missing concurrency rules and jobs split into many short billed minutes. Each finding comes with the exact change and the minutes it is estimated to save, from your own usage report.</p>
-    <p class="cta-row">
-      <a class="button" href="/actions-audit-site/sample/">Read a sample report</a>
-      <a class="button button-quiet" href="/actions-audit-site/#price">See the price</a>
-    </p>
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions minutes used up: what to do today | Actions Audit</title>
+  <meta name="description" content="Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions minutes used up: what to do today">
+  <meta property="og:description" content="Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions minutes used up: what to do today","description":"Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions minutes used up: what to do today</h1>
+<p>Your plan includes a monthly amount of Actions usage. When it runs out, one of two things happens: extra usage is billed to your account, or jobs stop because a budget or a missing payment method blocks it.</p>
+<h2>How much you had</h2>
+<p>GitHub counts the included amount in dollars, and each minute is taken out of it at the runner's price. When we checked (December 2026), GitHub Free included $12 a month, Pro and Team $18, and Enterprise Cloud $300.</p>
+<p>That goes a long way on Linux and not far on macOS. Twelve dollars is about 2,000 minutes on a standard Linux runner, or about 193 minutes on a standard macOS one. The amount resets at the start of each billing cycle.</p>
+<h2>Get moving again today</h2>
+<ul><li><strong>Look at the budget first.</strong> In billing settings, open Budgets and alerts. If the Actions budget is set to stop usage at its limit, raise the limit or wait for the next cycle.</li><li><strong>Stop what you do not need.</strong> Disable scheduled workflows and any iOS build that runs on every push. In the Actions tab, open the workflow and choose Disable workflow.</li><li><strong>Cancel what is running.</strong> Old runs on old commits still use minutes.</li><li><strong>Use a machine you own.</strong> Self-hosted runners do not draw from the included amount. On a private repository, one Linux box or a spare Mac can take the job today:<p>jobs:</p><pre><code>build:
+  runs-on: [self-hosted, linux]</code></pre></li><li><strong>Skip a run by hand.</strong> Put <code>[skip ci]</code> in the commit message for a change that needs no build. It works for the push and pull request events only. If a check is required on the pull request, the merge stays blocked until a commit runs it.</li></ul>
+<h2>Stop it happening next month</h2>
+<ul><li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> and find the workflow that used the most.</li><li>Cancel superseded runs with a <a href="/actions-audit-site/guides/concurrency/">concurrency rule</a>.</li><li>Limit push runs to your main branch, so a pull request does not <a href="/actions-audit-site/guides/double-runs/">run everything twice</a>.</li><li>Turn on the included usage alerts. GitHub emails you at 90% and at 100%.</li></ul>
+<h2>One thing not to do</h2>
+<p>Do not make a private repository public to get free minutes, unless you meant to publish the code. Standard runners are free there, but so is everybody's view of your source and its history.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

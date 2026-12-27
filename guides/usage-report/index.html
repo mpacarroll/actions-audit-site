@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Read your GitHub Actions usage report in five minutes | Actions Audit</title>
   <meta name="description" content="Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.">
-  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/usage-report/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Read your GitHub Actions usage report in five minutes">
+  <meta property="og:description" content="Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/usage-report/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Read your GitHub Actions usage report in five minutes","description":"Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/usage-report/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,12 +25,13 @@
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
         <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Read your GitHub Actions usage report in five minutes</h1>
-    <p class="notice" data-guide-draft><strong>Draft guide.</strong> Not published yet.</p>
     <p>GitHub's usage report is a CSV with one row per day, per product, per workflow. It answers the question every surprise bill raises: which workflow, on which runner, used the minutes. Here is how to read it with nothing but a spreadsheet.</p>
 
     <h2>Minute 1: download it</h2>
@@ -54,12 +62,25 @@
     <h2>What the report cannot tell you</h2>
     <p>The usage report shows minutes per workflow per day, not per job or per step. To see which job inside a workflow is slow, you need the run and job timing in the Actions tab or from the API. The workflow files tell you why a workflow runs as often as it does.</p>
 
-    <h2>What the audit does with this</h2>
-    <p>The audit reads this same CSV with your <code>.github/workflows</code> files, totals the window by runner and by workflow, and ties each costly workflow to the line in its file that causes it, with the exact change.</p>
-    <p class="cta-row">
-      <a class="button" href="/actions-audit-site/sample/">Read a sample report</a>
-      <a class="button button-quiet" href="/actions-audit-site/#price">See the price</a>
-    </p>
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+      <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">

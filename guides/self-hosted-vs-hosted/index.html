@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosted vs GitHub-hosted runners: what each costs | Actions Audit</title>
+  <meta name="description" content="Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Self-hosted vs GitHub-hosted runners: what each costs">
+  <meta property="og:description" content="Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted vs GitHub-hosted runners: what each costs","description":"Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Self-hosted vs GitHub-hosted runners: what each costs</h1>
+<p>GitHub does not charge for minutes on a runner you host yourself. You pay in other ways: the machine, the power, the updates, and the morning it is offline. The question is which jobs are worth that.</p>
+<h2>The sum to do</h2>
+<p>Take the minutes one job uses in a month and multiply by the runner's price. When we checked (December 2026), the standard rates were:</p>
+<ul><li>Linux, 2 cores: $0.006 a minute</li><li>Windows, 2 cores: $0.010 a minute</li><li>macOS, 3 or 4 cores: $0.062 a minute</li></ul>
+<p>A job that uses 1,000 minutes a month costs about $6 on Linux and about $62 on macOS. Nobody should look after a server to save six dollars. A Mac that is already on a desk is a different matter.</p>
+<h2>How to check it in your repository</h2>
+<ul><li>Search your workflow files for <code>runs-on:</code> and list every job with its runner.</li><li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> and total the minutes by <code>sku</code> and by <code>workflow_path</code>.</li><li>Mark the jobs that run on macOS or on larger runners. Those are the only ones likely to pay for the trouble.</li></ul>
+<h2>Moving one job</h2>
+<p>Register the runner in the repository's settings, under Actions, then Runners. Then change one line:</p>
+<pre><code>jobs:
+  ios:
+    runs-on: [self-hosted, macOS]</code></pre>
+<p>Move one job, watch it for a week, then decide about the next.</p>
+<h2>What changes when you host</h2>
+<ul><li><strong>Nothing is cleaned up for you.</strong> A hosted runner starts from a clean image each time. Yours keeps files from the last job, so clean the workspace at the start.</li><li><strong>Jobs wait for the machine.</strong> If the runner is offline, the job stays queued, and it fails after 24 hours.</li><li><strong>It runs one job at a time.</strong> Four pull requests at once means a queue.</li><li><strong>You update it.</strong> Xcode, the system and the tools are yours to keep current.</li></ul>
+<h2>The safety rule</h2>
+<p>Use self-hosted runners on private repositories only. A runner executes whatever a workflow tells it to, and on a public repository a stranger's pull request can change what that is.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

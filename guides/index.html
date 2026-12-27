@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides to a smaller GitHub Actions bill | Actions Audit</title>
+  <meta name="description" content="Plain guides to GitHub Actions costs: find the workflow behind the bill, fix double runs, cache, cancel old runs and set a budget.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guides to a smaller GitHub Actions bill">
+  <meta property="og:description" content="Plain guides to GitHub Actions costs: find the workflow behind the bill, fix double runs, cache, cancel old runs and set a budget.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/">
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/" aria-current="page">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Guides to a smaller GitHub Actions bill</h1>
+    <p class="lede">Each one says how to check your own repository and gives the change to make.</p>
+    <ul class="guide-list">
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a><br><span class="small">A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.</span></li>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a><br><span class="small">Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.</span></li>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a><br><span class="small">Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.</span></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a><br><span class="small">A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.</span></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a><br><span class="small">Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.</span></li>
+      <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a><br><span class="small">A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.</span></li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a><br><span class="small">Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.</span></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a><br><span class="small">A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.</span></li>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a><br><span class="small">Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.</span></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a><br><span class="small">GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.</span></li>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a><br><span class="small">How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.</span></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

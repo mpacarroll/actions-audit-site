@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set a GitHub Actions budget before the next bill | Actions Audit</title>
+  <meta name="description" content="How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Set a GitHub Actions budget before the next bill">
+  <meta property="og:description" content="How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Set a GitHub Actions budget before the next bill","description":"How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Set a GitHub Actions budget before the next bill</h1>
+<p>GitHub used to call this a spending limit. It is now a budget, and the difference matters: a budget can warn you, or it can stop usage, and it does only what you ticked.</p>
+<h2>How to check what you have now</h2>
+<ul><li>For your own account, open Settings, then Billing and licensing, then Budgets and alerts. For an organization, use the organization's settings. You need to be an owner or a billing manager.</li><li>Look for a budget on the Actions product. Note the amount.</li><li>Open it and see whether <strong>Stop usage when budget limit is reached</strong> is selected. If it is not, GitHub emails you and the spending goes on.</li></ul>
+<h2>Set one up</h2>
+<ul><li>Choose New budget, then a product-level budget, then Actions.</li><li>Pick the scope: the whole account, or one repository.</li><li>Enter the amount. This is for use beyond what your plan includes, so a small team can start low.</li><li>Decide about the stop checkbox. See below.</li><li>Select the threshold alerts. They come at 75%, 90% and 100%.</li><li>On the same page, turn on the included usage alerts. They come at 90% and 100% of what your plan includes, before you spend anything.</li></ul>
+<h2>Should it stop, or only warn?</h2>
+<p><strong>Stop</strong> protects you from a runaway workflow. It also means nobody can ship a fix when the limit is hit, and that tends to happen on a busy day.</p>
+<p><strong>Warn</strong> keeps builds running, and relies on somebody reading the email.</p>
+<p>A fair middle: a stop budget well above a normal month, with the alerts on, going to someone who will act.</p>
+<h2>Two traps</h2>
+<ul><li><strong>A new budget starts from today.</strong> It does not count what you used earlier in the month, so the first bill can still go over.</li><li><strong>Budgets overlap.</strong> If a budget on Actions and a budget on one runner type both apply, whichever runs out first stops the jobs. GitHub recommends not doubling them up.</li></ul>
+<h2>A budget does not lower the bill</h2>
+<p>It caps it. If you reach the limit every month, the next step is finding <a href="/actions-audit-site/guides/bill-too-high/">which workflow is using it</a>.</p>
+<p>One quick guard belongs in the workflow file. A stuck job can run for hours before GitHub ends it, so give each job a limit of its own:</p>
+<pre><code>jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15</code></pre>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
