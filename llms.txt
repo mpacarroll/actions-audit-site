@@ -1,0 +1,33 @@
+# Actions Audit
+
+> A fixed-price audit of one repository's GitHub Actions bill. $590, paid once. Within 5 business days you get a written report: what each workflow costs, what causes it, the exact YAML change for each fix, and an estimate of the dollars saved.
+
+Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files, the workflow folder and the usage report. There is no account access and no login. Savings are estimates, not a guarantee. On a bill under about $100 a month, the free guides are the better deal. Prices in the guides were read in GitHub's documentation on 2026-12-27, and GitHub changes them.
+
+## The service
+
+- [What you get and the price](https://mpacarroll.github.io/actions-audit-site/): how it works, price, refunds and contact
+- [Sample report](https://mpacarroll.github.io/actions-audit-site/sample/): a full report made from synthetic files
+- [Terms](https://mpacarroll.github.io/actions-audit-site/terms/): the full terms
+
+## Tools and answers
+
+- [GitHub Actions cost calculator](https://mpacarroll.github.io/actions-audit-site/calculator/): Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.
+- [Short answers](https://mpacarroll.github.io/actions-audit-site/answers/): 25 common questions about GitHub Actions costs
+
+## Guides
+
+- [GitHub Actions bill too high? Find the cause first](https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/): A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.
+- [GitHub Actions minutes used up: what to do today](https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/): Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.
+- [Read your GitHub Actions usage report in five minutes](https://mpacarroll.github.io/actions-audit-site/guides/usage-report/): Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.
+- [Why GitHub Actions bills macOS at ten times Linux](https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/): A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.
+- [Self-hosted vs GitHub-hosted runners: what each costs](https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/): Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.
+- [Stop GitHub Actions from running every commit twice](https://mpacarroll.github.io/actions-audit-site/guides/double-runs/): A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.
+- [Cancel old GitHub Actions runs with concurrency](https://mpacarroll.github.io/actions-audit-site/guides/concurrency/): Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.
+- [Skip GitHub Actions runs that do not need to happen](https://mpacarroll.github.io/actions-audit-site/guides/path-filters/): A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.
+- [Cache dependencies in GitHub Actions to cut minutes](https://mpacarroll.github.io/actions-audit-site/guides/caching/): Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.
+- [Why short GitHub Actions jobs cost a full minute each](https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/): GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.
+- [Set a GitHub Actions budget before the next bill](https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/): How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.
+- [GitHub Actions cost calculator, explained](https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/): How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.
+- [CI cost audit checklist for GitHub Actions](https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/): A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.
+- [Actions Audit or do it yourself? How to decide](https://mpacarroll.github.io/actions-audit-site/guides/audit-or-do-it-yourself/): When a $590 GitHub Actions audit is worth paying for, when it is not, and what you would do yourself instead. With the payback sum.

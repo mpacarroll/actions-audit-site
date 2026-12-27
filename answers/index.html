@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions cost questions, answered | Actions Audit</title>
+  <meta name="description" content="Short answers to 25 questions about GitHub Actions billing: what counts, budgets, blocked jobs, storage and what to change first.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/answers/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions cost questions, answered">
+  <meta property="og:description" content="Short answers to 25 questions about GitHub Actions billing: what counts, budgets, blocked jobs, storage and what to change first.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/answers/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is GitHub Actions free for public repositories?","acceptedAnswer":{"@type":"Answer","text":"Yes, on standard GitHub-hosted runners. Larger runners are billed even in public repositories. If a repository goes from public to private, its workflows start to count against your plan that day. GitHub's billing page has the rule."}},{"@type":"Question","name":"Do failed GitHub Actions runs cost money?","acceptedAnswer":{"@type":"Answer","text":"Yes. You pay for the minutes a job used before it failed, and again for the run after you fix it. GitHub's own example is a 10 minute job that fails at 5 minutes: with the second run, you pay for 15. Put the checks that fail most often first, so a bad commit stops early."}},{"@type":"Question","name":"Do canceled runs still cost money?","acceptedAnswer":{"@type":"Answer","text":"Yes, for the minutes used up to the point they stopped. You save the rest. So canceling old runs early is worth doing. See how to cancel old runs."}},{"@type":"Question","name":"Who pays when someone else runs my workflow?","acceptedAnswer":{"@type":"Answer","text":"The owner of the repository pays, not the person who started the run. Anyone with write access can start one. In a company account, that means the organization's bill. The usage report lists the username behind each row, if you need to ask what a run was for."}},{"@type":"Question","name":"Does GitHub charge for artifacts and caches?","acceptedAnswer":{"@type":"Answer","text":"Yes, once you pass what your plan includes. When we checked in December 2026, artifact storage was $0.25 per GB a month, and cache storage above 10 GB in a repository was $0.07. Artifacts share their allowance with GitHub Packages: 500 MB on GitHub Free, 1 GB on Pro and 2 GB on Team. GitHub's page has the current figures."}},{"@type":"Question","name":"Does Copilot code review use GitHub Actions minutes?","acceptedAnswer":{"@type":"Answer","text":"Yes, in private repositories. Each review runs on an Actions runner, on top of the AI credits it uses. It runs on a standard Linux runner by default. In public repositories the runner part is free. If your minutes rose and no workflow changed, check for this."}},{"@type":"Question","name":"Do Dependabot jobs count against my minutes?","acceptedAnswer":{"@type":"Answer","text":"Dependabot's own runs on standard runners are free. The workflows its pull requests start are normal runs, and those count in a private repository. Ten update pull requests on a Monday can start ten full builds. Group the updates, or give those pull requests a shorter set of checks."}},{"@type":"Question","name":"How do I see which workflow costs the most?","acceptedAnswer":{"@type":"Answer","text":"Download the detailed usage report and total net_amount by workflow_path. The top one or two rows are usually most of the bill. The usage report guide shows where to find it and which columns matter."}},{"@type":"Question","name":"What is the difference between gross and net in the usage report?","acceptedAnswer":{"@type":"Answer","text":"Gross is the cost at GitHub's list price. Net is what is left for you to pay after the amount your plan includes. Use net to see what cost you money. Use gross to see which workflow does the most work, because the included amount can hide a costly one early in the month."}},{"@type":"Question","name":"What happened to the minute multipliers for macOS and Windows?","acceptedAnswer":{"@type":"Answer","text":"GitHub now gives each runner its own price per minute and counts your plan's allowance in dollars. Articles about a ten times multiplier describe the old way. The effect is close to the same: a macOS minute is $0.062 and a Linux minute $0.006 on GitHub's price list."}},{"@type":"Question","name":"When do my included minutes reset?","acceptedAnswer":{"@type":"Answer","text":"On the first day of each month, at midnight UTC. Your card may be charged on a different day. GitHub explains both dates on its billing cycles page. If jobs are blocked and the reset is a day away, waiting may be cheaper than raising a budget. See what to do when minutes run out."}},{"@type":"Question","name":"I deleted my artifacts. Why is storage still on the bill?","acceptedAnswer":{"@type":"Answer","text":"Because storage is charged by the hour as it builds up. Deleting stops new charges, but the hours already counted this cycle stay on the bill. Set a number of days to keep artifacts on each upload step, so they clear themselves."}},{"@type":"Question","name":"What happens if I have no payment method on file?","acceptedAnswer":{"@type":"Answer","text":"GitHub blocks further usage once your included amount is gone. You cannot be charged for more. Jobs start again when the next billing cycle begins or after you add a payment method. Larger runners need a payment method from the start."}},{"@type":"Question","name":"I set a budget. Why did GitHub Actions go over it?","acceptedAnswer":{"@type":"Answer","text":"Most likely the box called Stop usage when budget limit is reached is not ticked. Without it, a budget only sends email. Check what the budget covers as well. A budget on one repository or one runner type does not limit the others. See how to set one."}},{"@type":"Question","name":"Can one budget block jobs while another still has money?","acceptedAnswer":{"@type":"Answer","text":"Yes. If any budget that stops usage runs out, the jobs it covers are blocked. GitHub advises against overlapping budgets for this reason, such as one for all of Actions and one for a single runner type."}},{"@type":"Question","name":"How long can a stuck job run?","acceptedAnswer":{"@type":"Answer","text":"Up to six hours on a GitHub-hosted runner, and you pay for all of it. Set timeout-minutes on each job so it stops sooner. Six hours on a standard Mac is about $22 at list price. The limit is on GitHub's limits page."}},{"@type":"Question","name":"What is the first thing to change to lower the bill?","acceptedAnswer":{"@type":"Answer","text":"Stop runs that nobody needs, before you make any run faster. A run that never starts costs nothing. Look for workflows that run twice for each commit, then for builds that start on a docs change."}},{"@type":"Question","name":"Is a larger runner cheaper because it finishes sooner?","acceptedAnswer":{"@type":"Answer","text":"Only if it saves enough time to cover its price. A 4-core Linux runner costs twice as much a minute as the 2-core one, so it has to finish in less than half the time. Try it on one job and compare the cost of ten runs. Installing packages and waiting on a network do not get faster with more cores."}},{"@type":"Question","name":"Should I split a workflow into many small jobs?","acceptedAnswer":{"@type":"Answer","text":"Not if the jobs are short. Each one is rounded up to a full minute, so six jobs of 15 seconds bill six minutes. Split when the jobs are long and you want results sooner. Otherwise join them."}},{"@type":"Question","name":"Is a nightly build worth the money?","acceptedAnswer":{"@type":"Answer","text":"Only if someone reads the result. A 20 minute Linux build every night costs about $3.60 a month, and the same build on a Mac about $37. Those are GitHub's list prices for 30 nights. If nobody would notice for a week, run it weekly."}},{"@type":"Question","name":"Does caching always save money?","acceptedAnswer":{"@type":"Answer","text":"No. It saves money when restoring the cache is faster than downloading the packages again. A cache key that changes on every run saves nothing and still takes time to upload. See how to set one that works."}},{"@type":"Question","name":"When is a GitHub Actions audit worth paying for?","acceptedAnswer":{"@type":"Answer","text":"When the bill is a few hundred dollars a month or more and nobody can say why. Under about $100 a month, do it yourself with the free checklist. The audit costs $590 once, and you cannot save more than you spend. This page has the payback sum."}},{"@type":"Question","name":"What access does an audit need?","acceptedAnswer":{"@type":"Answer","text":"None. You send two files: your workflow folder and the usage report from your billing page. We never sign in, and we do not ask for any other source code. Please remove any password that was typed into a workflow file, and change it, before you send it to anyone."}},{"@type":"Question","name":"How much will an audit save me?","acceptedAnswer":{"@type":"Answer","text":"Nobody can say before reading your files, and we do not promise a figure. The report gives an estimate for each fix, with the method beside it. You can work out a ceiling now: put your minutes into the calculator. The most you can save is what you pay on top of your plan."}},{"@type":"Question","name":"What if the audit finds nothing to fix?","acceptedAnswer":{"@type":"Answer","text":"Then the report says so, and there is no refund, because the work was done. You can ask for a free Deep Dive on the same repository within 30 days. You get a full refund if you cancel before delivery, if we have not delivered within 10 business days of having everything we need, or if the audit cannot be run with your files. The terms have the wording."}}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a> / Answers</p>
+    <h1>GitHub Actions cost questions, answered</h1>
+    <p class="lede">The answer comes first, then the detail. Prices and limits were read in GitHub's documentation on 2026-12-27.</p>
+    <p><a href="#billed">What gets billed</a> &middot; <a href="#reading">Reading the bill</a> &middot; <a href="#limits">Limits and blocked jobs</a> &middot; <a href="#cheaper">Making it cheaper</a> &middot; <a href="#audit">Paying for an audit</a></p>
+    <h2 id="billed">What gets billed</h2>
+    <h3 id="public-repositories">Is GitHub Actions free for public repositories?</h3>
+    <p>Yes, on standard GitHub-hosted runners. Larger runners are billed even in public repositories. If a repository goes from public to private, its workflows start to count against your plan that day. GitHub's <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">billing page</a> has the rule.</p>
+    <h3 id="failed-runs">Do failed GitHub Actions runs cost money?</h3>
+    <p>Yes. You pay for the minutes a job used before it failed, and again for the run after you fix it. GitHub's own example is a 10 minute job that fails at 5 minutes: with the second run, you pay for 15. Put the checks that fail most often first, so a bad commit stops early.</p>
+    <h3 id="canceled-runs">Do canceled runs still cost money?</h3>
+    <p>Yes, for the minutes used up to the point they stopped. You save the rest. So canceling old runs early is worth doing. See <a href="/actions-audit-site/guides/concurrency/">how to cancel old runs</a>.</p>
+    <h3 id="who-pays">Who pays when someone else runs my workflow?</h3>
+    <p>The owner of the repository pays, not the person who started the run. Anyone with write access can start one. In a company account, that means the organization's bill. The usage report lists the <code>username</code> behind each row, if you need to ask what a run was for.</p>
+    <h3 id="storage-cost">Does GitHub charge for artifacts and caches?</h3>
+    <p>Yes, once you pass what your plan includes. When we checked in December 2026, artifact storage was $0.25 per GB a month, and cache storage above 10 GB in a repository was $0.07. Artifacts share their allowance with GitHub Packages: 500 MB on GitHub Free, 1 GB on Pro and 2 GB on Team. <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub's page</a> has the current figures.</p>
+    <h3 id="copilot-review">Does Copilot code review use GitHub Actions minutes?</h3>
+    <p>Yes, in private repositories. Each review runs on an Actions runner, on top of the AI credits it uses. It runs on a standard Linux runner by default. In public repositories the runner part is free. If your minutes rose and no workflow changed, check for this.</p>
+    <h3 id="dependabot">Do Dependabot jobs count against my minutes?</h3>
+    <p>Dependabot's own runs on standard runners are free. The workflows its pull requests start are normal runs, and those count in a private repository. Ten update pull requests on a Monday can start ten full builds. Group the updates, or give those pull requests a shorter set of checks.</p>
+    <p><a href="#help">Have it found for you, $590</a></p>
+
+    <h2 id="reading">Reading the bill</h2>
+    <h3 id="which-workflow">How do I see which workflow costs the most?</h3>
+    <p>Download the detailed usage report and total <code>net_amount</code> by <code>workflow_path</code>. The top one or two rows are usually most of the bill. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> shows where to find it and which columns matter.</p>
+    <h3 id="gross-and-net">What is the difference between gross and net in the usage report?</h3>
+    <p>Gross is the cost at GitHub's list price. Net is what is left for you to pay after the amount your plan includes. Use net to see what cost you money. Use gross to see which workflow does the most work, because the included amount can hide a costly one early in the month.</p>
+    <h3 id="multipliers">What happened to the minute multipliers for macOS and Windows?</h3>
+    <p>GitHub now gives each runner its own price per minute and counts your plan's allowance in dollars. Articles about a ten times multiplier describe the old way. The effect is close to the same: a macOS minute is $0.062 and a Linux minute $0.006 on <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub's price list</a>.</p>
+    <h3 id="reset">When do my included minutes reset?</h3>
+    <p>On the first day of each month, at midnight UTC. Your card may be charged on a different day. GitHub explains both dates on its <a href="https://docs.github.com/en/billing/concepts/billing-cycles">billing cycles page</a>. If jobs are blocked and the reset is a day away, waiting may be cheaper than raising a budget. See <a href="/actions-audit-site/guides/minutes-used-up/">what to do when minutes run out</a>.</p>
+    <h3 id="deleted-artifacts">I deleted my artifacts. Why is storage still on the bill?</h3>
+    <p>Because storage is charged by the hour as it builds up. Deleting stops new charges, but the hours already counted this cycle stay on the bill. Set a number of days to keep artifacts on each upload step, so they clear themselves.</p>
+    <p><a href="#help">Have it found for you, $590</a></p>
+
+    <h2 id="limits">Limits and blocked jobs</h2>
+    <h3 id="no-card">What happens if I have no payment method on file?</h3>
+    <p>GitHub blocks further usage once your included amount is gone. You cannot be charged for more. Jobs start again when the next billing cycle begins or after you add a payment method. Larger runners need a payment method from the start.</p>
+    <h3 id="budget-still-over">I set a budget. Why did GitHub Actions go over it?</h3>
+    <p>Most likely the box called Stop usage when budget limit is reached is not ticked. Without it, a budget only sends email. Check what the budget covers as well. A budget on one repository or one runner type does not limit the others. See <a href="/actions-audit-site/guides/spending-limit/">how to set one</a>.</p>
+    <h3 id="two-budgets">Can one budget block jobs while another still has money?</h3>
+    <p>Yes. If any budget that stops usage runs out, the jobs it covers are blocked. GitHub advises <a href="https://docs.github.com/en/billing/tutorials/set-up-budgets">against overlapping budgets</a> for this reason, such as one for all of Actions and one for a single runner type.</p>
+    <h3 id="six-hours">How long can a stuck job run?</h3>
+    <p>Up to six hours on a GitHub-hosted runner, and you pay for all of it. Set <code>timeout-minutes</code> on each job so it stops sooner. Six hours on a standard Mac is about $22 at list price. The limit is on GitHub's <a href="https://docs.github.com/en/actions/reference/limits">limits page</a>.</p>
+    <p><a href="#help">Have it found for you, $590</a></p>
+
+    <h2 id="cheaper">Making it cheaper</h2>
+    <h3 id="first-fix">What is the first thing to change to lower the bill?</h3>
+    <p>Stop runs that nobody needs, before you make any run faster. A run that never starts costs nothing. Look for workflows that <a href="/actions-audit-site/guides/double-runs/">run twice for each commit</a>, then for <a href="/actions-audit-site/guides/path-filters/">builds that start on a docs change</a>.</p>
+    <h3 id="larger-runner">Is a larger runner cheaper because it finishes sooner?</h3>
+    <p>Only if it saves enough time to cover its price. A 4-core Linux runner costs twice as much a minute as the 2-core one, so it has to finish in less than half the time. Try it on one job and compare the cost of ten runs. Installing packages and waiting on a network do not get faster with more cores.</p>
+    <h3 id="split-jobs">Should I split a workflow into many small jobs?</h3>
+    <p>Not if the jobs are short. Each one is rounded up to a full minute, so six jobs of 15 seconds bill six minutes. Split when the jobs are long and you want results sooner. Otherwise <a href="/actions-audit-site/guides/rounded-minutes/">join them</a>.</p>
+    <h3 id="nightly">Is a nightly build worth the money?</h3>
+    <p>Only if someone reads the result. A 20 minute Linux build every night costs about $3.60 a month, and the same build on a Mac about $37. Those are GitHub's list prices for 30 nights. If nobody would notice for a week, run it weekly.</p>
+    <h3 id="cache-worth-it">Does caching always save money?</h3>
+    <p>No. It saves money when restoring the cache is faster than downloading the packages again. A cache key that changes on every run saves nothing and still takes time to upload. See <a href="/actions-audit-site/guides/caching/">how to set one that works</a>.</p>
+    <p><a href="#help">Have it found for you, $590</a></p>
+
+    <h2 id="audit">Paying for an audit</h2>
+    <h3 id="when-worth-it">When is a GitHub Actions audit worth paying for?</h3>
+    <p>When the bill is a few hundred dollars a month or more and nobody can say why. Under about $100 a month, do it yourself with the free <a href="/actions-audit-site/guides/ci-cost-audit-checklist/">checklist</a>. The audit costs $590 once, and you cannot save more than you spend. <a href="/actions-audit-site/guides/audit-or-do-it-yourself/">This page</a> has the payback sum.</p>
+    <h3 id="what-access">What access does an audit need?</h3>
+    <p>None. You send two files: your workflow folder and the usage report from your billing page. We never sign in, and we do not ask for any other source code. Please remove any password that was typed into a workflow file, and change it, before you send it to anyone.</p>
+    <h3 id="how-much-saved">How much will an audit save me?</h3>
+    <p>Nobody can say before reading your files, and we do not promise a figure. The report gives an estimate for each fix, with the method beside it. You can work out a ceiling now: put your minutes into the <a href="/actions-audit-site/calculator/">calculator</a>. The most you can save is what you pay on top of your plan.</p>
+    <h3 id="nothing-found">What if the audit finds nothing to fix?</h3>
+    <p>Then the report says so, and there is no refund, because the work was done. You can ask for a free Deep Dive on the same repository within 30 days. You get a full refund if you cancel before delivery, if we have not delivered within 10 business days of having everything we need, or if the audit cannot be run with your files. The <a href="/actions-audit-site/terms/">terms</a> have the wording.</p>
+    <p><a href="#help">Have it found for you, $590</a></p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
