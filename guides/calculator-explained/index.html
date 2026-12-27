@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions cost calculator, explained | Actions Audit</title>
+  <meta name="description" content="How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions cost calculator, explained">
+  <meta property="og:description" content="How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions cost calculator, explained","description":"How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions cost calculator, explained</h1>
+<p>The <a href="/actions-audit-site/calculator/">calculator</a> does one sum for you. This page shows the sum, so you can check it, do it in a spreadsheet, or explain it to whoever pays the bill.</p>
+<h2>The sum</h2>
+<p>For each runner type, multiply the minutes by its price. Add those up. Then take off the amount your plan includes.</p>
+<pre><code>cost of all minutes = minutes x price, added up over every runner type
+billed on top       = cost of all minutes - included amount (never below zero)</code></pre>
+<h2>Prices for standard runners</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cost prices for standard runners"><table>
+<thead><tr><th scope="col">Runner</th><th scope="col" class="num">Price a minute</th><th scope="col" class="num">1,000 minutes</th></tr></thead>
+<tbody><tr><td>Linux, 2-core</td><td class="num">$0.006</td><td class="num">$6.00</td></tr><tr><td>Linux arm64, 2-core</td><td class="num">$0.005</td><td class="num">$5.00</td></tr><tr><td>Linux, 1-core</td><td class="num">$0.002</td><td class="num">$2.00</td></tr><tr><td>Windows, 2-core</td><td class="num">$0.010</td><td class="num">$10.00</td></tr><tr><td>macOS, 3 or 4-core</td><td class="num">$0.062</td><td class="num">$62.00</td></tr></tbody>
+</table></div>
+<h2>A worked example</h2>
+<p>A small team on GitHub Free uses 3,000 Linux minutes and 300 macOS minutes in a month.</p>
+<ul><li>Linux: 3,000 x $0.006 = $18.00</li><li>macOS: 300 x $0.062 = $18.60</li><li>All minutes: $36.60</li><li>GitHub Free includes $12.00, so $24.60 is billed on top.</li></ul>
+<p>Look at the first two lines. The Mac did a tenth of the minutes and cost more than Linux did.</p>
+<h2>Three things that throw the sum off</h2>
+<ul><li><strong>Rounding.</strong> Every job is rounded up to a whole minute, so a job that takes 10 seconds counts as one minute. If you add up run times you will come out low. The usage report has the billed minutes, so use that. See <a href="/actions-audit-site/guides/rounded-minutes/">why short jobs cost a full minute</a>.</li><li><strong>The included amount is dollars, not minutes.</strong> $12 is 2,000 Linux minutes, but only about 193 macOS minutes. Older articles that describe free minutes and multipliers are out of date.</li><li><strong>Not everything counts.</strong> Standard runners in public repositories and self-hosted runners cost nothing in minutes. Larger runners are billed even in public repositories.</li></ul>
+<h2>From a number to a cause</h2>
+<p>A calculator tells you what you pay, not why. For the why, total the same report by <code>workflow_path</code> instead of by runner. The top one or two files are nearly always the answer. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> has the steps.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

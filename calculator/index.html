@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions cost calculator | Actions Audit</title>
+  <meta name="description" content="Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions cost calculator">
+  <meta property="og:description" content="Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/calculator/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions cost calculator","description":"Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.","url":"https://mpacarroll.github.io/actions-audit-site/calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/estimator.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>GitHub Actions cost calculator</h1>
+    <p class="lede">Enter your minutes for one month, by runner. The sums happen in this page. Nothing is sent or saved.</p>
+
+    <form data-estimator>
+      <div class="field">
+        <label for="plan">Your GitHub plan</label>
+        <select id="plan" data-plan>
+          <option value="free" data-included="12">GitHub Free, $12 included a month</option>
+          <option value="pro" data-included="18">GitHub Pro, $18 included a month</option>
+          <option value="team" data-included="18">GitHub Team, $18 included a month</option>
+          <option value="enterprise" data-included="300">GitHub Enterprise Cloud, $300 included a month</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Minutes a month, standard runners</legend>
+        <div class="fields">
+          <div class="field">
+            <label for="m-linux">Linux, 2-core (ubuntu-latest)<span class="rate" id="r-linux">$0.006 a minute</span></label>
+            <input id="m-linux" type="text" inputmode="numeric" autocomplete="off" value="3000" placeholder="0" aria-describedby="r-linux" data-mills="6" data-label="Linux, 2-core (ubuntu-latest)">
+          </div>
+          <div class="field">
+            <label for="m-linux-arm">Linux arm64, 2-core<span class="rate" id="r-linux-arm">$0.005 a minute</span></label>
+            <input id="m-linux-arm" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-linux-arm" data-mills="5" data-label="Linux arm64, 2-core">
+          </div>
+          <div class="field">
+            <label for="m-linux-slim">Linux, 1-core<span class="rate" id="r-linux-slim">$0.002 a minute</span></label>
+            <input id="m-linux-slim" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-linux-slim" data-mills="2" data-label="Linux, 1-core">
+          </div>
+          <div class="field">
+            <label for="m-windows">Windows, 2-core<span class="rate" id="r-windows">$0.010 a minute</span></label>
+            <input id="m-windows" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-windows" data-mills="10" data-label="Windows, 2-core">
+          </div>
+          <div class="field">
+            <label for="m-macos">macOS, 3 or 4-core (macos-latest)<span class="rate" id="r-macos">$0.062 a minute</span></label>
+            <input id="m-macos" type="text" inputmode="numeric" autocomplete="off" value="300" placeholder="0" aria-describedby="r-macos" data-mills="62" data-label="macOS, 3 or 4-core (macos-latest)">
+          </div>
+        </div>
+      </fieldset>
+      <details>
+        <summary>Larger runners (Team and Enterprise Cloud only)</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="m-linux-4">Linux, 4-core<span class="rate" id="r-linux-4">$0.012 a minute</span></label>
+            <input id="m-linux-4" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-linux-4" data-mills="12" data-label="Linux, 4-core">
+          </div>
+          <div class="field">
+            <label for="m-linux-8">Linux, 8-core<span class="rate" id="r-linux-8">$0.022 a minute</span></label>
+            <input id="m-linux-8" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-linux-8" data-mills="22" data-label="Linux, 8-core">
+          </div>
+          <div class="field">
+            <label for="m-linux-16">Linux, 16-core<span class="rate" id="r-linux-16">$0.042 a minute</span></label>
+            <input id="m-linux-16" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-linux-16" data-mills="42" data-label="Linux, 16-core">
+          </div>
+          <div class="field">
+            <label for="m-windows-8">Windows, 8-core<span class="rate" id="r-windows-8">$0.042 a minute</span></label>
+            <input id="m-windows-8" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-windows-8" data-mills="42" data-label="Windows, 8-core">
+          </div>
+          <div class="field">
+            <label for="m-macos-12">macOS, 12-core<span class="rate" id="r-macos-12">$0.077 a minute</span></label>
+            <input id="m-macos-12" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-macos-12" data-mills="77" data-label="macOS, 12-core">
+          </div>
+          <div class="field">
+            <label for="m-macos-5">macOS, 5-core (M2 Pro)<span class="rate" id="r-macos-5">$0.102 a minute</span></label>
+            <input id="m-macos-5" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="r-macos-5" data-mills="102" data-label="macOS, 5-core (M2 Pro)">
+          </div>
+        </div>
+      </details>
+      <p><button type="button" class="button button-quiet" data-clear>Clear the example</button></p>
+    </form>
+
+    <h2 id="result">Your estimate</h2>
+    <p class="result" data-summary role="status">About $24.60 a month on top of your plan. The biggest line is macOS, 3 or 4-core (macos-latest), 51% of the cost.</p>
+    <dl class="sums">
+      <div><dt>Cost of all minutes</dt><dd data-total>$36.60</dd></div>
+      <div><dt>Covered by your plan</dt><dd data-covered>$12.00</dd></div>
+      <div><dt>Billed on top</dt><dd data-extra>$24.60</dd></div>
+    </dl>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cost by runner"><table>
+      <thead><tr><th scope="col">Runner</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Share</th></tr></thead>
+      <tbody data-rows>
+        <tr><th scope="row">macOS, 3 or 4-core (macos-latest)</th><td class="num">300</td><td class="num">$18.60</td><td class="num">51%</td></tr>
+        <tr><th scope="row">Linux, 2-core (ubuntu-latest)</th><td class="num">3,000</td><td class="num">$18.00</td><td class="num">49%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="minutes">Where to find your minutes</h2>
+    <p>Download the usage report from your billing settings and total the minutes by <code>sku</code> for one full month. Our <a href="/actions-audit-site/guides/usage-report/">five minute guide</a> shows where it is. Those minutes are already rounded up. If you are counting from run times instead, round each job up to a whole minute first.</p>
+
+    <h2 id="leaves-out">What this leaves out</h2>
+    <ul>
+      <li>Standard runners in public repositories, and self-hosted runners. GitHub charges nothing for those minutes, so leave them out.</li>
+      <li>Storage for artifacts, packages and caches, which is billed separately.</li>
+      <li>Taxes, and any price your company agreed with GitHub.</li>
+      <li>Runner sizes that are not listed here. GitHub's page has the full table.</li>
+    </ul>
+    <p class="small">Prices are from GitHub's <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a>, and included amounts from its <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing page</a>, both read on 2026-12-27. GitHub changes them, so check there before you set a budget. This is an estimate, not a bill.</p>
+
+    <h2 id="lower">If the number is higher than it should be</h2>
+    <ul>
+      <li>Start with the biggest line in the table, not the easiest one.</li>
+      <li>Work through the free <a href="/actions-audit-site/guides/ci-cost-audit-checklist/">CI cost audit checklist</a>.</li>
+      <li>Read <a href="/actions-audit-site/guides/audit-or-do-it-yourself/">audit or do it yourself</a>. On a small bill, doing it yourself is the better deal.</li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

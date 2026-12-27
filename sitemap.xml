@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mpacarroll.github.io/actions-audit-site/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/calculator/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/</loc><lastmod>2026-12-27</lastmod></url>
@@ -13,5 +14,8 @@
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/caching/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/audit-or-do-it-yourself/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/sample/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
