@@ -36,11 +36,16 @@
     return { state: mode, href: href };
   }
 
+  // A box may leave out a part: the one in the page's first section has no notices.
   function applyBox(box, result) {
     var on = result.state === "test" || result.state === "live";
-    box.querySelector("[data-checkout-off]").hidden = on;
-    box.querySelector("[data-checkout-on]").hidden = !on;
-    box.querySelector("[data-checkout-test]").hidden = result.state !== "test";
+    var show = function (name, visible) {
+      var el = box.querySelector("[" + name + "]");
+      if (el) el.hidden = !visible;
+    };
+    show("data-checkout-off", !on);
+    show("data-checkout-on", on);
+    show("data-checkout-test", result.state === "test");
     if (on) box.querySelector("[data-buy]").setAttribute("href", result.href);
   }
 

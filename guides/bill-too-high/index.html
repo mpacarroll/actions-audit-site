@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions bill too high? Find the cause first | Actions Audit</title>
+  <meta name="description" content="A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions bill too high? Find the cause first">
+  <meta property="og:description" content="A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions bill too high? Find the cause first","description":"A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions bill too high? Find the cause first</h1>
+<p>When a GitHub Actions bill jumps, the cause is usually one or two workflow files, not everything at once. Find them before you change anything, or you will spend a day speeding up a job that costs you two dollars.</p>
+<h2>What makes the number go up</h2>
+<p>A job costs its minutes times the price of its runner. So a bill grows in three ways: more runs, longer runs, or a more expensive runner. At GitHub's list prices when we checked (December 2026), a minute on a standard Linux runner is $0.006, on Windows $0.010, and on macOS $0.062.</p>
+<p>Things that change without anyone deciding to:</p>
+<ul><li>Someone added an iOS build, and it runs on every push.</li><li>A second workflow was copied from the first, trigger and all.</li><li>A repository went from public to private. Standard runners are free in public repositories and billed in private ones.</li><li>The team grew, so there are more pull requests and more pushes to each one.</li><li>A nightly job was added and nobody looks at it.</li></ul>
+<h2>How to check it</h2>
+<ul><li>Get the detailed usage report from your billing settings, for the last 30 days. Our <a href="/actions-audit-site/guides/usage-report/">five minute guide to the report</a> shows where it is.</li><li>Keep only the rows where <code>product</code> is <code>actions</code>.</li><li>Total <code>net_amount</code> by <code>workflow_path</code>. That is your list, most expensive first.</li><li>Total it again by <code>sku</code>. If macOS is most of the money, start there.</li><li>Do the same for last month and compare. The workflow that moved is the one to open.</li></ul>
+<h2>Fix in this order</h2>
+<ul><li><strong>The runner.</strong> Moving work off macOS cuts the price of each minute by about ten times. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs need a Mac</a>.</li><li><strong>The trigger.</strong> Stop <a href="/actions-audit-site/guides/double-runs/">runs that fire twice</a> and <a href="/actions-audit-site/guides/path-filters/">runs nobody needs</a>.</li><li><strong>Old runs.</strong> <a href="/actions-audit-site/guides/concurrency/">Cancel a run</a> when a newer commit replaces it.</li><li><strong>The length.</strong> Only then make the job itself faster, with <a href="/actions-audit-site/guides/caching/">caching</a> and <a href="/actions-audit-site/guides/rounded-minutes/">fewer short jobs</a>.</li></ul>
+<p>Triggers come before speed for a simple reason. A run that never starts costs nothing, and a faster run still costs something.</p>
+<p>For a workflow on both events with no branch filter, the trigger fix is two lines:</p>
+<pre><code>on:
+  push:
+    branches: [main]
+  pull_request:</code></pre>
+<h2>While you look</h2>
+<p>Set a <a href="/actions-audit-site/guides/spending-limit/">budget with an alert</a>, so next month cannot surprise you in the same way.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></li>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

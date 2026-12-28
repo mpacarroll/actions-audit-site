@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why short GitHub Actions jobs cost a full minute each | Actions Audit</title>
+  <meta name="description" content="GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why short GitHub Actions jobs cost a full minute each">
+  <meta property="og:description" content="GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why short GitHub Actions jobs cost a full minute each","description":"GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Why short GitHub Actions jobs cost a full minute each</h1>
+<p>GitHub rounds each job up to the nearest whole minute. A lint job that takes 12 seconds is billed as one minute. Split a workflow into six such jobs and you pay for six minutes to do about one minute of work.</p>
+<h2>How to check it</h2>
+<ul><li>Open a typical run in the Actions tab and note the time of each job.</li><li>Mark every job under a minute, and every job that only just goes past one, such as 1 minute 5 seconds. That one is billed as two.</li><li>Count the entries in each <code>matrix:</code>. Every combination is its own job. Three systems and four versions is twelve jobs, each rounded up.</li><li>Look for a chain, where each job has <code>needs:</code> on the one before. Those jobs wait for each other anyway, so splitting them saves no time.</li></ul>
+<h2>The fix</h2>
+<p>Join short jobs that run one after another into the steps of one job:</p>
+<pre><code>jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test</code></pre>
+<p>You also check out the code and install once, not three times.</p>
+<p>To run every step even if one fails, so a person sees all the problems at once, add a condition to the later steps:</p>
+<pre><code>- run: npm run typecheck
+  if: ${{ !cancelled() }}</code></pre>
+<h2>Trim the matrix</h2>
+<p>Test every combination on <code>main</code>, and only the one you ship on for pull requests. If you support one version, you do not need four.</p>
+<h2>When to leave jobs apart</h2>
+<ul><li>They are long and run side by side. Two 10 minute jobs cost the same as one 20 minute job, and finish sooner.</li><li>They need different runners. Joining a Linux check to a macOS build puts cheap work at <a href="/actions-audit-site/guides/macos-minutes/">ten times the price</a>.</li><li>One of them handles a deploy key that the others should not see.</li></ul>
+<h2>What it is worth</h2>
+<p>A worked example, not a promise: joining six 15 second jobs into one 90 second job goes from six billed minutes to two. At 500 runs a month on Linux that is 2,000 minutes, or $12 at the list price we checked in December 2026.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
