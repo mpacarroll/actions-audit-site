@@ -1,0 +1,18 @@
+/* The matrix size page only (hq#2894). Colors come from style.css. */
+textarea { width: 100%; font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; resize: vertical; white-space: pre; overflow: auto; }
+textarea:focus-visible, .field input:focus-visible, .field select:focus-visible, .table-wrap:focus-visible, summary:focus-visible, tr:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+textarea[aria-invalid] { border-width: 2px; border-style: dashed; }
+.fields-top { align-items: start; }
+.field-error { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.systems { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
+.systems li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.systems h3 { overflow-wrap: anywhere; }
+.systems p.small { margin: 0 0 8px; }
+.systems .field { margin-bottom: 8px; min-width: 0; }
+.systems .field input, .systems .field select { background: var(--bg); }
+.facts li, td, th { overflow-wrap: anywhere; }
+td, th { vertical-align: top; }
+tbody th { font-weight: 400; }
+td.num, thead th { overflow-wrap: normal; white-space: nowrap; }
+.from { display: block; color: var(--muted); font-size: 0.95rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

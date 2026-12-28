@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions matrix size and cost | Actions Audit</title>
+  <meta name="description" content="Paste a GitHub Actions matrix and see every job it starts, with include and exclude applied, what one push costs, and what dropping a row or column saves.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/matrix-size/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions matrix size and cost">
+  <meta property="og:description" content="Paste a GitHub Actions matrix and see every job it starts, with include and exclude applied, what one push costs, and what dropping a row or column saves.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/matrix-size/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/matrix-size.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions matrix size and cost. Bars for the price of one minute: Linux $0.006, Windows $0.010, macOS $0.062.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions matrix size and cost">
+  <meta name="twitter:description" content="Paste a GitHub Actions matrix and see every job it starts, with include and exclude applied, what one push costs, and what dropping a row or column saves.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/matrix-size.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions matrix size and cost","description":"Paste a GitHub Actions matrix and see every job it starts, with include and exclude applied, what one push costs, and what dropping a row or column saves.","url":"https://mpacarroll.github.io/actions-audit-site/tools/matrix-size/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mpacarroll.github.io/actions-audit-site/tools/"},{"@type":"ListItem","position":3,"name":"GitHub Actions matrix size and cost","item":"https://mpacarroll.github.io/actions-audit-site/tools/matrix-size/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/matrix-size/matrix.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/matrix-size/yaml.js" defer></script>
+  <script src="/actions-audit-site/tools/matrix-size/matrix.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/tools/">Free tools</a></p>
+    <h1>How many jobs does this matrix start?</h1>
+    <p class="lede">Paste a GitHub Actions matrix, or the whole workflow file. See every job it starts, what one push costs, and what dropping a row or a column would save. Nothing is sent or saved.</p>
+    <noscript><p class="notice">This page needs JavaScript to read a matrix. By hand: multiply the lengths of the lists, take away what <code>exclude</code> removes, then add the <code>include</code> entries that start a job of their own. <a href="#rules">The rules are below</a>.</p></noscript>
+
+    <form data-matrix-form hidden>
+      <div class="field">
+        <label for="text">Workflow or matrix<span class="rate" id="text-help">Start at <code>jobs:</code>, <code>strategy:</code> or <code>matrix:</code>. The text here is a made-up example.</span></label>
+        <textarea id="text" rows="16" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="text-help text-error" data-text>jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+        exclude:
+          - os: macos-latest
+            node: 20
+        include:
+          - os: ubuntu-latest
+            node: 24
+            coverage: true
+          - os: ubuntu-latest
+            node: 25</textarea>
+        <p class="field-error" id="text-error" data-text-error role="alert" hidden></p>
+      </div>
+      <p class="cta-row"><button type="button" class="button button-quiet" data-clear>Clear the box</button> <button type="button" class="button button-quiet" data-example>Put the example back</button></p>
+
+      <div class="fields fields-top">
+        <div class="field">
+          <label for="runs">Pushes a month that run it<span class="rate" id="runs-help">200 is a made-up number</span></label>
+          <input id="runs" type="text" inputmode="numeric" autocomplete="off" value="200" aria-describedby="runs-help runs-error" data-runs>
+          <p class="field-error" id="runs-error" data-runs-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="plan">Your GitHub plan<span class="rate" id="plan-help">Free and Pro have no larger runners</span></label>
+          <select id="plan" aria-describedby="plan-help plan-error" data-plan>
+            <option value="larger">Team or Enterprise Cloud</option>
+            <option value="standard">Free or Pro</option>
+          </select>
+          <p class="field-error" id="plan-error" data-plan-error role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div data-systems-box hidden>
+        <h2 id="minutes">Minutes on each system</h2>
+        <p>Every box starts at 5, which is made up. Open one recent run on GitHub, read the time of a job on each system, and type it here. A part minute is billed as a whole one, for each job by itself.</p>
+        <ul class="systems" data-systems></ul>
+      </div>
+    </form>
+
+    <h2 id="result">What it starts</h2>
+    <p class="result" data-summary role="status"></p>
+    <div data-results hidden>
+      <dl class="sums">
+        <div><dt>Jobs for one push</dt><dd data-sum-jobs></dd></div>
+        <div><dt>Billed minutes</dt><dd data-sum-minutes></dd></div>
+        <div><dt>One push</dt><dd data-sum-push></dd></div>
+        <div><dt>A month</dt><dd data-sum-month></dd></div>
+      </dl>
+      <div data-failed-box hidden>
+        <h3>Not counted</h3>
+        <ul class="facts" data-failed></ul>
+      </div>
+      <ul class="facts" data-notes></ul>
+
+      <div data-saves-box hidden>
+        <h2 id="saves">What dropping one saves</h2>
+        <p>Each line is one change by itself. Two changes together can save less than their sum. The price list cannot tell you which combination catches real faults, so look at which ones have ever failed alone before you drop one.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="What dropping one row or column saves"><table>
+          <thead><tr><th scope="col">Drop</th><th scope="col" class="num">Jobs</th><th scope="col" class="num">A push</th><th scope="col" class="num">A month</th></tr></thead>
+          <tbody data-saves></tbody>
+        </table></div>
+        <p class="small" data-saves-more></p>
+        <p class="small">Dropping a value here also drops the <code>include</code> and <code>exclude</code> lines that name it.</p>
+      </div>
+
+      <div data-jobs-box hidden>
+        <h2 id="jobs">Every job</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Every job"><table>
+          <thead><tr><th scope="col">Job</th><th scope="col">Runs on</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Cost</th></tr></thead>
+          <tbody data-jobs></tbody>
+        </table></div>
+        <p><button type="button" class="button button-quiet" data-more hidden></button></p>
+      </div>
+      <details data-gone-box hidden>
+        <summary data-gone-title></summary>
+        <ul class="facts" data-gone></ul>
+      </details>
+    </div>
+
+    <h2 id="rules">The rules, in GitHub's words</h2>
+    <ul class="facts">
+      <li><strong>exclude goes first, and a partial match is enough.</strong> "An excluded configuration only has to be a partial match for it to be excluded." "All <code>include</code> combinations are processed after <code>exclude</code>. This allows you to use <code>include</code> to add back combinations that were previously excluded."</li>
+      <li><strong>include can add to a job or start a new one.</strong> "For each object in the <code>include</code> list, the key:value pairs in the object will be added to each of the matrix combinations if none of the key:value pairs overwrite any of the original matrix values. If the object cannot be added to any of the matrix combinations, a new matrix combination will be created instead."</li>
+      <li><strong>There is a limit.</strong> "A matrix will generate a maximum of 256 jobs per workflow run."</li>
+      <li><strong>Each job is rounded up by itself.</strong> "GitHub rounds the minutes and partial minutes each job uses up to the nearest whole minute." Twelve jobs of 1 minute 10 seconds are billed as 24 minutes.</li>
+    </ul>
+    <p>Three settings do not change the number of jobs. <code>max-parallel</code> only sets how many run at once, so the price is the same and the wait is longer. <code>continue-on-error</code> lets the run pass when a job fails, but the job still runs. <code>fail-fast</code>, which is on by default, cancels the other jobs when one fails, so a failed run can cost less than shown here.</p>
+
+    <h2 id="reads">What it can and cannot read</h2>
+    <ul class="facts">
+      <li><strong>Reads:</strong> lists in brackets or with dashes, entries in braces, comments, quoted names and values, block text after <code>|</code> or <code>&gt;</code> outside the matrix, and anchors with their aliases.</li>
+      <li><strong>Stops, with the line number:</strong> tabs used to indent, the merge key <code>&lt;&lt;</code>, YAML tags, block text inside the matrix, an anchor inside brackets, and an alias whose anchor you did not paste.</li>
+      <li><strong>Cannot know:</strong> a matrix built by <code>fromJSON</code> or any other expression. GitHub works those out while the workflow runs. Such a job is listed as not counted, and the rest of the file still is.</li>
+      <li><strong>runs-on:</strong> a plain label, or <code>${{ matrix.name }}</code> anywhere in it. For any other expression, a runner group or a label of your own, you choose the price.</li>
+      <li><strong>Called workflows:</strong> a job with <code>uses:</code> starts jobs from another file, so it is listed as not counted.</li>
+    </ul>
+
+    <h2 id="leaves-out">What the cost leaves out</h2>
+    <ul>
+      <li>It is the list price, before the usage your plan includes. Put your whole month in the <a href="/actions-audit-site/calculator/">cost calculator</a> to see what is billed on top. The prices are the same ones.</li>
+      <li>Standard runners in public repositories and self-hosted runners cost nothing in GitHub minutes. Choose the last price in the list for those.</li>
+      <li>One push is counted as one run of this workflow. If it runs for both the push and the pull request, <a href="/actions-audit-site/guides/double-runs/">it runs twice</a>.</li>
+      <li>Re-runs, storage, taxes and any price your company agreed with GitHub.</li>
+    </ul>
+    <p class="small">Sources, all GitHub documentation, read on December 28, 2026 in the public files GitHub builds it from: <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrix">matrix, include and exclude</a>, <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations">matrix examples</a>, <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner prices and rounding</a>, <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners">runner labels</a>, <a href="https://docs.github.com/en/actions/reference/runners/larger-runners">larger macOS labels</a> and <a href="https://docs.github.com/en/actions/reference/limits">limits</a>. GitHub changes them. This is an estimate, not a bill.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/matrix-builds/">What a GitHub Actions matrix build really costs</a>, with a way to run a small matrix on pull requests</li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">How GitHub rounds minutes</a></li>
+      <li><a href="/actions-audit-site/tools/workflow-checker/">Workflow checker</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
