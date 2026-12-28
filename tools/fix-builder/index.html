@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions workflow fix builder | Actions Audit</title>
+  <meta name="description" content="Tick what is wasting minutes and get the exact workflow YAML: cancel old runs, stop double runs, path filters, timeouts and caching. Free, in your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/fix-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions workflow fix builder">
+  <meta property="og:description" content="Tick what is wasting minutes and get the exact workflow YAML: cancel old runs, stop double runs, path filters, timeouts and caching. Free, in your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/fix-builder/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions workflow fix builder","description":"Tick what is wasting minutes and get the exact workflow YAML: cancel old runs, stop double runs, path filters, timeouts and caching. Free, in your browser.","url":"https://mpacarroll.github.io/actions-audit-site/tools/fix-builder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/fix-builder/builder.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/fix-builder/builder.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>GitHub Actions workflow fix builder</h1>
+    <p class="lede">Tick what is going wrong and answer a few questions. You get one complete workflow file, and the same fixes in pieces to paste into a file you already have. Nothing you type is sent or saved.</p>
+
+    <noscript><p class="notice">This tool needs JavaScript. The same fixes are written out in the <a href="/actions-audit-site/guides/">guides</a>.</p></noscript>
+
+    <form data-builder hidden>
+      <fieldset class="group">
+        <legend>What is going wrong?</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="fix-cancel" data-fix="cancel" checked> <span><strong>Old runs keep going after a new push</strong> <span class="hint">Cancels the run for the older commit</span></span></label>
+          <label class="check"><input type="checkbox" name="fix-double" data-fix="double" checked> <span><strong>The same commit is tested twice</strong> <span class="hint">Stops the push and pull request pair</span></span></label>
+          <label class="check"><input type="checkbox" name="fix-timeout" data-fix="timeout" checked> <span><strong>A stuck job can run for hours</strong> <span class="hint">Sets a time limit</span></span></label>
+          <label class="check"><input type="checkbox" name="fix-cache" data-fix="cache" checked> <span><strong>Every run downloads the same packages</strong> <span class="hint">Caches them by lock file</span></span></label>
+          <label class="check"><input type="checkbox" name="fix-paths" data-fix="paths"> <span><strong>A small text change starts the full tests</strong> <span class="hint">Skips runs by changed files</span></span></label>
+          <label class="check"><input type="checkbox" name="fix-retention" data-fix="retention"> <span><strong>Uploaded build files pile up</strong> <span class="hint">Deletes stored files after some days</span></span></label>
+        </div>
+        <p class="problem" data-error="fixes" hidden></p>
+      </fieldset>
+      <fieldset class="group">
+        <legend>About the workflow</legend>
+        <div class="fields fields-top">
+          <div class="field">
+            <label for="f-language">Language</label>
+            <select id="f-language" name="language">
+              <option value="node">Node.js</option>
+              <option value="python">Python</option>
+              <option value="java">Java or Kotlin</option>
+              <option value="go">Go</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field" data-show="manager">
+            <label for="f-manager">Package manager</label>
+            <select id="f-manager" name="manager">
+              <option value="npm">npm</option>
+              <option value="pnpm">pnpm</option>
+              <option value="yarn">Yarn 1</option>
+            </select>
+          </div>
+          <div class="field" data-show="version">
+            <label for="f-version">Language version</label>
+            <input id="f-version" name="version" aria-describedby="h-version e-version" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="24">
+            <span class="hint" id="h-version">The version your project uses</span>
+            <span class="problem" id="e-version" data-error="version" hidden></span>
+          </div>
+          <div class="field">
+            <label for="f-branch">Branch you merge into</label>
+            <input id="f-branch" name="branch" aria-describedby="e-branch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="main">
+            <span class="problem" id="e-branch" data-error="branch" hidden></span>
+          </div>
+          <div class="field">
+            <label for="f-file">Workflow file name</label>
+            <input id="f-file" name="file" aria-describedby="e-file" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="ci.yml">
+            <span class="problem" id="e-file" data-error="file" hidden></span>
+          </div>
+          <div class="field">
+            <label for="f-required">Must these checks pass before a merge?</label>
+            <select id="f-required" name="required" aria-describedby="h-required">
+              <option value="unsure">Not sure</option>
+              <option value="yes">Yes, the branch rules require them</option>
+              <option value="no">No</option>
+            </select>
+            <span class="hint" id="h-required">Not sure builds the safe version</span>
+          </div>
+          <div class="field">
+            <label for="f-deploys">Does this workflow also deploy?</label>
+            <select id="f-deploys" name="deploys" aria-describedby="h-deploys">
+              <option value="no">No, it only tests or builds</option>
+              <option value="yes">Yes</option>
+            </select>
+            <span class="hint" id="h-deploys">Any job that publishes, releases or changes a server</span>
+          </div>
+          <div class="field" data-show="timeout">
+            <label for="f-slow">Slowest normal run, in minutes</label>
+            <input id="f-slow" name="slow" aria-describedby="h-slow e-slow" type="text" inputmode="numeric" autocomplete="off" value="10">
+            <span class="hint" id="h-slow">A run that worked, not one that got stuck</span>
+            <span class="problem" id="e-slow" data-error="slow" hidden></span>
+          </div>
+          <div class="field" data-show="other" hidden>
+            <label for="f-cachePath">Folder to cache</label>
+            <input id="f-cachePath" name="cachePath" aria-describedby="h-cachePath e-cachePath" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="~/.cargo/registry">
+            <span class="hint" id="h-cachePath">Where your tool keeps its downloads</span>
+            <span class="problem" id="e-cachePath" data-error="cachePath" hidden></span>
+          </div>
+          <div class="field" data-show="other" hidden>
+            <label for="f-lockFile">Lock file</label>
+            <input id="f-lockFile" name="lockFile" aria-describedby="h-lockFile e-lockFile" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="**/Cargo.lock">
+            <span class="hint" id="h-lockFile">The file that changes when packages change</span>
+            <span class="problem" id="e-lockFile" data-error="lockFile" hidden></span>
+          </div>
+          <div class="field" data-show="retention" hidden>
+            <label for="f-artifactPath">Folder you upload</label>
+            <input id="f-artifactPath" name="artifactPath" aria-describedby="e-artifactPath" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="dist">
+            <span class="problem" id="e-artifactPath" data-error="artifactPath" hidden></span>
+          </div>
+          <div class="field" data-show="retention" hidden>
+            <label for="f-retention">Days to keep uploads</label>
+            <input id="f-retention" name="retention" aria-describedby="h-retention e-retention" type="text" inputmode="numeric" autocomplete="off" value="7">
+            <span class="hint" id="h-retention">From 1 to 90</span>
+            <span class="problem" id="e-retention" data-error="retention" hidden></span>
+          </div>
+        </div>
+        <div data-show="paths" hidden>
+          <div class="fields fields-top">
+          <div class="field">
+            <label for="f-pathMode">How should files decide?</label>
+            <select id="f-pathMode" name="pathMode">
+              <option value="ignore">Skip the tests when only these files change</option>
+              <option value="only">Run the tests only when these files change</option>
+            </select>
+          </div>
+          </div>
+          <div class="field">
+            <label for="f-paths">Files, one pattern on each line</label>
+            <textarea id="f-paths" name="paths" aria-describedby="h-paths e-paths" rows="4" autocapitalize="off" spellcheck="false">**.md
+docs/**</textarea>
+            <span class="hint" id="h-paths">docs/** is everything in docs. **.md is every Markdown file. Start from the top folder of the repository.</span>
+            <span class="problem" id="e-paths" data-error="paths" hidden></span>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="result" data-status role="status"></p>
+    <p class="hidden-text" data-copied role="status"></p>
+    <div data-output hidden>
+      <h2 id="workflow">Your workflow</h2>
+      <p>Save it as <code data-file></code>. Lines marked "Saves money" are the fixes. It has not been run on your repository, so open it in a pull request and watch the first run.</p>
+      <pre class="yaml" tabindex="0" role="region" aria-label="Your workflow"><code data-code></code></pre>
+      <p class="cta-row"><button type="button" class="button" data-copy>Copy the workflow</button> <button type="button" class="button button-quiet" data-download>Download the file</button></p>
+
+      <h2 id="break">What could break</h2>
+      <ul class="facts" data-warnings></ul>
+
+      <h2 id="pieces">Already have a workflow? Paste these pieces</h2>
+      <p>Each piece starts at the left edge. YAML counts spaces, so indent the whole piece to match its new neighbors.</p>
+      <ol class="pieces" data-parts></ol>
+    </div>
+
+    <h2 id="traps">Four traps this tool steers around</h2>
+    <ul class="facts">
+      <li><strong>A path filter on a required check.</strong> GitHub leaves the check of a skipped workflow pending, and a pull request that requires it cannot be merged. A job skipped by a condition inside the workflow counts as passed. (<a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks">Required status checks</a>, <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">workflow syntax</a>)</li>
+      <li><strong>Canceling a deploy.</strong> <code>cancel-in-progress: true</code> stops whatever is running in the same group, a deploy included. (<a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency">Concurrency</a>)</li>
+      <li><strong>An old cache that keeps coming back.</strong> A saved cache cannot be changed, only replaced under a new key. So the key has to change when your packages do, which is why it is made from the lock file. (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching">Dependency caching</a>)</li>
+      <li><strong>A time limit that is too tight.</strong> A job may run for 360 minutes by default. Cutting that to just above your average stops good runs on a slow day. This tool uses twice your slowest normal run.</li>
+    </ul>
+    <p class="small">GitHub's rules were read in the source of its documentation on December 28, 2026, and each action's newest major version on its release page the same day. Self-hosted runners need a recent runner version for these actions: several of the release notes ask for 2.327.1 or later. pnpm/action-setup is made by the pnpm project, not GitHub.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
+      <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+      <li><a href="/actions-audit-site/calculator/">GitHub Actions cost calculator</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
