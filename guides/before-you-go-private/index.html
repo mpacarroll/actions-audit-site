@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before you make a repository private: work out the Actions bill | Actions Audit</title>
+  <meta name="description" content="Standard GitHub Actions runners are free on public repositories and metered on private ones. What starts counting, how to estimate it, and the budget to set.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/before-you-go-private/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Before you make a repository private: work out the Actions bill">
+  <meta property="og:description" content="Standard GitHub Actions runners are free on public repositories and metered on private ones. What starts counting, how to estimate it, and the budget to set.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/before-you-go-private/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Before you make a repository private: work out the Actions bill","description":"Standard GitHub Actions runners are free on public repositories and metered on private ones. What starts counting, how to estimate it, and the budget to set.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/before-you-go-private/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Before you make a repository private: work out the Actions bill</h1>
+<p>On a public repository, GitHub's standard runners are free. Make it private and every minute on them counts: first against your plan's included amount, then on your bill. Work out the monthly figure and set a budget before you switch.</p>
+<h2>What is free, and what is not</h2>
+<ul><li><strong>Free while public:</strong> standard GitHub-hosted runners, such as <code>ubuntu-latest</code>, <code>windows-latest</code> and <code>macos-latest</code>.</li><li><strong>Never free:</strong> larger runners. They are billed on public repositories too, so going private does not change their price.</li><li><strong>Still free after the switch:</strong> minutes on self-hosted runners, and standard runners used for Dependabot and GitHub Pages.</li></ul>
+<h2>What starts counting</h2>
+<ul><li><strong>Runner minutes.</strong> $0.006 a minute on standard Linux, $0.010 on Windows and $0.062 on macOS. Each job is rounded up to a whole minute.</li><li><strong>Artifact storage.</strong> Your plan includes some, shared with GitHub Packages. Past that it is $0.25 per GB a month.</li><li><strong>Cache storage.</strong> 10 GB per repository is included. You pay for more only if someone has raised the repository's cache limit.</li><li><strong>Copilot code review,</strong> if you use it. Its runner time is free on public repositories and metered on private ones.</li></ul>
+<h2>What your plan includes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Included usage by plan"><table>
+<thead><tr><th scope="col">Plan</th><th scope="col" class="num">Compute a month</th><th scope="col" class="num">Artifact storage</th></tr></thead>
+<tbody><tr><td>GitHub Free</td><td class="num">$12</td><td class="num">500 MB</td></tr><tr><td>GitHub Pro</td><td class="num">$18</td><td class="num">1 GB</td></tr><tr><td>GitHub Team</td><td class="num">$18</td><td class="num">2 GB</td></tr><tr><td>GitHub Enterprise Cloud</td><td class="num">$300</td><td class="num">50 GB</td></tr></tbody>
+</table></div>
+<p>This is for the whole account, not for each repository. If your other private repositories already use it up, the new one is billed from its first minute. Twelve dollars is 2,000 standard Linux minutes, or about 193 on macOS.</p>
+<h2>Estimate it from your recent runs</h2>
+<ol><li>Open the Actions tab and count last month's runs of each workflow.</li><li>Open one typical run of each. Note every job's time and its runner, and round each job up to a whole minute.</li><li>Multiply by the number of runs, and add up the minutes for each runner type.</li><li>Put the totals in the free <a href="/actions-audit-site/calculator/">GitHub Actions cost calculator</a> and choose your plan.</li></ol>
+<p>A worked example: 100 runs a month, each with a 7 minute Linux job and a 12 minute macOS job. That is 700 x $0.006 = $4.20, plus 1,200 x $0.062 = $74.40, or $78.60 in all. With nothing else using the $12 on GitHub Free, $66.60 is billed.</p>
+<p><strong>Allow for slower machines.</strong> The same Linux and Windows labels give you 4 processor cores and 16 GB of memory on a public repository, and 2 cores and 8 GB on a private one. Builds that use all the cores may take longer than your public runs show. Standard macOS machines are the same on both.</p>
+<h2>Set the budget before the switch</h2>
+<ol><li>In your billing settings, open Budgets and alerts and choose New budget.</li><li>Pick a product-level budget for Actions, then the scope: the whole account or this repository.</li><li>Enter the most you are willing to pay beyond the included amount.</li><li>Select <strong>Stop usage when budget limit is reached</strong>. Without it, GitHub emails you and the jobs keep running.</li><li>Turn on the threshold alerts, so you hear about it before jobs stop.</li></ol>
+<p>A budget counts only what is used after you make it. That is why it comes first. A stop also blocks the run that ships a fix, so leave some room. More in <a href="/actions-audit-site/guides/spending-limit/">how to set a GitHub Actions budget</a>.</p>
+<p>With no valid payment method on file, nothing extra is billed. Usage is blocked once the included amount is gone.</p>
+<h2>What else changes when you go private</h2>
+<p>GitHub <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility">lists the effects</a>. The ones most likely to surprise you:</p>
+<ul><li><strong>Stars and watchers are erased.</strong></li><li><strong>Public forks stay public.</strong> They are detached from your repository, so code already forked is still out there.</li><li><strong>On GitHub Free, a published Pages site is taken down.</strong> If it has a custom domain, change its DNS records first, or someone else could take the domain over.</li><li><strong>On GitHub Free, protected branches are for public repositories only.</strong> Required checks set there need a paid plan once the repository is private.</li><li><strong>Code scanning stops</strong> unless the repository has a GitHub Code Security license.</li></ul>
+<h2>If the estimate is too high</h2>
+<p>Fix the workflows first, while the minutes are still free. Limit push runs to your main branch so a commit does not <a href="/actions-audit-site/guides/double-runs/">run twice</a>, <a href="/actions-audit-site/guides/concurrency/">cancel replaced runs</a>, and keep <a href="/actions-audit-site/guides/macos-minutes/">macOS jobs</a> for work that needs a Mac.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/ci-cost-audit-checklist/">CI cost audit checklist for GitHub Actions</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The job was not acquired by Runner of type hosted | Actions Audit</title>
+  <meta name="description" content="GitHub gave up finding a machine for your GitHub Actions job, so no step ran. What the error means, how to tell it from a billing stop, and what to do now.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/runner-not-acquired/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The job was not acquired by Runner of type hosted">
+  <meta property="og:description" content="GitHub gave up finding a machine for your GitHub Actions job, so no step ran. What the error means, how to tell it from a billing stop, and what to do now.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/runner-not-acquired/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The job was not acquired by Runner of type hosted","description":"GitHub gave up finding a machine for your GitHub Actions job, so no step ran. What the error means, how to tell it from a billing stop, and what to do now.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/runner-not-acquired/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>The job was not acquired by Runner of type hosted</h1>
+<p>GitHub looked for one of its own machines to run your job, did not get one, and gave up. None of your steps ran. Re-run only that job, and move Mac jobs off pull requests if it keeps happening.</p>
+<p>The full message is:</p>
+<pre><code>The job was not acquired by Runner of type hosted
+even after multiple attempts</code></pre>
+<h2>Why it happens</h2>
+<p>The message itself does not say why. What GitHub has said depends on the machine you asked for:</p>
+<ul><li><strong>macOS:</strong> too few Macs at busy times. On November 20, 2026, a maintainer of GitHub's runner images called it <a href="https://github.com/actions/runner-images/issues/15291">a capacity issue with the hosted macOS runners</a>. On December 13, a GitHub product lead said much the same <a href="https://github.com/orgs/community/discussions/211885">in GitHub's community forum</a>, and said more Macs were planned for January. GitHub's documentation also says macOS jobs <a href="https://docs.github.com/en/actions/reference/limits">may take longer to start</a> when demand is high.</li><li><strong>Linux and Windows:</strong> we found no general explanation from GitHub, so treat the cause as unknown and start with the status page.</li></ul>
+<p>Some users also report a second note on their macOS jobs that mentions "capacity constraints". If yours has it, that points to the same cause.</p>
+<h2>What it is not</h2>
+<ul><li><strong>Not your code.</strong> The job stopped before the first step, so your tests neither passed nor failed.</li><li><strong>Not <code>timeout-minutes</code>.</strong> That setting limits how long a job may run, and this one never started. The same maintainer said GitHub cancels a waiting macOS job by itself after 15 minutes.</li><li><strong>Not proof of a billing problem.</strong> The message says nothing about payment. Rule billing out with the check below.</li></ul>
+<h2>How to tell it from a billing stop or a queue</h2>
+<ul><li><strong>A billing stop.</strong> In your billing settings, open Budgets and alerts. Usage is blocked when a budget with <strong>Stop usage when budget limit is reached</strong> has run out, or when the included amount is gone and there is no valid payment method. If neither is true, billing is unlikely to be the cause. If one is, see <a href="/actions-audit-site/guides/minutes-used-up/">what to do when minutes run out</a>.</li><li><strong>A concurrency group.</strong> A job held back by your own <code>concurrency:</code> rule shows as pending. By default, a newer one in the same group cancels it.</li><li><strong>Your plan's job limit.</strong> GitHub Free, Pro and Team run at most 5 macOS jobs at once across the account, and Enterprise Cloud 50. Look in the Actions tab for other Mac jobs running at the same time.</li></ul>
+<h2>What to do now</h2>
+<ol><li><strong>Check <a href="https://www.githubstatus.com">GitHub's status page</a>.</strong> If Actions has an open incident, wait for it to close. It does not list single runner types, so a Mac shortage may not show there.</li><li><strong>Re-run only what failed.</strong> Open the run, choose Re-run jobs, then Re-run failed jobs. Or use the GitHub CLI:<pre><code>gh run rerun RUN_ID --failed</code></pre></li><li><strong>Do not keep pressing it.</strong> The maintainer first suggested a re-run, then corrected that: it does not reliably help, and can take several attempts. Try again at a quieter hour.</li></ol>
+<p>Switching between macOS labels may not help either. The maintainer had seen it on <code>macos-15</code> and <code>macos-26</code>, and at times on <code>macos-15-intel</code>.</p>
+<h2>Stop it blocking your merges</h2>
+<p>Run the tests on Linux for every pull request, and start the Mac job only after a merge to <code>main</code>:</p>
+<pre><code>on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "your tests here"
+  ios:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: macos-latest
+    steps:
+      - run: echo "your Mac build here"</code></pre>
+<ul><li>In your branch rules, make <code>test</code> the one required check. A required check that was canceled does not count as passed, so requiring a Mac job can hold up every merge.</li><li>Drafts and ordinary pull requests no longer ask for a Mac.</li><li>The trade: a fault that only shows on a Mac turns up after the merge. Do not release until the <code>ios</code> job has passed.</li></ul>
+<h2>What it costs</h2>
+<ul><li><strong>The job that never started:</strong> GitHub's billing page does not cover this case by name. It says compute is billed on the processing time each runner uses, and this job had no runner. To check yours in a private repository, open the run and choose Usage.</li><li><strong>The jobs around it:</strong> these count as usual in a private repository. If you re-run everything, the Linux jobs that passed are billed again, which is one more reason to re-run only what failed.</li><li><strong>The Mac job, once it runs:</strong> $0.062 a minute at list price, against $0.006 on standard Linux. Fewer Mac runs means a smaller bill as well as fewer waits.</li></ul>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

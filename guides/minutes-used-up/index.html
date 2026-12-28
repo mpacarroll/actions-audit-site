@@ -32,7 +32,7 @@
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>GitHub Actions minutes used up: what to do today</h1>
-<p>Your plan includes a monthly amount of Actions usage. When it runs out, one of two things happens: extra usage is billed to your account, or jobs stop because a budget or a missing payment method blocks it.</p>
+<p>Your plan includes a monthly amount of Actions usage. When it runs out, one of two things happens: extra usage is billed to your account, or jobs stop because a budget or a missing payment method blocks it. If your error says the job was not acquired by a runner, that is <a href="/actions-audit-site/guides/runner-not-acquired/">a different problem</a>.</p>
 <h2>How much you had</h2>
 <p>GitHub counts the included amount in dollars, and each minute is taken out of it at the runner's price. When we checked (December 2026), GitHub Free included $12 a month, Pro and Team $18, and Enterprise Cloud $300.</p>
 <p>That goes a long way on Linux and not far on macOS. Twelve dollars is about 2,000 minutes on a standard Linux runner, or about 193 minutes on a standard macOS one. The amount resets at the start of each billing cycle.</p>
@@ -42,7 +42,7 @@
 <h2>Stop it happening next month</h2>
 <ul><li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> and find the workflow that used the most.</li><li>Cancel superseded runs with a <a href="/actions-audit-site/guides/concurrency/">concurrency rule</a>.</li><li>Limit push runs to your main branch, so a pull request does not <a href="/actions-audit-site/guides/double-runs/">run everything twice</a>.</li><li>Turn on the included usage alerts. GitHub emails you at 90% and at 100%.</li></ul>
 <h2>One thing not to do</h2>
-<p>Do not make a private repository public to get free minutes, unless you meant to publish the code. Standard runners are free there, but so is everybody's view of your source and its history.</p>
+<p>Do not make a private repository public to get free minutes, unless you meant to publish the code. Standard runners are free there, but so is everybody's view of your source and its history. Going the other way, <a href="/actions-audit-site/guides/before-you-go-private/">work out the bill first</a>.</p>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
 
