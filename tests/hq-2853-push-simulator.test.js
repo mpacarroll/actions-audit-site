@@ -125,8 +125,8 @@ test("the summary is honest when canceling saves nothing or waiting is cheaper",
 });
 
 test("boxes take the numbers they say they take", () => {
-  assert.deepEqual(["10", "0.5", ".5", "1,0", "4."].map((v) => S.seconds(v, 600)), [600, 30, 30, 600, 240]);
-  for (const bad of ["", "0", "0.05", "1.25", "-1", "601", "ten", "1e2", "."]) assert.equal(S.seconds(bad, 600), null, bad);
+  assert.deepEqual(["10", "0.5", ".5", "10.0", "4."].map((v) => S.seconds(v, 600)), [600, 30, 30, 600, 240]);
+  for (const bad of ["", "0", "1,0", "1,5", "0.05", "1.25", "-1", "601", "ten", "1e2", "."]) assert.equal(S.seconds(bad, 600), null, bad);
   assert.equal(S.seconds("0.1", 600), 6);
   assert.deepEqual(["1", "12", "13", "0", "1.5", ""].map((v) => S.whole(v, 12)), [1, 12, null, null, null, null]);
   assert.deepEqual([0, 30, 246, 72000].map(S.clock), ["0", "0.5", "4.1", "1,200"]);
@@ -136,7 +136,7 @@ test("boxes take the numbers they say they take", () => {
 test("prices and money match the calculator page and estimator.js", () => {
   const calc = read("calculator/index.html"), page = read("tools/push-simulator/index.html");
   const theirs = [...calc.matchAll(/data-mills="(\d+)"/g)].map((m) => m[1]).sort();
-  const ours = [...page.matchAll(/<option data-mills="(\d+)">.*, \$([\d.]+) a minute</g)];
+  const ours = [...page.matchAll(/<option(?: data-limit="15")? data-mills="(\d+)">.*, \$([\d.]+) a minute</g)];
   for (const m of ours) assert.equal(Math.round(Number(m[2]) * 1000), Number(m[1]));
   assert.equal(ours.length, 11);
   assert.deepEqual(ours.map((m) => m[1]).sort(), theirs);

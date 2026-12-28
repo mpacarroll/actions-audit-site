@@ -68,7 +68,7 @@
           <select id="runner" data-runner>
             <option data-mills="6">Linux, 2-core (ubuntu-latest), $0.006 a minute</option>
             <option data-mills="5">Linux arm64, 2-core, $0.005 a minute</option>
-            <option data-mills="2">Linux, 1-core, $0.002 a minute</option>
+            <option data-limit="15" data-mills="2">Linux, 1-core, $0.002 a minute</option>
             <option data-mills="10">Windows, 2-core, $0.010 a minute</option>
             <option data-mills="62">macOS, 3 or 4-core (macos-latest), $0.062 a minute</option>
             <option data-mills="12">Linux, 4-core, $0.012 a minute</option>
@@ -168,9 +168,11 @@
       <li>A canceled job stops at once here. GitHub gives a job some time to shut down, with a limit of 5 minutes.</li>
       <li>Your plan includes some usage each month. If you stay inside it, fewer minutes leave more of it for other work, and your bill does not change.</li>
       <li>Standard runners in public repositories and self-hosted runners cost nothing in GitHub minutes. Do not use the dollar figures for those.</li>
+      <li>Linux with 4 cores or more, Windows with 8, and macOS with 5 or 12 are larger runners. They need a Team or Enterprise Cloud plan.</li>
+      <li>GitHub stops a job after 360 minutes, or after 15 on the 1-core runner, so longer times are refused.</li>
       <li>Dollars are rounded to the cent. This is an estimate, not a bill.</li>
     </ul>
-    <p class="small">From GitHub's pages on <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency">concurrency</a>, <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation">how a run is canceled</a>, <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">required checks</a>, <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing</a> and <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner prices</a>, read in GitHub's public docs source on December 28, 2026. GitHub changes them.</p>
+    <p class="small">From GitHub's pages on <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency">concurrency</a>, <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation">how a run is canceled</a>, <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">required checks</a>, <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing</a>, <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner prices</a>, <a href="https://docs.github.com/en/actions/reference/limits">job limits</a> and <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners#single-cpu-runners">the 1-core runner</a>, read in GitHub's public docs source on December 28, 2026. GitHub changes them.</p>
 
     <h2 id="help">Have it found for you</h2>
     <div class="price-card">

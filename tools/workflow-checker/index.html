@@ -37,6 +37,7 @@
     <h1>GitHub Actions workflow checker</h1>
     <p class="lede">Paste one workflow file. You get a list of what in it may be costing you money, and the change to make.</p>
     <p>The check runs inside this page. Your file is not uploaded, sent or saved.</p>
+    <noscript><p class="notice">This page needs JavaScript to check a file. The result below is for the example only, and the buttons do not work. <a href="#checks">What it checks for</a> links a guide for each point, so you can look by hand.</p></noscript>
 
     <form data-checker>
       <div class="field">
@@ -79,16 +80,16 @@ jobs:
     <h2 id="result" tabindex="-1">What we found</h2>
     <p class="result" data-summary role="status">7 things to look at, 3 of them first.</p>
     <div data-findings>
-<section><h3>Your file</h3><ol class="findings"><li><h4>One commit starts this workflow twice</h4><p class="small">Look at this first. <code>on: push</code> and <code>on: pull_request</code>.</p><p><code>push</code> has no branch filter, and <code>pull_request</code> is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both.</p><pre><code>on:
+<section><h3>Your file</h3><ol class="findings"><li><h4>One commit starts this workflow twice</h4><p class="small">Look at this first. <code>on: push</code> and <code>on: pull_request</code>.</p><p><code>push</code> has no branch filter, and <code>pull_request</code> is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both. If your main branch is not called <code>main</code>, change the name.</p><pre><code>on:
   push:
     branches: [main]
   pull_request:</code></pre><p><a href="/actions-audit-site/guides/double-runs/">Stop runs that fire twice</a></p></li><li><h4>It runs on a hosted Mac</h4><p class="small">Look at this first. Job <code>ios</code>, on <code>macos-latest</code>.</p><p>A standard macOS minute is $0.062 at GitHub's list price. A standard Linux minute is $0.006, about a tenth of that. Only steps that use Apple's tools need a Mac, so move the rest to a Linux job, or run this job on a Mac you own.</p><pre><code># a job that uses no Apple tools:
 runs-on: ubuntu-latest
 
 # or, on a Mac you own (private repositories only):
-# runs-on: [self-hosted, macOS]</code></pre><p><a href="/actions-audit-site/guides/macos-minutes/">Which jobs need a Mac</a></p></li><li><h4>Old runs keep going after a new commit</h4><p class="small">Look at this first. The whole workflow, which has no <code>concurrency:</code> block.</p><p>When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it. If the workflow deploys or publishes, set <code>cancel-in-progress: false</code> instead, so a deploy is never cut in half.</p><pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre><p><a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a></p></li><li><h4>A change to the docs starts it too</h4><p class="small">Worth a look. <code>on: push</code> and <code>on: pull_request</code>.</p><p>There is no path filter, so a typo fix in the README runs everything. Before you add one, check your branch rules: when a path filter skips a workflow, a required check stays pending and blocks the merge.</p><pre><code>on:
+# runs-on: [self-hosted, macOS]</code></pre><p><a href="/actions-audit-site/guides/macos-minutes/">Which jobs need a Mac</a></p></li><li><h4>Old runs keep going after a new commit</h4><p class="small">Look at this first. The whole workflow, which has no <code>concurrency:</code> block.</p><p>When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on <code>main</code> finish. If the workflow deploys or publishes, use <code>group: ${{ github.workflow }}-${{ github.ref }}</code> and <code>cancel-in-progress: ${{ github.event_name == 'pull_request' }}</code> instead, so deploys take turns and none is cut in half. If your main branch is not called <code>main</code>, change the name.</p><pre><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre><p><a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a></p></li><li><h4>A change to the docs starts it too</h4><p class="small">Worth a look. <code>on: push</code> and <code>on: pull_request</code>.</p><p>There is no path filter, so a typo fix in the README runs everything. Before you add one, check your branch rules: when a path filter skips a workflow, a required check stays pending and blocks the merge.</p><pre><code>on:
   pull_request:
     paths-ignore:
       - '**.md'

@@ -46,12 +46,16 @@
     return map;
   }
 
-  // Which commits start a push run: every branch, some branches, or tags only.
+  var PATTERN = /[*?+[\]!]/; // the characters GitHub reads as a pattern in a branch name
+
+  // Which commits start a push run: every branch, "many" (a pattern that can match the branch
+  // behind a pull request), the branches named, or tags only.
   function pushReach(push) {
     if (!isMap(push)) return "all";
     var branches = list(push.branches).map(text);
-    if (has(push, "branches")) return branches.some(function (b) { return b === "*" || b === "**"; }) ? "all" : "some";
-    if (has(push, "branches-ignore")) return "some";
+    if (has(push, "branches")) return branches.some(function (b) { return b === "*" || b === "**"; }) ? "all"
+      : branches.some(function (b) { return b.charAt(0) !== "!" && PATTERN.test(b); }) ? "many" : "some";
+    if (has(push, "branches-ignore")) return list(push["branches-ignore"]).map(text).indexOf("**") >= 0 ? "tags" : "many";
     if (has(push, "tags") || has(push, "tags-ignore")) return "tags";
     return "all";
   }
@@ -60,6 +64,16 @@
   function followsCommits(pr) {
     if (!isMap(pr) || !has(pr, "types")) return true;
     return list(pr.types).indexOf("synchronize") >= 0;
+  }
+
+  // The branch work is merged into, as far as the file names one. "" when it does not.
+  function mainBranch(on) {
+    var named = [];
+    ["push", "pull_request", "pull_request_target"].forEach(function (e) {
+      if (isMap(on[e])) named = named.concat(list(on[e].branches).map(text));
+    });
+    named = named.filter(function (b) { return b && !PATTERN.test(b); });
+    return ["main", "master"].filter(function (b) { return named.indexOf(b) >= 0; })[0] || named[0] || "";
   }
 
   // ---- Schedules ----------------------------------------------------------------------
@@ -92,14 +106,21 @@
     return set;
   }
 
+  // GitHub starts a schedule once every 5 minutes at most, so of a day's times (in minutes)
+  // this keeps the ones that are 5 or more after the last one kept.
+  function spaced(times) {
+    var last = -Infinity;
+    return times.filter(function (t) { if (t - last < 5) return false; last = t; return true; });
+  }
+
   // Runs in an average 30 days, counted over a year. null when it is not a cron line.
-  function runsPerMonth(cron) {
+  // written: what the line asks for. runs: the most GitHub starts.
+  function schedule(cron) {
     var f = text(cron).trim().split(/\s+/);
     if (f.length !== 5) return null;
     var min = cronField(f[0], 0, 59), hour = cronField(f[1], 0, 23), dom = cronField(f[2], 1, 31);
-    var month = cronField(f[3], 1, 12, MONTHS, 1), dow = cronField(f[4], 0, 7, DAYS, 0);
+    var month = cronField(f[3], 1, 12, MONTHS, 1), dow = cronField(f[4], 0, 6, DAYS, 0);
     if (!min || !hour || !dom || !month || !dow) return null;
-    if (dow[7]) dow[0] = true;
     // Cron runs on either day field when both are set, and on the one that is set otherwise.
     var either = f[2][0] !== "*" && f[4][0] !== "*";
     var days = 0;
@@ -108,8 +129,12 @@
       var a = Boolean(dom[d.getUTCDate()]), b = Boolean(dow[d.getUTCDay()]);
       if (either ? a || b : a && b) days += 1;
     }
-    return Math.round(Object.keys(min).length * Object.keys(hour).length * days / 365 * 30);
+    var times = [];
+    Object.keys(hour).forEach(function (h) { Object.keys(min).forEach(function (m) { times.push(h * 60 + Number(m)); }); });
+    var monthly = function (perDay) { return Math.round(perDay * days / 365 * 30); };
+    return { written: monthly(times.length), runs: monthly(spaced(times.sort(function (a, b) { return a - b; })).length) };
   }
+  function runsPerMonth(cron) { var s = schedule(cron); return s && s.runs; }
 
   // ---- Matrices -----------------------------------------------------------------------
 
@@ -249,7 +274,18 @@
 
   // ---- The check ----------------------------------------------------------------------
 
-  var FIX_CANCEL = "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}";
+  var asText = function (s) { return "'" + s.replace(/'/g, "''") + "'"; }; // in YAML and in an expression
+  var plainName = function (s) { return /^[A-Za-z][\w./-]*$/.test(s) && !/^(true|false|null|yes|no|on|off|y|n)$/i.test(s) ? s : asText(s); };
+
+  // The rule on /guides/concurrency/: a new push cancels the old run, and each run on the main
+  // branch has a group of its own, so none of those is canceled or replaced while it waits.
+  function fixCancel(branch) {
+    return "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref == " + asText("refs/heads/" + branch) + " && github.run_id || github.ref }}\n  cancel-in-progress: true";
+  }
+  // With no pull request event the point is the waiting run, so the main branch keeps one group.
+  function fixQueue(branch) {
+    return "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != " + asText("refs/heads/" + branch) + " }}";
+  }
 
   // Guides are paths on this site. Every code here has one, and a test opens each.
   var GUIDES = {
@@ -320,14 +356,19 @@
     var commits = (push && reach !== "tags") || pr; // starts by itself when code changes
     var auto = push || pr || has(on, "schedule");
     var paid = hosted.length > 0 || reused.length > 0;
+    var named = mainBranch(on), branch = named || "main";
+    var rename = named ? "" : " If your main branch is not called `main`, change the name.";
 
     // Runs
-    if (paid && push && reach === "all" && has(on, "pull_request") && followsCommits(on.pull_request)) {
+    if (paid && push && (reach === "all" || reach === "many") && has(on, "pull_request") && followsCommits(on.pull_request)) {
       var guarded = jobs.length > 0 && jobs.every(function (j) { return /github\.event_name|pull_request\.head\.repo/.test(text(j.job.if)); });
       if (guarded) notes.push("It runs on both `push` and `pull_request`, and every job has a condition on the event. Open a pull request and see whether one commit starts the work twice.");
+      else if (reach === "many") add("DOUBLE-FIRE", 2, "One commit may start this workflow twice", "`on: push` and `on: pull_request`",
+        "The branch filter on `push` still lets some working branches through, and `pull_request` is on as well. A commit on one of those branches with an open pull request is built once for each, and you pay for both. This starts `push` runs on the main branch only. If you need them on other branches, such as release branches, add those names." + rename,
+        "on:\n  push:\n    branches: [" + plainName(branch) + "]\n  pull_request:");
       else add("DOUBLE-FIRE", 1, "One commit starts this workflow twice", "`on: push` and `on: pull_request`",
-        "`push` has no branch filter, and `pull_request` is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both.",
-        "on:\n  push:\n    branches: [main]\n  pull_request:");
+        "`push` has no branch filter, and `pull_request` is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both." + rename,
+        "on:\n  push:\n    branches: [" + plainName(branch) + "]\n  pull_request:");
     }
 
     // Runners
@@ -352,14 +393,14 @@
 
     // Schedules
     if (has(on, "schedule") && paid) {
-      var total = 0, bad = 0;
+      var total = 0, bad = 0, asked = 0;
       list(on.schedule).forEach(function (s) {
-        var n = runsPerMonth(isMap(s) ? s.cron : "");
-        if (n === null) bad += 1; else total += n;
+        var n = schedule(isMap(s) ? s.cron : "");
+        if (n === null) bad += 1; else { total += n.runs; asked += n.written; }
       });
       if (bad) notes.push("We could not read " + plural(bad, "of the `cron` lines", "of the `cron` lines") + ", so it is not counted.");
       if (total > MONTHLY_DAILY) add("SCHEDULE", total >= MONTHLY_OFTEN ? 1 : 2, "It runs on a timer about " + total.toLocaleString("en-US") + " times a month", "`on: schedule`",
-        "It runs whether or not anything changed. Each hosted job is rounded up to a whole minute, so a job that starts every time bills at least " + total.toLocaleString("en-US") + " minutes a month. Ask who reads the result, then run it as rarely as they need.",
+        (asked > total ? "The file asks for about " + asked.toLocaleString("en-US") + ", but GitHub starts a schedule once every 5 minutes at most. " : "") + "It runs whether or not anything changed. Each hosted job is rounded up to a whole minute, so a job that starts every time bills at least " + total.toLocaleString("en-US") + " minutes a month. Ask who reads the result, then run it as rarely as they need.",
         "# once each weekday\non:\n  schedule:\n    - cron: '17 6 * * 1-5'");
     }
 
@@ -381,13 +422,13 @@
       var group = isMap(top) ? text(top.group) : text(top);
       var cancels = blocks.some(function (c) { return isMap(c) && !off(c["cancel-in-progress"]); });
       if (!blocks.length) add("NO-CANCEL", pr ? 1 : 2, "Old runs keep going after a new commit", "The whole workflow, which has no `concurrency:` block",
-        pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it. If the workflow deploys or publishes, set `cancel-in-progress: false` instead, so a deploy is never cut in half."
-          : "When several commits land close together, each one runs to the end. A concurrency group lets a newer run take the place of one that is still waiting. If the workflow deploys or publishes, set `cancel-in-progress: false`.",
-        FIX_CANCEL);
+        pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on `" + branch + "` finish. If the workflow deploys or publishes, use `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` instead, so deploys take turns and none is cut in half." + rename
+          : "When several commits land close together, each one runs to the end. A concurrency group lets a newer run take the place of one that is still waiting. If the workflow deploys or publishes, set `cancel-in-progress: false`." + rename,
+        pr ? fixCancel(branch) : fixQueue(branch));
       else if (/github\.(run_id|run_number|sha)/.test(group) && !/\|\|/.test(group)) add("NO-CANCEL", pr ? 1 : 2, "The concurrency group never matches an older run", "`concurrency:` at the top of the file",
-        "The group name contains a value that is new for every run or commit, so no run ever cancels another. Name the group after the branch.", FIX_CANCEL);
+        "The group name contains a value that is new for every run or commit, so no run ever cancels another. Name the group after the branch." + rename, pr ? fixCancel(branch) : fixQueue(branch));
       else if (pr && !cancels) add("NO-CANCEL", 2, "New commits wait for the old run instead of canceling it", "The `concurrency:` block, which does not set `cancel-in-progress`",
-        "Runs take turns, so the run for the older commit still finishes and is still billed. Leave it this way if the workflow deploys. Otherwise let the new run cancel the old one.", FIX_CANCEL);
+        "Runs take turns, so the run for the older commit still finishes and is still billed. Leave it this way if the workflow deploys. Otherwise let the new run cancel the old one." + rename, fixCancel(branch));
     }
 
     if (kinds.windows) add("WINDOWS", 2, "It runs on Windows", names(kinds.windows.ids) + ", on " + labelsOf("windows"),
@@ -424,8 +465,10 @@
       "We see a Docker build with no `cache-from`. A hosted runner has no layers from the last build, so every layer is made again.",
       "- uses: docker/setup-buildx-action@v4\n- uses: docker/build-push-action@v7\n  with:\n    cache-from: type=gha\n    cache-to: type=gha,mode=max");
 
-    var bare = hosted.filter(function (j) { return !has(j.job, "timeout-minutes"); });
-    var long = hosted.filter(function (j) { return Number(j.job["timeout-minutes"]) > LONG_TIMEOUT; });
+    // GitHub stops a job on the 1-core runner after 15 minutes, so none can be stuck for hours there.
+    var slow = hosted.filter(function (j) { return j.runners.some(function (r) { return r.kind !== "self" && !/^ubuntu-slim$/i.test(r.label); }); });
+    var bare = slow.filter(function (j) { return !has(j.job, "timeout-minutes"); });
+    var long = slow.filter(function (j) { return Number(j.job["timeout-minutes"]) > LONG_TIMEOUT; });
     if (bare.length || long.length) add("TIMEOUT", 2, "A stuck job can run for hours",
       (bare.length ? names(idsOf(bare)) + ", with no `timeout-minutes`" : "") + (bare.length && long.length ? ". " : "") + (long.length ? names(idsOf(long)) + ", with a limit over " + LONG_TIMEOUT + " minutes" : ""),
       "GitHub stops a job after 360 minutes if you set no limit. At list price, 360 minutes is " + dollars(360 * MILLS.linux) + " on a standard Linux runner and " + dollars(360 * MILLS.macos) + " on a standard Mac. Set the limit a little above the slowest normal run.",

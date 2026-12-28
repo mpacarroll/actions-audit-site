@@ -57,25 +57,26 @@
           <select id="runner" data-runner>
             <option data-mills="6">Linux, 2-core (ubuntu-latest), $0.006 a minute</option>
             <option data-mills="5">Linux arm64, 2-core, $0.005 a minute</option>
-            <option data-mills="2">Linux, 1-core, $0.002 a minute</option>
+            <option data-limit="15" data-mills="2">Linux, 1-core, $0.002 a minute</option>
             <option data-mills="10">Windows, 2-core, $0.010 a minute</option>
             <option data-mills="62">macOS, 3 or 4-core (macos-latest), $0.062 a minute</option>
-            <option data-mills="12">Linux, 4-core, $0.012 a minute</option>
-            <option data-mills="22">Linux, 8-core, $0.022 a minute</option>
-            <option data-mills="42">Linux, 16-core, $0.042 a minute</option>
-            <option data-mills="42">Windows, 8-core, $0.042 a minute</option>
-            <option data-mills="77">macOS, 12-core, $0.077 a minute</option>
-            <option data-mills="102">macOS, 5-core (M2 Pro), $0.102 a minute</option>
+            <option data-larger data-mills="12">Linux, 4-core, $0.012 a minute</option>
+            <option data-larger data-mills="22">Linux, 8-core, $0.022 a minute</option>
+            <option data-larger data-mills="42">Linux, 16-core, $0.042 a minute</option>
+            <option data-larger data-mills="42">Windows, 8-core, $0.042 a minute</option>
+            <option data-larger data-mills="77">macOS, 12-core, $0.077 a minute</option>
+            <option data-larger data-mills="102">macOS, 5-core (M2 Pro), $0.102 a minute</option>
           </select>
         </div>
         <div class="field">
           <label for="plan">Your GitHub plan</label>
-          <select id="plan" data-plan>
+          <select id="plan" aria-describedby="plan-error" data-plan>
           <option value="free" data-included="12">GitHub Free, $12 included a month</option>
           <option value="pro" data-included="18">GitHub Pro, $18 included a month</option>
           <option value="team" data-included="18">GitHub Team, $18 included a month</option>
           <option value="enterprise" data-included="300">GitHub Enterprise Cloud, $300 included a month</option>
         </select>
+          <p class="field-error" id="plan-error" data-plan-error role="alert" hidden></p>
         </div>
       </div>
     </form>
@@ -118,7 +119,7 @@
 
     <h2 id="rules">What GitHub says about schedules</h2>
     <ul>
-      <li>The shortest interval is once every 5 minutes.</li>
+      <li>The shortest interval is once every 5 minutes. A line that asks for more is counted at that rate.</li>
       <li>Times are UTC, unless you add a <code>timezone</code> with an IANA name, such as <code>America/New_York</code>.</li>
       <li>Only the workflow file on the default branch counts.</li>
       <li>In a public repository, schedules turn off by themselves after 60 days with no repository activity.</li>
@@ -132,6 +133,7 @@
       <li>A typical month is the average over the full 400-year calendar cycle, so leap years and short months are in it.</li>
       <li>Standard runners in public repositories and self-hosted runners cost nothing in GitHub minutes. Do not use the dollar figures for those.</li>
       <li>Larger runners need a Team or Enterprise Cloud plan.</li>
+      <li>GitHub stops a job after 360 minutes, or after 15 on the 1-core runner, so longer times are refused. The <a href="https://docs.github.com/en/actions/reference/limits">limits page</a> and the <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners#single-cpu-runners">runner page</a> were read the same day.</li>
       <li>Storage, taxes and any price your company agreed with GitHub are left out.</li>
       <li>GitHub does not spell out how the two day fields combine, so this page follows common cron programs and says so when it matters. A month you name always has to match.</li>
       <li>If your job stops early when nothing changed, enter the minutes it takes on a normal day.</li>

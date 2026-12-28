@@ -109,17 +109,29 @@
     return commas(Math.floor(tenths / 10)) + (tenths % 10 ? "." + tenths % 10 : "");
   }
 
+  // A comma may only stand between groups of three digits, so 1,5 is refused and never read
+  // as 15.
+  function ungroup(text) {
+    var t = String(text).trim();
+    return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t) ? t.replace(/,/g, "") : t;
+  }
   // Minutes with at most one decimal place, as whole seconds. null when out of range.
   function seconds(text, max) {
-    var clean = String(text).replace(/[,\s]/g, "");
+    var clean = ungroup(text);
     if (!/^(\d+(\.\d?)?|\.\d)$/.test(clean)) return null;
     var n = Math.round(Number(clean) * 60);
     return n >= 6 && n <= max * 60 ? n : null;
   }
   function whole(text, max) {
-    var clean = String(text).replace(/[,\s]/g, "");
+    var clean = ungroup(text);
     var n = Number(clean);
     return /^\d+$/.test(clean) && n >= 1 && n <= max ? n : null;
+  }
+
+  // What is wrong with a job of this many seconds, or "". limit: minutes until GitHub stops it.
+  function lengthProblem(length, limit) {
+    if (length === null) return "Use minutes from 0.1 to " + limit + ", with one decimal place at most.";
+    return length > limit * 60 ? "This runner stops a job at " + limit + " minutes. Enter " + limit + " or less." : "";
   }
 
   function verdict(t, times) {
@@ -160,7 +172,7 @@
     var boxes = {
       pushes: { read: function (v) { return whole(v, 12); }, help: "Use a whole number from 1 to 12." },
       gap: { read: function (v) { return seconds(v, 600); }, help: "Use minutes from 0.1 to 600, with one decimal place at most." },
-      length: { read: function (v) { return seconds(v, 360); }, help: "Use minutes from 0.1 to 360, with one decimal place at most." },
+      length: { read: function (v) { return seconds(v, 360); } }, // the message comes from lengthProblem
       jobs: { read: function (v) { return whole(v, 256); }, help: "Use a whole number from 1 to 256." },
       times: { read: function (v) { return whole(v, 10000); }, help: "Use a whole number from 1 to 10,000." }
     };
@@ -311,11 +323,13 @@
     function run() {
       pause();
       var v = {}, ok = true;
+      var option = $("runner").options[$("runner").selectedIndex], limit = Number(option.getAttribute("data-limit")) || 360;
       Object.keys(boxes).forEach(function (name) {
         var input = $(name), error = $(name + "-error");
         v[name] = boxes[name].read(input.value);
-        var bad = v[name] === null;
-        error.textContent = bad ? boxes[name].help : "";
+        var wrong = name === "length" ? lengthProblem(v[name], limit) : v[name] === null ? boxes[name].help : "";
+        var bad = Boolean(wrong);
+        error.textContent = wrong;
         error.hidden = !bad;
         if (bad) { ok = false; input.setAttribute("aria-invalid", "true"); } else input.removeAttribute("aria-invalid");
       });
@@ -324,7 +338,7 @@
       if (!ok) { now = null; $("summary").textContent = "Fix the marked box to see the runs."; return; }
       var pushes = [], all = {}, t = {};
       for (var i = 0; i < v.pushes; i++) pushes.push(i * v.gap);
-      var job = { length: v.length, jobs: v.jobs, rule: $("rule").value, mills: Number($("runner").options[$("runner").selectedIndex].getAttribute("data-mills")) };
+      var job = { length: v.length, jobs: v.jobs, rule: $("rule").value, mills: Number(option.getAttribute("data-mills")) };
       MODES.forEach(function (m) { all[m] = simulate(pushes, v.length, m); t[m] = totals(all[m], job); });
       var list = moments(all);
       now = { all: all, job: job, moments: list, end: list[list.length - 1] };
@@ -374,7 +388,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = { MODES: MODES, simulate: simulate, stateAt: stateAt, jobMinutes: jobMinutes, bill: bill, totals: totals, moments: moments, whatHappens: whatHappens, money: money, clock: clock, seconds: seconds, whole: whole, verdict: verdict, axisStep: axisStep };
+    module.exports = { MODES: MODES, simulate: simulate, stateAt: stateAt, jobMinutes: jobMinutes, bill: bill, totals: totals, moments: moments, whatHappens: whatHappens, money: money, clock: clock, seconds: seconds, whole: whole, lengthProblem: lengthProblem, verdict: verdict, axisStep: axisStep };
   } else if (root.document) {
     if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", function () { start(root.document); });
     else start(root.document);
