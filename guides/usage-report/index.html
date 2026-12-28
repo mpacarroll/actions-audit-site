@@ -45,7 +45,7 @@
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Read your GitHub Actions usage report in five minutes</h1>
-    <p>GitHub's usage report is a CSV with one row per day, per product, per workflow. It answers the question every surprise bill raises: which workflow, on which runner, used the minutes. Here is how to read it with nothing but a spreadsheet.</p>
+    <p>GitHub's usage report is a CSV that adds up usage by day. The detailed version has a separate row for each runner type, repository, workflow and user, so one workflow can have several rows on one day. It answers the question every surprise bill raises: which workflow, on which runner, used the minutes. Here is how to read it with nothing but a spreadsheet.</p>
     <p>Or let the free <a href="/actions-audit-site/tools/usage-reader/">usage report reader</a> do the sums in your browser.</p>
 
     <h2>Minute 1: download it</h2>
@@ -59,7 +59,7 @@
       <li><code>sku</code>: the runner, for example <code>actions_linux</code>, <code>actions_windows</code> or <code>actions_macos</code>. Larger runners have longer names, such as <code>actions_linux_8_core</code>. GitHub keeps <a href="https://docs.github.com/en/billing/reference/product-and-sku-names">the full list</a>.</li>
       <li><code>quantity</code>: the minutes used that day. On storage rows it is not minutes; the <code>unit_type</code> column says what is being counted.</li>
       <li><code>gross_amount</code>: what those minutes are worth at list price.</li>
-      <li><code>discount_amount</code>: the part covered by the usage included in your plan.</li>
+      <li><code>discount_amount</code>: the part you do not pay for. That is the usage included in your plan, and also the free minutes in public repositories and on self-hosted runners.</li>
       <li><code>net_amount</code>: what you are actually charged. This is the column that matches your bill.</li>
       <li><code>workflow_path</code>: the workflow file the minutes came from, for example <code>.github/workflows/ci.yml</code>. Only the detailed report has it.</li>
     </ul>

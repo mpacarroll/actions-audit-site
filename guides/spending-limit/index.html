@@ -45,7 +45,7 @@
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Set a GitHub Actions budget before the next bill</h1>
-<p>GitHub used to call this a spending limit. It is now a budget, and the difference matters: a budget can warn you, or it can stop usage, and it does only what you ticked.</p>
+<p>You may know this as a spending limit. In GitHub's billing settings it is a budget, and a budget can warn you, or it can stop usage, and it does only what you ticked.</p>
 <h2>How to check what you have now</h2>
 <ul><li>For your own account, open Settings, then Billing and licensing, then Budgets and alerts. For an organization, use the organization's settings. You need to be an owner or a billing manager.</li><li>Look for a budget on the Actions product. Note the amount.</li><li>Open it and see whether <strong>Stop usage when budget limit is reached</strong> is selected. If it is not, GitHub emails you and the spending goes on.</li></ul>
 <h2>Set one up</h2>
@@ -55,9 +55,9 @@
 <p><strong>Warn</strong> keeps builds running, and relies on somebody reading the email.</p>
 <p>A fair middle: a stop budget well above a normal month, with the alerts on, going to someone who will act. If coding agents push to your repositories, check <a href="/actions-audit-site/guides/coding-agents/">the other five settings</a> too.</p>
 <h2>Two traps</h2>
-<ul><li><strong>A new budget starts from today.</strong> It does not count what you used earlier in the month, so the first bill can still go over.</li><li><strong>Budgets overlap.</strong> If a budget on Actions and a budget on one runner type both apply, whichever runs out first stops the jobs. GitHub recommends not doubling them up.</li></ul>
+<ul><li><strong>A new budget starts from today.</strong> It does not count what you used earlier in the month, so the first bill can still go over.</li><li><strong>Budgets overlap.</strong> If a budget on Actions and a budget on one runner type are both set to stop usage, whichever runs out first stops the jobs it covers. GitHub recommends not doubling them up.</li></ul>
 <h2>A budget does not lower the bill</h2>
-<p>It caps it. If you reach the limit every month, the next step is finding <a href="/actions-audit-site/guides/bill-too-high/">which workflow is using it</a>.</p>
+<p>With the stop box ticked, it caps it. If you reach the limit every month, the next step is finding <a href="/actions-audit-site/guides/bill-too-high/">which workflow is using it</a>.</p>
 <p>One quick guard belongs in the workflow file. A stuck job can run for hours before GitHub ends it, so give each job a limit of its own:</p>
 <pre><code>jobs:
   test:

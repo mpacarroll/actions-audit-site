@@ -63,6 +63,7 @@
       - 'packages/shared/**'
       - '.github/workflows/ios.yml'</code></pre>
 <p>Use one or the other for an event, not both. List the shared folders too, and the workflow file itself, or you will change the build without ever testing it.</p>
+<p>On a pull request, GitHub compares all the files the pull request changes, not only the last commit. A docs commit added to a pull request that also changes code still starts the run.</p>
 <h2>The problem with required checks</h2>
 <p>If a workflow is skipped by a path filter, its checks stay pending. When branch protection requires one of them, the pull request cannot be merged.</p>
 <p>The way round it is to let the workflow start, and skip the expensive job inside it. A job skipped by a condition reports success:</p>

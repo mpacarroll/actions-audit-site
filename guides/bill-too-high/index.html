@@ -55,7 +55,7 @@
 <h2>Fix in this order</h2>
 <ul><li><strong>The runner.</strong> Moving work off macOS cuts the price of each minute by about ten times. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs need a Mac</a>.</li><li><strong>The trigger.</strong> Stop <a href="/actions-audit-site/guides/double-runs/">runs that fire twice</a> and <a href="/actions-audit-site/guides/path-filters/">runs nobody needs</a>.</li><li><strong>Old runs.</strong> <a href="/actions-audit-site/guides/concurrency/">Cancel a run</a> when a newer commit replaces it.</li><li><strong>The length.</strong> Only then make the job itself faster, with <a href="/actions-audit-site/guides/caching/">caching</a> and <a href="/actions-audit-site/guides/rounded-minutes/">fewer short jobs</a>.</li></ul>
 <p>Triggers come before speed for a simple reason. A run that never starts costs nothing, and a faster run still costs something.</p>
-<p>For a workflow on both events with no branch filter, the trigger fix is two lines:</p>
+<p>For a workflow on both events with no branch filter, the trigger fix is two lines. Use your own main branch name, and see <a href="/actions-audit-site/guides/double-runs/">the guide</a> first if the workflow also builds from tags:</p>
 <pre><code>on:
   push:
     branches: [main]

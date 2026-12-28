@@ -64,6 +64,7 @@
       - run: npm run typecheck
       - run: npm test</code></pre>
 <p>You also check out the code and install once, not three times.</p>
+<p>If branch protection requires one of the old jobs by name, change that rule at the same time. A required check that no longer reports blocks every merge.</p>
 <p>To run every step even if one fails, so a person sees all the problems at once, add a condition to the later steps:</p>
 <pre><code>- run: npm run typecheck
   if: ${{ !cancelled() }}</code></pre>
