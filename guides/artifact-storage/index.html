@@ -67,7 +67,7 @@
     path: test-results/
     retention-days: 5</code></pre>
 <p>The <code>if: failure()</code> line suits test reports and screenshots. Leave it off for a build that a later job needs.</p>
-<p>To change the default for everything else, open the repository settings, then Actions, then General. A private repository can use <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-repository">1 to 400 days</a>, a public one 1 to 90. The same setting covers logs and run history, so do not set it too low.</p>
+<p>To change the default for everything else, open the repository settings, then Actions, then General. A private repository can use <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-the-retention-period-for-checks-workflow-runs-commit-statuses-artifacts-and-logs-in-your-repository">1 to 400 days</a>, a public one 1 to 90. The same setting covers logs and run history, so do not set it too low.</p>
 <h2>Old files stay until you delete them</h2>
 <p>A new retention setting applies to new files only. To remove an old artifact, open its run and use the trash icon under Artifacts, or use its id from the list above:</p>
 <pre><code>gh api -X DELETE "repos/OWNER/REPO/actions/artifacts/ARTIFACT_ID"</code></pre>
@@ -95,6 +95,7 @@
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Storage checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>

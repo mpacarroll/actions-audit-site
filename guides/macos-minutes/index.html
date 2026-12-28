@@ -80,9 +80,9 @@
     <pre><code>on:
   push:
     branches: [main]</code></pre></li>
-      <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build when a new commit arrives:
+      <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build on a branch when a new commit arrives, and lets every build on <code>main</code> finish:
     <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
   cancel-in-progress: true</code></pre>
       Leave this out of a workflow that uploads or releases a build. A new commit would cancel it partway.</li>
       <li><strong>Run the job on a Mac you already own.</strong> A self-hosted runner on your own Mac does not use hosted minutes:

@@ -364,10 +364,10 @@
       var guarded = jobs.length > 0 && jobs.every(function (j) { return /github\.event_name|pull_request\.head\.repo/.test(text(j.job.if)); });
       if (guarded) notes.push("It runs on both `push` and `pull_request`, and every job has a condition on the event. Open a pull request and see whether one commit starts the work twice.");
       else if (reach === "many") add("DOUBLE-FIRE", 2, "One commit may start this workflow twice", "`on: push` and `on: pull_request`",
-        "The branch filter on `push` still lets some working branches through, and `pull_request` is on as well. A commit on one of those branches with an open pull request is built once for each, and you pay for both. This starts `push` runs on the main branch only. If you need them on other branches, such as release branches, add those names." + rename,
+        "The branch filter on `push` still lets some working branches through, and `pull_request` is on as well. A commit on one of those branches with an open pull request is built once for each, and you pay for both. This starts `push` runs on the main branch only. If you need them on other branches, such as release branches, add those names. A branch filter also stops runs for tags, so if a tag makes a release here, add a `tags:` filter beside it." + rename,
         "on:\n  push:\n    branches: [" + plainName(branch) + "]\n  pull_request:");
       else add("DOUBLE-FIRE", 1, "One commit starts this workflow twice", "`on: push` and `on: pull_request`",
-        "`push` has no branch filter, and `pull_request` is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both." + rename,
+        "`push` has no branch filter, and `pull_request` is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both. A branch filter also stops runs for tags, so if a tag makes a release here, add a `tags:` filter beside it." + rename,
         "on:\n  push:\n    branches: [" + plainName(branch) + "]\n  pull_request:");
     }
 
@@ -422,7 +422,7 @@
       var group = isMap(top) ? text(top.group) : text(top);
       var cancels = blocks.some(function (c) { return isMap(c) && !off(c["cancel-in-progress"]); });
       if (!blocks.length) add("NO-CANCEL", pr ? 1 : 2, "Old runs keep going after a new commit", "The whole workflow, which has no `concurrency:` block",
-        pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on `" + branch + "` finish. If the workflow deploys or publishes, use `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` instead, so deploys take turns and none is cut in half." + rename
+        pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on `" + branch + "` finish. If the workflow deploys or publishes, use `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` instead, so deploys take turns and none is cut in half. If several are waiting, GitHub keeps only the newest." + rename
           : "When several commits land close together, each one runs to the end. A concurrency group lets a newer run take the place of one that is still waiting. If the workflow deploys or publishes, set `cancel-in-progress: false`." + rename,
         pr ? fixCancel(branch) : fixQueue(branch));
       else if (/github\.(run_id|run_number|sha)/.test(group) && !/\|\|/.test(group)) add("NO-CANCEL", pr ? 1 : 2, "The concurrency group never matches an older run", "`concurrency:` at the top of the file",

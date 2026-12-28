@@ -50,7 +50,7 @@
     <ol class="steps">
       <li><strong>Cap it.</strong> Set a budget for Actions and tick <strong>Stop usage when budget limit is reached</strong>. Without that tick, GitHub only emails you. The <a href="/actions-audit-site/guides/spending-limit/">budget guide</a> takes about five minutes. A stop also stops your builds, so set it well above a normal month.</li>
       <li><strong>Find the file that costs the most.</strong> Download the usage report and total it by workflow. It is usually one or two files. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> takes about five minutes.</li>
-      <li><strong>Stop paying for the same commit twice.</strong> If that file runs on both push and pull request, add the branch filter. If it has no concurrency rule, add one. Use your own main branch name, and leave the concurrency part out of any workflow that deploys:
+      <li><strong>Stop paying for the same commit twice.</strong> If that file runs on both push and pull request, add the branch filter. If it has no concurrency rule, add one. Use your own main branch name, and leave the concurrency part out of any workflow that deploys. If the file also runs when you push a tag, for a release say, add a <code>tags:</code> filter beside <code>branches:</code>. A filter on branches alone stops runs for tags. The change:
 <pre><code>on:
   push:
     branches: [main]

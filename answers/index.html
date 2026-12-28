@@ -83,7 +83,7 @@
     <h3 id="budget-still-over">I set a budget. Why did GitHub Actions go over it?</h3>
     <p>Most likely the box called Stop usage when budget limit is reached is not ticked. Without it, a budget only sends email. Check what the budget covers as well. A budget on one repository or one runner type does not limit the others, and a new one ignores what you used before you made it. See <a href="/actions-audit-site/guides/spending-limit/">how to set one</a>.</p>
     <h3 id="two-budgets">Can one budget block jobs while another still has money?</h3>
-    <p>Yes. If any budget that stops usage runs out, the jobs it covers are blocked. GitHub advises <a href="https://docs.github.com/en/billing/tutorials/set-up-budgets">against overlapping budgets</a> for this reason, such as one for all of Actions and one for a single runner type.</p>
+    <p>Yes. If any budget that stops usage runs out, the jobs it covers are blocked. GitHub advises <a href="https://docs.github.com/en/billing/how-tos/set-up-budgets">against overlapping budgets</a> for this reason, such as one for all of Actions and one for a single runner type.</p>
     <h3 id="six-hours">How long can a stuck job run?</h3>
     <p>Up to six hours on a GitHub-hosted runner, and you pay for all of it. Set <code>timeout-minutes</code> on each job so it stops sooner. Six hours on a standard Mac is about $22 at list price. The limit is on GitHub's <a href="https://docs.github.com/en/actions/reference/limits">limits page</a>.</p>
     <p><a href="#help">Have it found for you, $590</a></p>

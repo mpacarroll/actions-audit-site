@@ -64,6 +64,7 @@
   push:
     branches: [main]
   pull_request:</code></pre>
+<p>If this workflow also runs when you push a tag, for a release say, add a <code>tags:</code> filter beside <code>branches:</code>. A filter on branches alone stops runs for tags.</p>
 <p>A branch with no pull request then gets no run, so an agent can push there without starting this workflow. See <a href="/actions-audit-site/guides/double-runs/">how to spot double runs</a>.</p>
 <h2>5. Give every job a time limit</h2>
 <p>Without one, a stuck job on a standard GitHub-hosted runner can keep going for up to six hours. Set <code>timeout-minutes</code> on each job, at about twice its normal length:</p>
@@ -72,7 +73,7 @@
     runs-on: ubuntu-latest
     timeout-minutes: 15</code></pre>
 <h2>6. Keep agents off the expensive machine</h2>
-<p>At list price, a standard macOS minute costs about ten times a standard Linux minute: $0.062 against $0.006. Run lint and unit tests on Linux, and use <code>needs</code> to start the Mac job only when they pass. More in <a href="/actions-audit-site/guides/macos-minutes/">why macOS costs ten times Linux</a>.</p>
+<p>At list price, a standard macOS minute costs about ten times a standard Linux minute: $0.062 against $0.006. Run lint and unit tests on Linux, and use <code>needs</code> to start the Mac job only when they pass. If the Mac job is a required check, make the Linux job required too: when the Linux job fails, the Mac job is skipped, and GitHub counts a skipped job as passed. More in <a href="/actions-audit-site/guides/macos-minutes/">why macOS costs ten times Linux</a>.</p>
 <h2>Then find the file to fix first</h2>
 <p>Download the detailed usage report, keep the Actions rows, and add up <code>net_amount</code> by <code>workflow_path</code>. The workflow with the largest total is the first one to open. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> shows how in a spreadsheet.</p>
 

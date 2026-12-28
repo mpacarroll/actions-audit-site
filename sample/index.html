@@ -51,7 +51,10 @@
 <p>We checked 3 workflow file(s) and found 2 with billable waste and 1 with advisories. The usage report shows 5844 Actions minutes, gross $179.60, net $167.57, over 2026-10-01 to 2026-10-30. Taken together, the ranked fixes are estimated to save 3482 minutes, about $165.39 at list price, over the same window. Fixes to the same workflow overlap, so the total is less than the sum of the lines below.</p>
 <h3>Findings by workflow</h3>
 <h4>ci.yml</h4>
-<ul><li><strong>DOUBLE-FIRE</strong>: push has no branch filter and pull_request is also on<p>Fix:</p><pre><code>on:
+<ul><li><strong>DOUBLE-FIRE</strong>: push has no branch filter and pull_request is also on<p>Fix:</p><pre><code># use your default branch, and add every other branch you test or deploy when it is pushed;
+# keep your path filters and your other triggers. A branches filter alone also stops runs
+# for tags: if a pushed tag makes a release here, add a tags filter beside it
+on:
   push:
     branches: [main]
   pull_request:</code></pre></li></ul>
@@ -62,7 +65,7 @@ concurrency:
   cancel-in-progress: true</code></pre></li><li><strong>SPLIT-JOBS</strong>: 2 jobs, each billing its own rounded-up minute<p>Fix:</p><pre><code># fold short sequential jobs into steps of one job;
 # each job bills its own rounded-up minute</code></pre></li></ul>
 <h4>ios-build.yml</h4>
-<ul><li><strong>MACOS</strong>: runs-on macos-14, billed at 10x hosted Linux<p>Fix:</p><pre><code># move this job to a self-hosted Mac runner:
+<ul><li><strong>MACOS</strong>: runs-on macos-14, billed at 10x hosted Linux<p>Fix:</p><pre><code># move this job to a self-hosted Mac runner, in a private repository only:
 runs-on: [self-hosted, macOS]</code></pre></li><li><strong>NO-CANCEL</strong>: no concurrency block, superseded runs keep going<p>Fix:</p><pre><code># use your default branch; each run on it gets its own group, so none is canceled
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}

@@ -87,6 +87,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: npm ci
       - run: npm run build:installer</code></pre>
+<p>In your branch rules, require <code>checks</code> and not <code>installer</code>. On a pull request the <code>installer</code> job is skipped, and GitHub <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks">counts a skipped job as passed</a>. If this workflow also runs when you push a tag, for a release say, add a <code>tags:</code> filter beside <code>branches:</code>. A filter on branches alone stops runs for tags.</p>
 <p>Two things often break in the move. Steps written for PowerShell need <code>shell: pwsh</code> on Linux, or a rewrite for Bash. File names that differ only in capital letters are different files on Linux.</p>
 <h2>When not to do it</h2>
 <ul><li><strong>Your users are on Windows and your code touches the system.</strong> A bug found after the merge can cost more than the minutes. Keep a Windows test on pull requests that change that code.</li><li><strong>The job is short.</strong> Moving a job that bills one minute saves $0.004 a run. Splitting a job in two to move half of it can cost more, because <a href="/actions-audit-site/guides/rounded-minutes/">each job is rounded up</a>.</li></ul>
@@ -110,6 +111,7 @@ jobs:
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. The report shows what your Windows minutes cost, but not which jobs could leave Windows.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
