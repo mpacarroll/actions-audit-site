@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What reusable workflows cost in GitHub Actions | Actions Audit</title>
+  <meta name="description" content="The repository that calls a reusable workflow pays for it, and every job inside is rounded up. When a composite action is the cheaper way to share.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/reusable-workflows/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What reusable workflows cost in GitHub Actions">
+  <meta property="og:description" content="The repository that calls a reusable workflow pays for it, and every job inside is rounded up. When a composite action is the cheaper way to share.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/reusable-workflows/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What reusable workflows cost in GitHub Actions","description":"The repository that calls a reusable workflow pays for it, and every job inside is rounded up. When a composite action is the cheaper way to share.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/reusable-workflows/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>What reusable workflows cost in GitHub Actions</h1>
+<p>A reusable workflow has no fee of its own. The repository that calls it pays, and each job inside is rounded up to a whole minute, the same as any other job. A composite action runs as steps inside a job you already pay for. So share short steps as an action, and share whole jobs as a workflow.</p>
+<h2>Who pays</h2>
+<p>Billing is <a href="https://docs.github.com/en/actions/concepts/billing-and-usage#billing-for-reusable-workflows">always tied to the caller</a>. If the shared file lives in a repository called <code>ci</code> and <code>shop</code> calls it, the minutes count as <code>shop</code>. Keeping the shared file in a public repository does not make a private caller's minutes free.</p>
+<h2>How the two compare</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cost how the two compare"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Reusable workflow</th><th scope="col">Composite action</th></tr></thead>
+<tbody><tr><td>What it holds</td><td>One or more jobs</td><td>Steps only</td></tr><tr><td>Where it runs</td><td>A runner for each job inside</td><td>The runner of the job that uses it</td></tr><tr><td>Rounding</td><td>Once for each job inside</td><td>None of its own</td></tr><tr><td>Can pick the runner</td><td>Yes</td><td>No</td></tr></tbody>
+</table></div>
+<p>The <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations#reusable-workflows-versus-composite-actions">full comparison is in GitHub's docs</a>.</p>
+<h2>How to check it</h2>
+<ul><li>Search your workflow files for <code>uses:</code> lines that contain <code>.github/workflows/</code>. Each is a call.</li><li>Open the called file and count its jobs. Multiply by any <code>matrix:</code> around the call.</li><li>Open a run and mark the called jobs that take under a minute.</li></ul>
+<h2>The fix</h2>
+<p>If the shared workflow is a set of short jobs, make it one job. This is the file in the <code>ci</code> repository:</p>
+<pre><code>on:
+  workflow_call:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test</code></pre>
+<p>Each repository then needs only this:</p>
+<pre><code>on:
+  pull_request:
+jobs:
+  ci:
+    uses: acme/ci/.github/workflows/check.yml@v1</code></pre>
+<p>If repositories share only the setup, use a composite action. This is <code>setup/action.yml</code> in the same <code>ci</code> repository:</p>
+<pre><code>name: Set up Node
+description: Install Node and the packages
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 22
+        cache: npm
+    - run: npm ci
+      shell: bash</code></pre>
+<p>Call it as a step, after the checkout, with <code>uses: acme/ci/setup@v1</code>.</p>
+<p>If <code>ci</code> is private, open its Actions settings and <a href="https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories">allow access from your other repositories</a>.</p>
+<h2>One change, many repositories</h2>
+<p>This is the best reason to share. Add a <a href="/actions-audit-site/guides/caching/">cache</a> or join two jobs in the shared file, and every caller gets it. How soon depends on the reference:</p>
+<ul><li><code>@main</code> changes at once. So does a mistake.</li><li><code>@v1</code> changes when you move the tag.</li><li>A commit SHA changes only when each repository updates it. GitHub calls this <a href="https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#calling-a-reusable-workflow">the safest option</a>.</li></ul>
+<p>It works the other way too. One slow step added to the shared file is paid for by every caller, on every run.</p>
+<h2>When to leave it alone</h2>
+<ul><li><strong>The jobs are long and run side by side.</strong> Joining them saves little and makes people wait.</li><li><strong>The jobs need different runners.</strong> Only a workflow can choose them.</li><li><strong>You need to see each step in the log.</strong> A composite action shows as one step.</li></ul>
+<p>Take care with <a href="/actions-audit-site/guides/concurrency/">canceling old runs</a> as well. If the caller and the shared file use the same concurrency group, <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#supported-keywords-for-jobs-that-call-a-reusable-workflow">the run can cancel itself</a>.</p>
+<h2>A worked example</h2>
+<p>Made up, not a promise: 12 private repositories call one shared workflow, 150 runs each a month. It has three jobs, and each spends 30 seconds on the same setup.</p>
+<ul><li><strong>Before:</strong> lint takes 40 seconds, types 50 seconds, tests 3 minutes 20. Billed 1 + 1 + 4 = 6 minutes.</li><li><strong>After, as one job:</strong> 290 seconds, less two setups at 30 seconds, is 230 seconds. Billed 4 minutes.</li><li><strong>Saved:</strong> 2 minutes x 12 x 150 = 3,600 minutes. At <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">$0.006 for standard Linux</a>, that is $21.60 a month.</li></ul>
+<p>The edit is in one file. The cost is time: the checks no longer run side by side, so a run takes 3 minutes 50, not 3 minutes 20.</p>
+<p>Try your own counts in <a href="/actions-audit-site/calculator/">the calculator</a>, or read the <a href="/actions-audit-site/sample/">sample report</a>.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/monorepo/">Monorepo CI in GitHub Actions: run only what changed</a></li>
+      <li><a href="/actions-audit-site/guides/matrix-builds/">What a GitHub Actions matrix build really costs</a></li>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

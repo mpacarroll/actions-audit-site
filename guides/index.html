@@ -32,19 +32,40 @@
     <h1>Guides to a smaller GitHub Actions bill</h1>
     <p class="lede">Each one says how to check your own repository and gives the change to make.</p>
     <p>Want the number first? Use the free <a href="/actions-audit-site/calculator/">GitHub Actions cost calculator</a>. For a quick question, there are <a href="/actions-audit-site/answers/">25 short answers</a>. To work on paper, print the <a href="/actions-audit-site/downloads/ci-cost-audit-checklist.pdf">CI cost audit checklist</a> (PDF).</p>
+    <h2>Find what is costing money</h2>
     <ul class="guide-list">
       <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a><br><span class="small">A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.</span></li>
       <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a><br><span class="small">Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.</span></li>
       <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a><br><span class="small">Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.</span></li>
-      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a><br><span class="small">A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.</span></li>
-      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a><br><span class="small">Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.</span></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a><br><span class="small">GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.</span></li>
+      <li><a href="/actions-audit-site/guides/calculator-explained/">GitHub Actions cost calculator, explained</a><br><span class="small">How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.</span></li>
+    </ul>
+    <h2>Run fewer jobs</h2>
+    <ul class="guide-list">
       <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a><br><span class="small">A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.</span></li>
       <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a><br><span class="small">Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.</span></li>
       <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a><br><span class="small">A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.</span></li>
+      <li><a href="/actions-audit-site/guides/matrix-builds/">What a GitHub Actions matrix build really costs</a><br><span class="small">Every combination in a GitHub Actions matrix is its own billed job. How to count them, run a small matrix on pull requests and the full one on main.</span></li>
+      <li><a href="/actions-audit-site/guides/monorepo/">Monorepo CI in GitHub Actions: run only what changed</a><br><span class="small">Build a GitHub Actions matrix from the folders a pull request changed, keep one required check that always reports, and see when it saves money.</span></li>
+      <li><a href="/actions-audit-site/guides/scheduled-workflows/">What scheduled GitHub Actions workflows cost</a><br><span class="small">A cron job in GitHub Actions runs whether or not anything changed. What each schedule costs a month, and how to skip nights with no new commits.</span></li>
+    </ul>
+    <h2>Make each job shorter</h2>
+    <ul class="guide-list">
       <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a><br><span class="small">Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.</span></li>
-      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a><br><span class="small">GitHub rounds every job up to a whole minute, so ten jobs of ten seconds cost ten minutes. How to find split jobs and when to join them.</span></li>
+      <li><a href="/actions-audit-site/guides/docker-builds/">Faster, cheaper Docker builds in GitHub Actions</a><br><span class="small">Docker builds in GitHub Actions start with no layer cache. How to add one, avoid slow QEMU builds for arm64, and stop building the same image twice.</span></li>
+      <li><a href="/actions-audit-site/guides/reusable-workflows/">What reusable workflows cost in GitHub Actions</a><br><span class="small">The repository that calls a reusable workflow pays for it, and every job inside is rounded up. When a composite action is the cheaper way to share.</span></li>
+    </ul>
+    <h2>Pick a cheaper runner</h2>
+    <ul class="guide-list">
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a><br><span class="small">A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.</span></li>
+      <li><a href="/actions-audit-site/guides/windows-runners/">GitHub Actions Windows runner cost, and how to cut it</a><br><span class="small">A Windows minute costs $0.010 against $0.006 on Linux. How to find the jobs that need Windows, move the rest, and what Windows arm64 runners cost.</span></li>
+      <li><a href="/actions-audit-site/guides/larger-runners/">When a larger GitHub Actions runner costs less</a><br><span class="small">A larger GitHub Actions runner saves money only if it is faster by more than its price ratio. The break-even for each size, and a one week test.</span></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a><br><span class="small">Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.</span></li>
+    </ul>
+    <h2>Storage, limits and your own audit</h2>
+    <ul class="guide-list">
+      <li><a href="/actions-audit-site/guides/artifact-storage/">GitHub Actions artifact storage: cost and cleanup</a><br><span class="small">GitHub keeps Actions artifacts for 90 days by default and bills storage by the hour. How to work out the cost, shorten retention and delete old files.</span></li>
       <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a><br><span class="small">How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.</span></li>
-      <li><a href="/actions-audit-site/guides/calculator-explained/">GitHub Actions cost calculator, explained</a><br><span class="small">How to work out a GitHub Actions bill by hand: minutes, runner prices, rounding and the included amount, with one worked example you can copy.</span></li>
       <li><a href="/actions-audit-site/guides/ci-cost-audit-checklist/">CI cost audit checklist for GitHub Actions</a><br><span class="small">A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.</span></li>
       <li><a href="/actions-audit-site/guides/audit-or-do-it-yourself/">Actions Audit or do it yourself? How to decide</a><br><span class="small">When a $590 GitHub Actions audit is worth paying for, when it is not, and what you would do yourself instead. With the payback sum.</span></li>
     </ul>
