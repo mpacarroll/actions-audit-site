@@ -82,6 +82,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .offer { max-width: 42rem; margin: 0 0 16px; }
 .guide-list { padding-left: 20px; }
 .guide-list li { margin-bottom: 12px; }
+.reader-links { margin: 20px 0 0; max-width: 42rem; }
 [hidden] { display: none !important; }
 @media (max-width: 40rem) {
   section.hero { padding-top: 28px; padding-bottom: 28px; }
