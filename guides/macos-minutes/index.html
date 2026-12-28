@@ -35,7 +35,7 @@
     <p>If your GitHub Actions bill jumped after you added an iOS build, the macOS runner is almost always the reason. A minute on a standard hosted macOS runner costs about ten times a minute on a standard Linux runner, and every minute is paid for out of the same allowance.</p>
 
     <h2>How GitHub charges for minutes</h2>
-    <p>Each GitHub-hosted runner has its own price per minute. The minutes your plan includes are now a dollar amount, and each minute is taken out of it at its runner's rate. At GitHub's list prices when we checked (November 2026):</p>
+    <p>Each GitHub-hosted runner has its own price per minute. The minutes your plan includes are now a dollar amount, and each minute is taken out of it at its runner's rate. At GitHub's list prices when we checked (December 2026):</p>
     <ul>
       <li>Linux, 2 cores: $0.006 a minute.</li>
       <li>Windows, 2 cores: $0.010 a minute.</li>
@@ -52,7 +52,7 @@
     </ul>
 
     <h2>Which jobs need a Mac</h2>
-    <p>Only steps that use Apple's tools need macOS: <code>xcodebuild</code>, code signing, the iOS simulator, and uploads to App Store Connect. Everything else in a typical mobile workflow runs on Linux:</p>
+    <p>Only steps that use Apple's tools need macOS: <code>xcodebuild</code>, code signing with Apple's tools, and the iOS simulator. Everything else in a typical mobile workflow runs on Linux:</p>
     <ul>
       <li>Installing dependencies, linting and type checks.</li>
       <li>JavaScript or TypeScript unit tests.</li>
@@ -62,15 +62,16 @@
 
     <h2>The fixes, from cheapest to most work</h2>
     <ol>
-      <li><strong>Move the Linux work out of the macOS job.</strong> Run tests and lint in a Linux job, and start the macOS job only after they pass, with <code>needs:</code>.</li>
-      <li><strong>Run the Mac job less often.</strong> Build iOS on pushes to <code>main</code> or on a label, not on every pull request update:
+      <li><strong>Move the Linux work out of the macOS job.</strong> Run tests and lint in a Linux job, and start the macOS job only after they pass, with <code>needs:</code>. If the Mac job is a required check, make the Linux job required too. When the Linux job fails, the Mac job is skipped, and GitHub <a href="https://docs.github.com/en/pull-requests/reference/status-checks">counts a skipped job as passed</a>.</li>
+      <li><strong>Run the Mac job less often.</strong> Build iOS on pushes to <code>main</code> or on a label, not on every pull request update. If the iOS build is a required check, take it off that list first, or pull requests will wait for a check that never runs:
     <pre><code>on:
   push:
     branches: [main]</code></pre></li>
       <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build when a new commit arrives:
     <pre><code>concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true</code></pre></li>
+  cancel-in-progress: true</code></pre>
+      Leave this out of a workflow that uploads or releases a build. A new commit would cancel it partway.</li>
       <li><strong>Run the job on a Mac you already own.</strong> A self-hosted runner on your own Mac does not use hosted minutes:
     <pre><code>runs-on: [self-hosted, macOS]</code></pre>
       Keep it on private repositories only, because a self-hosted runner runs whatever code a workflow gives it.</li>

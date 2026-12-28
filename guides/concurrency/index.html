@@ -43,7 +43,7 @@
 <p>The group is a name. Runs with the same name take turns. This name is made of the workflow and the branch, so two pull requests never cancel each other. The last line cancels old runs everywhere except on <code>main</code>, where you usually want every commit tested.</p>
 <h2>Where not to use it</h2>
 <ul><li><strong>Deployments.</strong> Canceling one halfway can leave a server in pieces. Give the deploy workflow its own group and set <code>cancel-in-progress: false</code>, so runs wait for each other.</li><li><strong>Releases and database migrations,</strong> for the same reason.</li><li><strong>Two workflows with the same group name.</strong> They will cancel each other. Keep <code>github.workflow</code> in the name.</li></ul>
-<p>Even with <code>cancel-in-progress: false</code>, only one run waits in line by default. A newer one takes the waiting place, and the older waiting run is canceled.</p>
+<p>Even with <code>cancel-in-progress: false</code>, only one run waits in line by default. A newer one takes the waiting place, and the older waiting run is canceled. If every run must happen, as with deploys that build on each other, add <code>queue: max</code> and up to 100 runs wait in turn. GitHub does not allow <code>queue: max</code> together with <code>cancel-in-progress: true</code>.</p>
 <h2>What it saves</h2>
 <p>It depends on how your team works, so look at your own runs. A team that pushes once and waits saves very little. A team that pushes five small fixes in ten minutes can save most of those runs. You still pay for the minutes a run used before it was canceled.</p>
 

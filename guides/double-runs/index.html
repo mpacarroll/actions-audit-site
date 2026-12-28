@@ -32,18 +32,18 @@
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Stop GitHub Actions from running every commit twice</h1>
-    <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the runs you expected, the cause is usually one line at the top of a workflow file.</p>
+    <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the minutes you expected, the cause is usually one line at the top of a workflow file.</p>
 
     <h2>The pattern</h2>
     <p>A workflow that starts like this runs on every push to any branch, and again for every push to a branch with an open pull request:</p>
     <pre><code>on:
   push:
   pull_request:</code></pre>
-    <p>When you push a commit to a branch that has a pull request open, GitHub starts two runs: one for the push event and one for the pull request event. They test the same code. You are billed for both.</p>
+    <p>When you push a commit to a branch that has a pull request open, GitHub starts two runs: one for the push event and one for the pull request event. The first tests your branch as it is. The second tests it merged into the target branch. For most teams that is one check too many, and you are billed for both.</p>
 
     <h2>How to spot it</h2>
     <ul>
-      <li>On a pull request, the checks list shows each job twice, once marked "push" and once marked "pull_request".</li>
+      <li>On a pull request, the checks list shows each job twice for the same commit.</li>
       <li>In the Actions tab, filter by a branch with an open pull request. Each commit has two runs of the same workflow.</li>
       <li>In your billing usage report, the workflow's run count is close to double the number of commits pushed.</li>
     </ul>
@@ -54,14 +54,16 @@
   push:
     branches: [main]
   pull_request:</code></pre>
-    <p>Feature branches now run once, through the pull request. A merge to <code>main</code> still runs once, through the push.</p>
+    <p>A branch with an open pull request now runs once for each commit. A merge to <code>main</code> still runs once, through the push.</p>
+    <p>Check two things first. If your main branch has another name, use that name, or pushes to it stop running. And a filter on <code>branches</code> alone also stops runs for tags, so if this workflow builds releases from a tag, add a <code>tags:</code> filter under <code>push:</code> as well.</p>
 
     <h2>While you are in the file</h2>
     <p>Add a concurrency rule, so a run for an old commit stops when a newer commit starts:</p>
     <pre><code>concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true</code></pre>
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre>
     <p>Without it, pushing three quick fixes to a pull request runs the whole workflow three times to the end.</p>
+    <p>The last line leaves runs on <code>main</code> alone, because canceling one can stop a deploy halfway.</p>
 
     <h2>Check every workflow, not just one</h2>
     <p>Each file in <code>.github/workflows</code> has its own trigger. A repository often has the fix in its main CI file and the old pattern in a lint, test or build file copied from somewhere else.</p>
