@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions costs for iPhone app teams | Actions Audit</title>
+  <meta name="description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for-ios-teams/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions costs for iPhone app teams">
+  <meta property="og:description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for-ios-teams/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-ios-teams.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions costs for iPhone app teams. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions costs for iPhone app teams">
+  <meta name="twitter:description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-ios-teams.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"GitHub Actions costs for iPhone app teams","item":"https://mpacarroll.github.io/actions-audit-site/for-ios-teams/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Is your iPhone app's GitHub Actions bill mostly Mac minutes?</h1>
+    <p class="lede">A Mac minute costs $0.062 and a Linux minute costs $0.006. So the question for every step in an iOS workflow is whether it has to be on the Mac at all.</p>
+    <p class="offer">The free part of this page may be all you need. If your workflows are more tangled than the example, we audit <strong>one repository for $590</strong>.</p>
+    <p class="cta-row" data-checkout="audit">
+      <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span>
+      <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a>
+    </p>
+    <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+    <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
+
+    <h2 id="which-steps">Which steps need a Mac</h2>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Which steps need a Mac">
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Runner</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Build the app with Xcode</th><td>Mac</td><td>Xcode is on GitHub's macOS runners and not on its Linux ones</td></tr>
+          <tr><th scope="row">Tests in the iOS Simulator</th><td>Mac</td><td>The simulators are on the macOS runners and not on the Linux ones</td></tr>
+          <tr><th scope="row">Signing the build</th><td>Mac</td><td>GitHub's own steps put the certificate in a macOS keychain</td></tr>
+          <tr><th scope="row">Tests of a Swift package that uses no Apple frameworks</th><td>Linux</td><td>Swift is installed on the Ubuntu runner</td></tr>
+          <tr><th scope="row">JavaScript, TypeScript or Dart tests, lint and type checks</th><td>Linux</td><td>They do not call Xcode</td></tr>
+          <tr><th scope="row">The Android half of a cross-platform app</th><td>Linux</td><td>The Android SDK is installed on the Ubuntu runner</td></tr>
+          <tr><th scope="row">Release notes, labels, chat messages</th><td>Linux</td><td>Nothing here touches the app</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Try the Swift row on a branch first. A package that imports UIKit, SwiftUI or another Apple framework will not build on Linux.</p>
+
+    <h2 id="example">One example, with the sums</h2>
+    <p>This team is made up. The prices are GitHub's list prices. They are on the Team plan, which includes $18 a month, and one Mac job runs 160 times a month. It spends 3 minutes on setup, 7 on lint and shared tests, and 14 on the build and simulator tests: 24 minutes.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Worked example">
+      <table>
+        <thead><tr><th scope="col">Setup</th><th scope="col">The sum</th><th scope="col" class="num">At list price</th><th scope="col" class="num">After the $18</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Everything in one Mac job</th><td>160 x 24 x $0.062</td><td class="num">$238.08</td><td class="num">$220.08</td></tr>
+          <tr><th scope="row">Lint and shared tests moved to Linux</th><td>160 x 17 x $0.062, plus 160 x 10 x $0.006</td><td class="num">$178.24</td><td class="num">$160.24</td></tr>
+          <tr><th scope="row">And the Mac job starts only if Linux passes, which stops 16 runs</th><td>144 x 17 x $0.062, plus 160 x 10 x $0.006</td><td class="num">$161.38</td><td class="num">$143.38</td></tr>
+          <tr><th scope="row">And the Mac job runs on a Mac they own</th><td>160 x 10 x $0.006, plus the cost of the Mac</td><td class="num">$9.60</td><td class="num">$0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The setup is paid for twice after the split: 3 minutes on Linux and 3 on the Mac. It still saves money, because 7 minutes left the Mac. If only a minute or so would move, leave the job alone. GitHub rounds each job up to a whole minute, and the change may save nothing.</p>
+    <p>The first two changes save $76.70 a month here. The last one saves the rest of the bill, and somebody then has to keep that Mac running and updated.</p>
+
+    <h2 id="change">The change itself</h2>
+    <pre><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # lint, shared tests
+
+  ios:
+    needs: checks
+    runs-on: macos-latest
+    steps:
+      # build, simulator tests</code></pre>
+    <p><code>needs</code> keeps the Mac job from starting until the Linux job passes. If <code>ios</code> is a required check, make <code>checks</code> required too: when <code>checks</code> fails, <code>ios</code> is skipped, and GitHub <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks">counts a skipped job as passed</a>. The concurrency rule cancels the old run on a branch when a new commit arrives, and gives each run on <code>main</code> a group of its own, so every commit there is tested. Canceling also shortens the wait: GitHub allows 5 macOS jobs at a time on Free, Pro and Team, so a run nobody needs can hold up one you do. Do not cancel a workflow that uploads a release.</p>
+
+    <h2 id="notes">Four things that catch iOS teams</h2>
+    <ul>
+      <li><strong>A simulator matrix multiplies everything.</strong> Each device in a matrix is its own job, with its own setup and its own rounded-up minutes. Test one device on pull requests and the full list before a release.</li>
+      <li><strong>Asking for a simulator that is not there.</strong> GitHub lists the Xcode and iOS versions on each runner image. Check that list before a job spends Mac minutes failing to find one.</li>
+      <li><strong>Signing on your own Mac.</strong> A GitHub-hosted Mac is destroyed after the job, and the certificate goes with it. On your own Mac, the keychain and the provisioning profile can stay behind. GitHub's signing page has the clean-up step to add.</li>
+      <li><strong>A bigger Mac is only cheaper if it is much faster.</strong> The 12-core macOS runner is $0.077 a minute, and needs a Team or Enterprise Cloud plan. A 20 minute build costs $1.24 on the standard Mac, so it has to finish in 16 minutes ($1.23) to break even.</li>
+    </ul>
+
+    <h2 id="who-not">Who should not buy this</h2>
+    <ul>
+      <li><strong>The team in the example.</strong> At $76.70 a month, $590 takes 8 months to earn back, and you have just read the fix for free.</li>
+      <li><strong>Anyone paying GitHub less than about $100 a month.</strong> You cannot save more than you spend. The <a href="/actions-audit-site/calculator/">calculator</a> shows what your minutes cost.</li>
+      <li><strong>A team already set on using its own Mac.</strong> Read <a href="/actions-audit-site/guides/self-hosted-vs-hosted/">what that costs</a> and go.</li>
+      <li><strong>Anyone whose build is slow rather than costly.</strong> We read your workflow files and the usage report. Neither shows how long each step takes, so we cannot tell you which step to speed up.</li>
+    </ul>
+    <p>It fits a team with several workflows that touch a Mac, a bill of a few hundred dollars a month, and no one left who remembers why the workflows look like that. For scale, $590 is about 9,516 standard Mac minutes.</p>
+
+    <h2 id="audit">The audit</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. The report shows what your Mac minutes cost by workflow, the jobs that ran on a Mac, runs that fired twice or were never canceled, and the YAML change for each. No certificates, profiles or app source: please do not send them.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Delivered within 5 business days of receiving your files. Savings are estimates, not a guarantee.</p>
+      <p class="small">Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/actions-audit-site/terms/">Read the terms</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+
+    <h2 id="sources">Where the facts come from</h2>
+    <p class="small">We read these pages on December 28, 2026, in the source files GitHub publishes for them. Prices and settings change, so check the page before you act on a number.</p>
+    <ul class="small">
+      <li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Actions runner pricing</a></li>
+      <li><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Actions billing</a></li>
+      <li><a href="https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md">What is installed on the macOS 26 runner</a></li>
+      <li><a href="https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md">What is installed on the Ubuntu 26.04 runner</a></li>
+      <li><a href="https://docs.github.com/en/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications">Installing an Apple certificate on macOS runners</a></li>
+      <li><a href="https://docs.github.com/en/actions/reference/limits">Actions limits</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

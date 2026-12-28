@@ -10,8 +10,19 @@
   <meta property="og:title" content="Why GitHub Actions bills macOS at ten times Linux">
   <meta property="og:description" content="A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why GitHub Actions bills macOS at ten times Linux","description":"A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/macos-minutes.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Why GitHub Actions bills macOS at ten times Linux. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why GitHub Actions bills macOS at ten times Linux">
+  <meta name="twitter:description" content="A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/macos-minutes.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why GitHub Actions bills macOS at ten times Linux","description":"A hosted macOS minute costs about ten times a Linux minute on GitHub Actions. Which jobs need a Mac, which do not, and how to find them in your report.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Why GitHub Actions bills macOS at ten times Linux","item":"https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,8 +35,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -35,7 +48,7 @@
     <p>If your GitHub Actions bill jumped after you added an iOS build, the macOS runner is almost always the reason. A minute on a standard hosted macOS runner costs about ten times a minute on a standard Linux runner, and every minute is paid for out of the same allowance.</p>
 
     <h2>How GitHub charges for minutes</h2>
-    <p>Each GitHub-hosted runner has its own price per minute. The minutes your plan includes are now a dollar amount, and each minute is taken out of it at its runner's rate. At GitHub's list prices when we checked (November 2026):</p>
+    <p>Each GitHub-hosted runner has its own price per minute. The minutes your plan includes are now a dollar amount, and each minute is taken out of it at its runner's rate. At GitHub's list prices when we checked (December 2026):</p>
     <ul>
       <li>Linux, 2 cores: $0.006 a minute.</li>
       <li>Windows, 2 cores: $0.010 a minute.</li>
@@ -46,13 +59,13 @@
     <h2>How to spot it in your usage report</h2>
     <ul>
       <li>Download the report: in your billing settings, open the usage page and choose Get usage report. GitHub emails you a link.</li>
-      <li>Look at the <code>sku</code> column. Rows that say <code>Compute - MACOS</code> are the macOS minutes.</li>
+      <li>Look at the <code>sku</code> column. Rows whose name starts with <code>actions_macos</code> are the macOS minutes.</li>
       <li>Add up <code>net_amount</code> for those rows and compare it to the total. In many repositories with one iOS job, macOS is most of the bill while being a small share of the minutes.</li>
       <li>The <code>workflow_path</code> column tells you which file each row came from.</li>
     </ul>
 
     <h2>Which jobs need a Mac</h2>
-    <p>Only steps that use Apple's tools need macOS: <code>xcodebuild</code>, code signing, the iOS simulator, and uploads to App Store Connect. Everything else in a typical mobile workflow runs on Linux:</p>
+    <p>Only steps that use Apple's tools need macOS: <code>xcodebuild</code>, code signing with Apple's tools, and the iOS simulator. Everything else in a typical mobile workflow runs on Linux:</p>
     <ul>
       <li>Installing dependencies, linting and type checks.</li>
       <li>JavaScript or TypeScript unit tests.</li>
@@ -62,15 +75,16 @@
 
     <h2>The fixes, from cheapest to most work</h2>
     <ol>
-      <li><strong>Move the Linux work out of the macOS job.</strong> Run tests and lint in a Linux job, and start the macOS job only after they pass, with <code>needs:</code>.</li>
-      <li><strong>Run the Mac job less often.</strong> Build iOS on pushes to <code>main</code> or on a label, not on every pull request update:
+      <li><strong>Move the Linux work out of the macOS job.</strong> Run tests and lint in a Linux job, and start the macOS job only after they pass, with <code>needs:</code>. If the Mac job is a required check, make the Linux job required too. When the Linux job fails, the Mac job is skipped, and GitHub <a href="https://docs.github.com/en/pull-requests/reference/status-checks">counts a skipped job as passed</a>.</li>
+      <li><strong>Run the Mac job less often.</strong> Build iOS on pushes to <code>main</code> or on a label, not on every pull request update. If the iOS build is a required check, take it off that list first, or pull requests will wait for a check that never runs:
     <pre><code>on:
   push:
     branches: [main]</code></pre></li>
-      <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build when a new commit arrives:
+      <li><strong>Cancel superseded runs.</strong> A concurrency rule stops the old build on a branch when a new commit arrives, and lets every build on <code>main</code> finish:
     <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true</code></pre></li>
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre>
+      Leave this out of a workflow that uploads or releases a build. A new commit would cancel it partway.</li>
       <li><strong>Run the job on a Mac you already own.</strong> A self-hosted runner on your own Mac does not use hosted minutes:
     <pre><code>runs-on: [self-hosted, macOS]</code></pre>
       Keep it on private repositories only, because a self-hosted runner runs whatever code a workflow gives it.</li>
@@ -92,15 +106,15 @@
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

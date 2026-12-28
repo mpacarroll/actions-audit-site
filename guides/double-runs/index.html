@@ -10,8 +10,19 @@
   <meta property="og:title" content="Stop GitHub Actions from running every commit twice">
   <meta property="og:description" content="A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/double-runs/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Stop GitHub Actions from running every commit twice","description":"A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/double-runs/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/double-runs.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stop GitHub Actions from running every commit twice. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stop GitHub Actions from running every commit twice">
+  <meta name="twitter:description" content="A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/double-runs.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Stop GitHub Actions from running every commit twice","description":"A workflow on both push and pull_request with no branch filter runs each commit twice. How to spot it in your usage report and the two-line fix.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/double-runs/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Stop GitHub Actions from running every commit twice","item":"https://mpacarroll.github.io/actions-audit-site/guides/double-runs/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,28 +35,30 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>Stop GitHub Actions from running every commit twice</h1>
-    <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the runs you expected, the cause is usually one line at the top of a workflow file.</p>
+    <p>If your pull requests show two sets of checks for the same commit, or your usage report has about twice the minutes you expected, the cause is usually one line at the top of a workflow file.</p>
 
     <h2>The pattern</h2>
     <p>A workflow that starts like this runs on every push to any branch, and again for every push to a branch with an open pull request:</p>
     <pre><code>on:
   push:
   pull_request:</code></pre>
-    <p>When you push a commit to a branch that has a pull request open, GitHub starts two runs: one for the push event and one for the pull request event. They test the same code. You are billed for both.</p>
+    <p>When you push a commit to a branch that has a pull request open, GitHub starts two runs: one for the push event and one for the pull request event. The first tests your branch as it is. The second tests it merged into the target branch. For most teams that is one check too many, and you are billed for both.</p>
 
     <h2>How to spot it</h2>
     <ul>
-      <li>On a pull request, the checks list shows each job twice, once marked "push" and once marked "pull_request".</li>
+      <li>On a pull request, the checks list shows each job twice for the same commit.</li>
       <li>In the Actions tab, filter by a branch with an open pull request. Each commit has two runs of the same workflow.</li>
-      <li>In your billing usage report, the workflow's run count is close to double the number of commits pushed.</li>
+      <li>The billing usage report has no run count, so use it as a second check: divide the workflow's minutes for a day by the minutes one run is billed for. If the answer is close to double the commits you pushed that day, each commit is running twice.</li>
     </ul>
 
     <h2>The fix</h2>
@@ -54,12 +67,13 @@
   push:
     branches: [main]
   pull_request:</code></pre>
-    <p>Feature branches now run once, through the pull request. A merge to <code>main</code> still runs once, through the push.</p>
+    <p>A branch with an open pull request now runs once for each commit. A merge to <code>main</code> still runs once, through the push.</p>
+    <p>Check two things first. If your main branch has another name, use that name, or pushes to it stop running. And a filter on <code>branches</code> alone also stops runs for tags, so if this workflow builds releases from a tag, add a <code>tags:</code> filter under <code>push:</code> as well.</p>
 
     <h2>While you are in the file</h2>
     <p>Add a concurrency rule, so a run for an old commit stops when a newer commit starts:</p>
     <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
   cancel-in-progress: true</code></pre>
     <p>Without it, pushing three quick fixes to a pull request runs the whole workflow three times to the end.</p>
 
@@ -70,6 +84,7 @@
 
     <h2 id="next">Read next</h2>
     <ul>
+      <li><a href="/actions-audit-site/tools/fix-builder/">Build the fixed workflow file</a></li>
       <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
       <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
       <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
@@ -82,15 +97,15 @@
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

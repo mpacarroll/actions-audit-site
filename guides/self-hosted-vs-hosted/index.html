@@ -10,8 +10,19 @@
   <meta property="og:title" content="Self-hosted vs GitHub-hosted runners: what each costs">
   <meta property="og:description" content="Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted vs GitHub-hosted runners: what each costs","description":"Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/self-hosted-vs-hosted.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Self-hosted vs GitHub-hosted runners: what each costs. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-hosted vs GitHub-hosted runners: what each costs">
+  <meta name="twitter:description" content="Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/self-hosted-vs-hosted.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted vs GitHub-hosted runners: what each costs","description":"Self-hosted GitHub Actions runners use no billed minutes, but they are not free. How to work out which jobs to move, and the safety rule to follow.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Self-hosted vs GitHub-hosted runners: what each costs","item":"https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,8 +35,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -46,14 +59,15 @@
     runs-on: [self-hosted, macOS]</code></pre>
 <p>Move one job, watch it for a week, then decide about the next.</p>
 <h2>What changes when you host</h2>
-<ul><li><strong>Nothing is cleaned up for you.</strong> A hosted runner starts from a clean image each time. Yours keeps files from the last job, so clean the workspace at the start.</li><li><strong>Jobs wait for the machine.</strong> If the runner is offline, the job stays queued, and it fails after 24 hours.</li><li><strong>It runs one job at a time.</strong> Four pull requests at once means a queue.</li><li><strong>You update it.</strong> Xcode, the system and the tools are yours to keep current.</li></ul>
+<ul><li><strong>Nothing is cleaned up for you.</strong> A hosted runner starts from a clean image each time. Yours keeps files from the last job, so clean the workspace at the start.</li><li><strong>Jobs wait for the machine.</strong> If the runner is offline, the job stays queued, and it fails after 24 hours.</li><li><strong>Jobs can queue.</strong> With one runner, expect a wait when four pull requests arrive at once.</li><li><strong>You update it.</strong> Xcode, the system and the tools are yours to keep current.</li></ul>
 <h2>The safety rule</h2>
-<p>Use self-hosted runners on private repositories only. A runner executes whatever a workflow tells it to, and on a public repository a stranger's pull request can change what that is.</p>
+<p>Use self-hosted runners on private repositories only. A runner executes whatever a workflow tells it to, and on a public repository a stranger's pull request can change what that is. On a private one, anyone who can open a pull request can do the same.</p>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
 
     <h2 id="next">Read next</h2>
     <ul>
+      <li><a href="/actions-audit-site/tools/runner-picker/">Is a larger runner worth it?</a></li>
       <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
       <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
       <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
@@ -67,15 +81,15 @@
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

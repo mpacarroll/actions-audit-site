@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a larger GitHub Actions runner costs less | Actions Audit</title>
+  <meta name="description" content="A larger GitHub Actions runner saves money only if it is faster by more than its price ratio. The break-even for each size, and a one week test.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/larger-runners/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When a larger GitHub Actions runner costs less">
+  <meta property="og:description" content="A larger GitHub Actions runner saves money only if it is faster by more than its price ratio. The break-even for each size, and a one week test.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/larger-runners/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/larger-runners.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="When a larger GitHub Actions runner costs less. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When a larger GitHub Actions runner costs less">
+  <meta name="twitter:description" content="A larger GitHub Actions runner saves money only if it is faster by more than its price ratio. The break-even for each size, and a one week test.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/larger-runners.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"When a larger GitHub Actions runner costs less","description":"A larger GitHub Actions runner saves money only if it is faster by more than its price ratio. The break-even for each size, and a one week test.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/larger-runners/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"When a larger GitHub Actions runner costs less","item":"https://mpacarroll.github.io/actions-audit-site/guides/larger-runners/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>When a larger GitHub Actions runner costs less</h1>
+<p>A larger runner costs less only when the job speeds up by more than the price goes up. A 4-core Linux runner costs twice the standard 2-core rate, so the job must finish in under half the time. Most jobs do not. The 4-core arm64 runner needs only 1.33 times the speed, so test that one first.</p>
+<h2>The break-even for each size</h2>
+<p>Divide the larger runner's price by the one you use now. This table uses <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub's list prices</a> against the standard Linux runner at $0.006 a minute. The last column is for a job billed at 10 minutes, or $0.060, today.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="The break-even for each size"><table>
+<thead><tr><th scope="col">Linux runner</th><th scope="col" class="num">Price a minute</th><th scope="col" class="num">Break-even speedup</th><th scope="col" class="num">Saves at, minutes</th></tr></thead>
+<tbody><tr><td>4-core arm64</td><td class="num">$0.008</td><td class="num">1.33 times</td><td class="num">7 or less</td></tr><tr><td>4-core x64</td><td class="num">$0.012</td><td class="num">2 times</td><td class="num">4 or less</td></tr><tr><td>8-core arm64</td><td class="num">$0.014</td><td class="num">2.33 times</td><td class="num">4 or less</td></tr><tr><td>8-core x64</td><td class="num">$0.022</td><td class="num">3.67 times</td><td class="num">2 or less</td></tr><tr><td>16-core arm64</td><td class="num">$0.026</td><td class="num">4.33 times</td><td class="num">2 or less</td></tr><tr><td>16-core x64</td><td class="num">$0.042</td><td class="num">7 times</td><td class="num">1</td></tr></tbody>
+</table></div>
+<p>The last column is whole billed minutes, because <a href="/actions-audit-site/guides/rounded-minutes/">each job is rounded up</a>. At 5 minutes the 4-core x64 runner costs $0.060, which is a tie.</p>
+<p>Other systems, against their own standard runners:</p>
+<ul><li><strong>Windows 4-core x64:</strong> $0.022 against $0.010, so 2.2 times.</li><li><strong>macOS 12-core Intel:</strong> $0.077 against $0.062, so 1.24 times.</li><li><strong>macOS 5-core M2 Pro:</strong> $0.102 against $0.062, so 1.65 times.</li></ul>
+<h2>Why x64 Linux rarely pays</h2>
+<p>Twice the cores can at best halve the time of work that is limited by the processor. Downloads, checkouts and single-threaded steps do not get faster at all. The exception is a job that is short of memory. A standard Linux runner in a private repository <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners">has 8 GB</a>, and the <a href="https://docs.github.com/en/actions/reference/runners/larger-runners">4-core larger runner has 16 GB</a>.</p>
+<h2>The rules before you start</h2>
+<ul><li><strong>Plan.</strong> Larger runners are only for organizations on Team or Enterprise Cloud, with a payment method on file.</li><li><strong>Included usage.</strong> Their cost <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage">can draw from your included usage</a>, then bills at the rate above. A runner that costs more empties that allowance sooner.</li><li><strong>Public repositories.</strong> Standard runners are free there. Larger runners are not.</li></ul>
+<h2>Test it for a week</h2>
+<ul><li>Pick one job. Long and busy with the processor is best.</li><li>Write down its time for the last 20 runs, and take the middle value.</li><li>An organization owner adds the runner under Settings, Actions, Runners. Set a low maximum concurrency, and give only this repository access.</li><li>Change <code>runs-on</code> for that job alone. The label is the name you gave the runner.</li><li>After a week, round each run up, multiply by the price, and compare the cost per run. Compare per run, because the number of runs changes from week to week.</li></ul>
+<p>The change looks like this:</p>
+<pre><code>jobs:
+  build:
+    runs-on:
+      labels: linux-4core-arm
+    steps:
+      - uses: actions/checkout@v7
+      - run: make build</code></pre>
+<p>An arm64 runner needs arm64 versions of your tools and container images. Check those before the week starts.</p>
+<h2>When not to do it</h2>
+<ul><li>The job bills one minute. It cannot bill less, so a higher price only adds to it.</li><li>The slow step is an install. <a href="/actions-audit-site/guides/caching/">Cache it</a> first, on the runner you have.</li><li>The standard 2-core arm64 runner, at $0.005, is fast enough. It is the cheaper test.</li></ul>
+<h2>A worked example</h2>
+<p>Made up, not a promise: a build takes 14 minutes 20 seconds on standard Linux, 500 times a month. On either 4-core runner it takes 8 minutes 40.</p>
+<ul><li><strong>Standard:</strong> 15 x $0.006 = $0.090 a run, $45.00 a month.</li><li><strong>4-core arm64:</strong> 9 x $0.008 = $0.072 a run, $36.00 a month. It saves $9.00.</li><li><strong>4-core x64:</strong> 9 x $0.012 = $0.108 a run, $54.00 a month. It costs $9.00 more.</li></ul>
+<p>The x64 runner would have to bill 7 minutes to win. You might still choose it: $9.00 buys about 47 hours less waiting. That is a fair trade, but it is not a saving.</p>
+<p>Work out the standard cost in <a href="/actions-audit-site/calculator/">the calculator</a>.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/tools/runner-picker/">Is a larger runner worth it?</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/windows-runners/">GitHub Actions Windows runner cost, and how to cut it</a></li>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Runner size checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

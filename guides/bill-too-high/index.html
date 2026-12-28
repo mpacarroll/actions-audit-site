@@ -10,8 +10,19 @@
   <meta property="og:title" content="GitHub Actions bill too high? Find the cause first">
   <meta property="og:description" content="A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions bill too high? Find the cause first","description":"A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/bill-too-high.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions bill too high? Find the cause first. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions bill too high? Find the cause first">
+  <meta name="twitter:description" content="A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/bill-too-high.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions bill too high? Find the cause first","description":"A higher GitHub Actions bill usually comes from one or two workflows. How to find them in your usage report, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"GitHub Actions bill too high? Find the cause first","item":"https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,8 +35,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -42,7 +55,7 @@
 <h2>Fix in this order</h2>
 <ul><li><strong>The runner.</strong> Moving work off macOS cuts the price of each minute by about ten times. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs need a Mac</a>.</li><li><strong>The trigger.</strong> Stop <a href="/actions-audit-site/guides/double-runs/">runs that fire twice</a> and <a href="/actions-audit-site/guides/path-filters/">runs nobody needs</a>.</li><li><strong>Old runs.</strong> <a href="/actions-audit-site/guides/concurrency/">Cancel a run</a> when a newer commit replaces it.</li><li><strong>The length.</strong> Only then make the job itself faster, with <a href="/actions-audit-site/guides/caching/">caching</a> and <a href="/actions-audit-site/guides/rounded-minutes/">fewer short jobs</a>.</li></ul>
 <p>Triggers come before speed for a simple reason. A run that never starts costs nothing, and a faster run still costs something.</p>
-<p>For a workflow on both events with no branch filter, the trigger fix is two lines:</p>
+<p>For a workflow on both events with no branch filter, the trigger fix is two lines. Use your own main branch name, and see <a href="/actions-audit-site/guides/double-runs/">the guide</a> first if the workflow also builds from tags:</p>
 <pre><code>on:
   push:
     branches: [main]
@@ -67,15 +80,15 @@
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

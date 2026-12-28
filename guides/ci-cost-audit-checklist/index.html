@@ -4,14 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CI cost audit checklist for GitHub Actions | Actions Audit</title>
-  <meta name="description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.">
+  <meta name="description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
   <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="CI cost audit checklist for GitHub Actions">
-  <meta property="og:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.">
+  <meta property="og:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CI cost audit checklist for GitHub Actions","description":"A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/ci-cost-audit-checklist.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CI cost audit checklist for GitHub Actions. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CI cost audit checklist for GitHub Actions">
+  <meta name="twitter:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/ci-cost-audit-checklist.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CI cost audit checklist for GitHub Actions","description":"A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"CI cost audit checklist for GitHub Actions","item":"https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,26 +35,29 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>CI cost audit checklist for GitHub Actions</h1>
+<p><a href="/actions-audit-site/downloads/ci-cost-audit-checklist.pdf">Print the checklist</a>, a PDF with boxes to tick. US Letter size.</p>
 <p>This is the order we would work in. You need the usage report, the <code>.github/workflows</code> folder and an afternoon. You do not need a tool.</p>
 <h2>1. Find where the money goes</h2>
-<ul><li>Download the detailed usage report for the last 30 days. <a href="/actions-audit-site/guides/usage-report/">Here is where it is</a>.</li><li>Keep the rows where <code>product</code> is <code>actions</code>.</li><li>Total <code>net_amount</code> by <code>workflow_path</code>, then by <code>sku</code>.</li><li>Write down the three most expensive workflows. Ignore the rest for now.</li></ul>
+<ul><li>Download the detailed usage report for the last 30 days. The summarized one has no workflow names. <a href="/actions-audit-site/guides/usage-report/">Here is where it is</a>.</li><li>Keep the rows where <code>product</code> is <code>actions</code>.</li><li>Total <code>net_amount</code> by <code>workflow_path</code>, then by <code>sku</code>.</li><li>Write down the three most expensive workflows. Ignore the rest for now.</li></ul>
 <h2>2. Check the triggers</h2>
 <ul><li>Does one commit start the same workflow twice, once for <code>push</code> and once for <code>pull_request</code>? <a href="/actions-audit-site/guides/double-runs/">Fix it with a branch filter</a>.</li><li>Does a change to the docs start a full build? <a href="/actions-audit-site/guides/path-filters/">Add a path filter</a>.</li><li>Is there a schedule? Look at who read its last result. If nobody did, run it weekly or remove it.</li><li>Does a new push leave the old run going? <a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a>.</li></ul>
 <h2>3. Check the runner</h2>
-<ul><li>Does every macOS job need a Mac? Only steps that use Apple's tools do. <a href="/actions-audit-site/guides/macos-minutes/">Which jobs to move</a>.</li><li>Is a larger runner finishing in half the time? If not, it costs more than the standard one for the same work.</li><li>Would a matrix entry be missed? Test every version before a release, and one or two on each pull request.</li></ul>
+<ul><li>Does every macOS job need a Mac? Only steps that use Apple's tools do. <a href="/actions-audit-site/guides/macos-minutes/">Which jobs to move</a>.</li><li>Is a larger runner fast enough to pay for itself? Compare billed minutes with the standard 2-core Linux x64 runner. To cost no more, the 4-core one has to use half the minutes or fewer, and the 8-core one about 27% or fewer. That is from <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub's prices</a>, read on December 28, 2026.</li><li>Would a matrix entry be missed? Test every version before a release, and one or two on each pull request.</li></ul>
 <h2>4. Check the length</h2>
 <ul><li>Are packages downloaded fresh each time? <a href="/actions-audit-site/guides/caching/">Add a cache</a>.</li><li>Are there many jobs under a minute? <a href="/actions-audit-site/guides/rounded-minutes/">Join them</a>, because each one is billed as a full minute.</li><li>Does every job have a time limit? Without one, a stuck job can run for up to six hours.</li><li>How long are artifacts kept? Set a number of days on each upload step.</li></ul>
-<p>The last two and the canceled runs fit in a few lines:</p>
+<p>The time limit and the canceled runs fit in a few lines:</p>
 <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -69,18 +83,19 @@ jobs:
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Caching, matrix, path filter, schedule, storage and runner size checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

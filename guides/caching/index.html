@@ -10,8 +10,19 @@
   <meta property="og:title" content="Cache dependencies in GitHub Actions to cut minutes">
   <meta property="og:description" content="Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/caching/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cache dependencies in GitHub Actions to cut minutes","description":"Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/caching/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/caching.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cache dependencies in GitHub Actions to cut minutes. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cache dependencies in GitHub Actions to cut minutes">
+  <meta name="twitter:description" content="Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/caching.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cache dependencies in GitHub Actions to cut minutes","description":"Installing the same packages on every GitHub Actions run costs minutes. How to spot it, a cache that works, and the key mistakes that make it useless.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/caching/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Cache dependencies in GitHub Actions to cut minutes","item":"https://mpacarroll.github.io/actions-audit-site/guides/caching/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,8 +35,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -34,25 +47,26 @@
     <h1>Cache dependencies in GitHub Actions to cut minutes</h1>
 <p>A GitHub-hosted runner starts empty every time, so each job downloads your dependencies again. If installing takes two minutes and you run 600 jobs a month, that is 1,200 minutes spent on downloads.</p>
 <h2>How to check it</h2>
-<ul><li>Open a recent run in the Actions tab and expand the install step. The time is shown beside it.</li><li>Run the same workflow again without changing anything. If the install takes just as long, nothing is being reused.</li><li>Search your workflow files for <code>cache</code>. A setup action with no <code>cache</code> line is the usual gap.</li></ul>
+<ul><li>Open a recent run in the Actions tab and expand the install step. The time is shown beside it.</li><li>Run the same workflow again without changing anything. If the install takes just as long, nothing is being reused.</li><li>Search your workflow files for <code>cache</code>. A <code>setup-python</code> or <code>setup-java</code> step with no <code>cache</code> line is a common gap. <code>setup-go</code> caches without being asked, and <code>setup-node</code> does for npm when <code>package.json</code> names npm in its <code>packageManager</code> field.</li></ul>
 <h2>The short fix</h2>
 <p>The official setup actions can cache for you. For Node, it is one line:</p>
-<pre><code>- uses: actions/setup-node@v6
+<pre><code>- uses: actions/setup-node@v7
   with:
     node-version: 22
     cache: npm
 - run: npm ci</code></pre>
 <p><code>setup-python</code>, <code>setup-java</code> and others have a similar setting. This saves the package manager's download cache. It does not save <code>node_modules</code>, so <code>npm ci</code> still runs, only faster.</p>
 <h2>When you write the key yourself</h2>
-<pre><code>- uses: actions/cache@v4
+<pre><code>- uses: actions/cache@v6
   with:
     path: ~/.npm
     key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
     restore-keys: |
       ${{ runner.os }}-npm-</code></pre>
 <p>The key says when the cache is still good. Here it changes only when the lock file changes, and <code>restore-keys</code> lets a new lock file start from the last cache instead of from nothing.</p>
+<p>The versions above were the latest releases of <a href="https://github.com/actions/setup-node/releases">setup-node</a> and <a href="https://github.com/actions/cache/releases">cache</a> on December 28, 2026.</p>
 <h2>Mistakes that make a cache useless</h2>
-<ul><li><strong>A key that changes on every run.</strong> If it contains <code>github.sha</code>, <code>github.run_id</code> or a date, no later run finds an exact match.</li><li><strong>Caching build output that depends on the commit.</strong> You restore it, then rebuild it.</li><li><strong>A cache that takes longer to load than the install.</strong> Measure both. For a small project, no cache can be the faster choice.</li><li><strong>Secrets in the cache path.</strong> Anyone who can open a pull request may be able to read a cache.</li></ul>
+<ul><li><strong>A key that changes on every run.</strong> If it contains <code>github.sha</code>, <code>github.run_id</code> or a date, a later run on a new commit finds no exact match. It gets something back only if <code>restore-keys</code> matches an older cache, and it uploads a new copy each time.</li><li><strong>A workflow that runs only on pull requests.</strong> A cache saved by a pull request can be used only by that pull request. Let the workflow run on <code>main</code> too, and every pull request can start from the cache saved there.</li><li><strong>Caching build output that depends on the commit.</strong> You restore it, then rebuild it.</li><li><strong>A cache that takes longer to load than the install.</strong> Measure both. For a small project, no cache can be the faster choice.</li><li><strong>Secrets in the cache path.</strong> Anyone who can open a pull request may be able to read a cache.</li></ul>
 <h2>Know what it is worth</h2>
 <p>Jobs are billed by the whole minute. Cutting a job from 4 minutes 50 to 4 minutes 10 changes nothing on the bill. Cutting it to 3 minutes 50 saves one minute on every run. Read <a href="/actions-audit-site/guides/rounded-minutes/">why short jobs cost a full minute</a> before you tune.</p>
 <p>Included cache storage is 10 GB for each repository. You are charged for more only if someone raised that limit.</p>
@@ -61,6 +75,7 @@
 
     <h2 id="next">Read next</h2>
     <ul>
+      <li><a href="/actions-audit-site/tools/fix-builder/">Build the fixed workflow file</a></li>
       <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
       <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
       <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
@@ -71,18 +86,19 @@
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Caching checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

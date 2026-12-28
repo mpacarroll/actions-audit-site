@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faster, cheaper Docker builds in GitHub Actions | Actions Audit</title>
+  <meta name="description" content="Docker builds in GitHub Actions start with no layer cache. How to add one, avoid slow QEMU builds for arm64, and stop building the same image twice.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/docker-builds/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Faster, cheaper Docker builds in GitHub Actions">
+  <meta property="og:description" content="Docker builds in GitHub Actions start with no layer cache. How to add one, avoid slow QEMU builds for arm64, and stop building the same image twice.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/docker-builds/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/docker-builds.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Faster, cheaper Docker builds in GitHub Actions. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Faster, cheaper Docker builds in GitHub Actions">
+  <meta name="twitter:description" content="Docker builds in GitHub Actions start with no layer cache. How to add one, avoid slow QEMU builds for arm64, and stop building the same image twice.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/docker-builds.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Faster, cheaper Docker builds in GitHub Actions","description":"Docker builds in GitHub Actions start with no layer cache. How to add one, avoid slow QEMU builds for arm64, and stop building the same image twice.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/docker-builds/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Faster, cheaper Docker builds in GitHub Actions","item":"https://mpacarroll.github.io/actions-audit-site/guides/docker-builds/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Faster, cheaper Docker builds in GitHub Actions</h1>
+<p>A Docker build on a GitHub-hosted runner is slow because the runner starts empty, so every layer is built again. Three changes cut most of the minutes: keep the layers in a cache, build arm64 on an arm64 runner instead of under QEMU, and do not build the same commit twice.</p>
+<h2>How to check it</h2>
+<ul><li>Run the same build twice with no changes and compare the times. If the second is just as slow, no layers are being reused.</li><li>Search your workflow files for <code>cache-from</code>. If it is missing, there is no layer cache.</li><li>Search for <code>setup-qemu-action</code> and <code>platforms:</code>. Together they usually mean one system is being emulated.</li><li>Count how many workflows build the same image for one commit: pull request, <code>main</code>, tag.</li></ul>
+<h2>The fix: cache layers, and push only from main</h2>
+<pre><code>on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        if: github.event_name != 'pull_request'
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: user/app:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max</code></pre>
+<ul><li><strong><code>mode=min</code></strong> is the default. It saves <a href="https://docs.docker.com/build/cache/backends/#cache-mode">only the layers in the final image</a>.</li><li><strong><code>mode=max</code></strong> saves every layer, including the earlier stages of a multi-stage build. It gets more hits and takes more space.</li><li><strong>Two images in one repository</strong> need a <code>scope=</code> name each, or each build <a href="https://docs.docker.com/build/cache/backends/gha/#scope">overwrites the other's cache</a>.</li></ul>
+<p>The layers share the repository's 10 GB with your other caches. If <a href="/actions-audit-site/guides/artifact-storage/">older caches keep vanishing</a>, try <code>mode=min</code>.</p>
+<p>A cache cannot fix the order of a Dockerfile. Copy the package files and install first, and copy the source last. Otherwise any edit installs everything again.</p>
+<h2>Do not emulate arm64</h2>
+<p>Docker says QEMU can be <a href="https://docs.docker.com/build/building/multi-platform/#qemu">much slower than a native build</a>, above all when compiling. First ask if you ship arm64 at all. If you do, build only one platform on pull requests, and use an arm64 runner for the other on <code>main</code>. The label is <code>ubuntu-24.04-arm</code>, and at $0.005 a minute it costs <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">less than x64</a>.</p>
+<p>Docker's own <a href="https://docs.docker.com/build/ci/github-actions/multi-platform/">reusable workflow</a> gives each platform its own runner and joins the results. It adds short jobs before and after, and each is billed as at least a minute.</p>
+<h2>Do not rebuild for a tag</h2>
+<p>When you tag a commit that <code>main</code> already built, give the image a second name. This takes seconds:</p>
+<pre><code>on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - run: |
+          docker buildx imagetools create \
+            --tag "user/app:$GITHUB_REF_NAME" \
+            "user/app:$GITHUB_SHA"</code></pre>
+<p>You also release the exact image you tested. If your build runs on both <code>push</code> and <code>pull_request</code> with no branch filter, fix <a href="/actions-audit-site/guides/double-runs/">double runs</a> first.</p>
+<h2>When not to bother</h2>
+<ul><li>The image builds in under a minute. A cache cannot take it below one billed minute.</li><li>The base image must be fresh. For a security rebuild, turn the cache off on purpose.</li><li>The arm64 build is rare. A slow build once a month costs cents.</li></ul>
+<h2>What it is worth</h2>
+<p>A worked example with made-up times, not a promise, at the list prices we checked in December 2026.</p>
+<ul><li><strong>Before:</strong> 200 pull request builds, 40 on <code>main</code> and 10 for tags. Each takes 14 minutes under QEMU. That is 3,500 Linux minutes, or $21.00 a month.</li><li><strong>Pull requests after:</strong> one platform with a cache, 3 minutes each. That is 600 minutes, or $3.60.</li><li><strong>Main after:</strong> 4 minutes on x64, 4 on arm64 and two short helper jobs. That is $0.056 a build, or $2.24.</li><li><strong>Tags after:</strong> one minute each, or $0.06.</li><li><strong>Difference:</strong> $21.00 less $5.90 is $15.10 a month, and 11 minutes less waiting on each pull request.</li></ul>
+<p>On Linux, the waiting time is often worth more than the money. Check your own total in the <a href="/actions-audit-site/calculator/">calculator</a>, and see the <a href="/actions-audit-site/sample/">sample report</a> for how findings are ranked.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+      <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></li>
+      <li><a href="/actions-audit-site/guides/artifact-storage/">GitHub Actions artifact storage: cost and cleanup</a></li>
+      <li><a href="/actions-audit-site/guides/larger-runners/">When a larger GitHub Actions runner costs less</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Caching checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
