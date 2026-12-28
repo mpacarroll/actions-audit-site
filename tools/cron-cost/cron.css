@@ -1,0 +1,11 @@
+/* The cron cost page only (hq#2786). Colors come from style.css. */
+textarea { width: 100%; font: 1.0625rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-height: 44px; resize: vertical; }
+textarea:focus-visible, .field input:focus-visible, .field select:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+textarea[aria-invalid] { border-width: 2px; border-style: dashed; }
+.fields-top { align-items: start; }
+.field-error { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.cron-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
+.cron-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.cron-list code { font-size: 1.0625rem; font-weight: 600; }
+.cron-list p { margin: 8px 0 0; }
+.cron-list .idea-cost { color: var(--muted); }
