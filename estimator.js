@@ -52,7 +52,19 @@
     var plan = form.querySelector("[data-plan]");
     var inputs = [].slice.call(form.querySelectorAll("[data-mills]"));
     var set = function (name, text) { doc.querySelector("[" + name + "]").textContent = text; };
-    function mark(el, bad) { if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
+    // The message sits under the form, so a marked box points to it as well as to its own price.
+    var line = doc.querySelector("[data-summary]"), timer;
+    [plan].concat(inputs).forEach(function (el) { el.hint = el.getAttribute("aria-describedby") || ""; });
+    function mark(el, bad) {
+      if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      var ids = (el.hint + (bad ? " " + line.id : "")).trim();
+      if (ids) el.setAttribute("aria-describedby", ids); else el.removeAttribute("aria-describedby");
+    }
+    // A screen reader reads this line out, so it waits for a pause and says each result once.
+    function say(text) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (line.textContent !== text) line.textContent = text; }, 500);
+    }
     function run() {
       var option = plan.options[plan.selectedIndex];
       var rows = inputs.map(function (el) {
@@ -71,12 +83,12 @@
       var body = doc.querySelector("[data-rows]");
       body.textContent = "";
       if (wrong) {
-        set("data-summary", wrong);
+        say(wrong);
         ["data-total", "data-covered", "data-extra"].forEach(function (k) { set(k, "-"); });
         return;
       }
       var e = estimate(rows, Number(option.getAttribute("data-included")));
-      set("data-summary", summary(e));
+      say(summary(e));
       set("data-total", money(e.total));
       set("data-covered", money(e.included));
       set("data-extra", money(e.extra));

@@ -56,12 +56,12 @@
     <div data-app hidden>
       <div class="ur-drop" data-drop>
         <label for="ur-file">Choose your usage report (CSV)</label>
-        <input id="ur-file" type="file" accept=".csv,text/csv" data-file aria-describedby="ur-hint">
+        <input id="ur-file" type="file" accept=".csv,text/csv" data-file aria-describedby="ur-hint ur-error">
         <p class="small" id="ur-hint">Or drop the file anywhere on this page.</p>
       </div>
       <p class="ur-row"><button type="button" class="button button-quiet" data-sample>Try the made-up sample</button> <a href="/actions-audit-site/tools/usage-reader/sample.csv" download="made-up-usage-report.csv">Download the sample CSV</a></p>
       <p class="small" data-status role="status"></p>
-      <p class="ur-error" data-error role="alert" hidden></p>
+      <p class="ur-error" id="ur-error" data-error role="alert" hidden></p>
 
       <div data-results hidden>
         <h2 id="ur-title" data-title tabindex="-1">Your Actions usage</h2>

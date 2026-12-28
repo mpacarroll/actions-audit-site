@@ -202,6 +202,16 @@
     });
     $("current").value = "linux";
 
+    // Screen readers read the result lines out. They wait for a pause in the typing, or for
+    // the box to be left, and a line that did not change is not said again.
+    function settled(box, fn) {
+      var timer = 0;
+      function go() { timer = 0; fn(); }
+      box.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(go, 350); });
+      box.addEventListener("change", function () { if (timer) { clearTimeout(timer); go(); } });
+    }
+    function say(box, text) { if (box.textContent !== text) box.textContent = text; }
+
     function error(input, text) {
       var box = $(input.id + "-error");
       if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
@@ -239,14 +249,14 @@
       out.id = id + "-out";
       out.setAttribute("role", "status");
       function show() {
-        typed[r.id] = input.value;
         input.removeAttribute("aria-invalid");
-        if (!input.value.trim()) { out.textContent = ""; return; }
+        if (!input.value.trim()) { say(out, ""); return; }
         var n = billed(input.value);
         if (n === null) input.setAttribute("aria-invalid", "true");
-        out.textContent = n === null ? "Use minutes, such as 4.5, or a time, such as 4m 30s." : atTime(last, item, n, last.runs);
+        say(out, n === null ? "Use minutes, such as 4.5, or a time, such as 4m 30s." : atTime(last, item, n, last.runs));
       }
-      input.addEventListener("input", show);
+      input.addEventListener("input", function () { typed[r.id] = input.value; });
+      settled(input, show);
       show();
       row.appendChild(label);
       row.appendChild(input);
@@ -267,8 +277,10 @@
       });
       var box = $("self-out");
       var lines = bad ? ["Fix the marked box to see the sum."] : !last ? ["Fill in the job at the top of the page first."] : selfHosted(last, costs, last.runs).lines;
-      box.textContent = "";
-      lines.forEach(function (t, i) { box.appendChild(el("p", t, i ? "" : "result")); });
+      if (box.textContent !== lines.join("")) {
+        box.textContent = "";
+        lines.forEach(function (t, i) { box.appendChild(el("p", t, i ? "" : "result")); });
+      }
       $("self-public").hidden = $("visibility").value !== "public";
     }
 
@@ -288,7 +300,7 @@
       var ok = minutes !== null && minutes <= current.limit && count !== null;
       $("results").hidden = !ok;
       if (!ok) {
-        $("summary").textContent = "Fix the marked box to see the comparison.";
+        say($("summary"), "Fix the marked box to see the comparison.");
         runSelf();
         return;
       }
@@ -296,8 +308,8 @@
       last = compare({ current: current.id, minutes: minutes, runs: count, isPublic: isPublic,
         need: { os: os === "same" ? current.os : os, arch: arch, larger: larger } });
       last.runs = count;
-      $("summary").textContent = (last.now.cost ? "Now: " + plural(minutes, "billed minute") + ", " + money(last.now.cost) + " a job, " + money(last.now.month) + " a month at list price." :
-        "Now: free. GitHub does not charge for standard runners in a public repository.") + " " + plural(last.can.length, "other runner") + (last.can.length === 1 ? " fits" : " fit") + " what you chose.";
+      say($("summary"), (last.now.cost ? "Now: " + plural(minutes, "billed minute") + ", " + money(last.now.cost) + " a job, " + money(last.now.month) + " a month at list price." :
+        "Now: free. GitHub does not charge for standard runners in a public repository.") + " " + plural(last.can.length, "other runner") + (last.can.length === 1 ? " fits" : " fit") + " what you chose.");
       var clash = os !== "same" && os !== "any" && os !== current.os;
       $("clash").textContent = clash ? "The job runs on " + current.os + " now and you chose " + os + ". That is fine if you plan to move it." : "";
       var dear = 0;
@@ -320,9 +332,9 @@
       runSelf();
     }
 
-    form.addEventListener("input", run);
+    settled(form, run);
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
-    $("self").addEventListener("input", runSelf);
+    settled($("self"), runSelf);
     $("self").addEventListener("submit", function (ev) { ev.preventDefault(); });
     run(); // the browser may have kept numbers from an earlier visit
   }
