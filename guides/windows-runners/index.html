@@ -68,7 +68,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -81,7 +81,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm run build:installer</code></pre>
 <p>Two things often break in the move. Steps written for PowerShell need <code>shell: pwsh</code> on Linux, or a rewrite for Bash. File names that differ only in capital letters are different files on Linux.</p>
