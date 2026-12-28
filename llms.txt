@@ -8,6 +8,7 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 
 - [What you get and the price](https://mpacarroll.github.io/actions-audit-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/actions-audit-site/sample/): a full report made from synthetic files
+- [Questions before you buy](https://mpacarroll.github.io/actions-audit-site/questions/): refunds, when the clock starts, who does the work, what files are sent and when they are deleted
 - [Terms](https://mpacarroll.github.io/actions-audit-site/terms/): the full terms
 
 ## Tools and answers
