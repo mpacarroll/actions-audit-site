@@ -42,3 +42,8 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 - [Set a GitHub Actions budget before the next bill](https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/): How GitHub Actions budgets work, the one checkbox that decides whether spending really stops, and which alerts to turn on. About five minutes.
 - [CI cost audit checklist for GitHub Actions](https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/): A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.
 - [Actions Audit or do it yourself? How to decide](https://mpacarroll.github.io/actions-audit-site/guides/audit-or-do-it-yourself/): When a $590 GitHub Actions audit is worth paying for, when it is not, and what you would do yourself instead. With the payback sum.
+
+## Optional
+
+- [All guides](https://mpacarroll.github.io/actions-audit-site/guides/): one list of every guide
+- [Privacy and subprocessors](https://mpacarroll.github.io/actions-audit-site/privacy/): who handles the files a buyer sends, and when they are deleted
