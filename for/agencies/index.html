@@ -48,8 +48,8 @@
     <h2 id="pick">Which repository to start with</h2>
     <p>Not always the most expensive one. Pick from the biggest <em>family</em>: the group of repositories that share a pipeline and together cost the most.</p>
     <ol class="steps">
-      <li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> for the account that pays for the repositories. If each client has their own GitHub organization, that is one report per client.</li>
-      <li>Add up <code>gross_amount</code> by <code>repository</code>. Use that column and not <code>net_amount</code>, because the plan's included usage is shared by the whole account and hides what each repository really used.</li>
+      <li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> for the account that pays for the repositories, and choose the detailed one. If each client has their own GitHub organization, that is one report per client.</li>
+      <li>Keep the rows where <code>product</code> is Actions, and leave out public repositories, where standard runners are free. Add up <code>gross_amount</code> by <code>repository</code>. Use that column and not <code>net_amount</code>, because the plan's included usage is shared by the whole account and hides what each repository really used.</li>
       <li>Group the repositories that share a pipeline, and total each group.</li>
       <li>From the group with the highest total, take the repository with the most Actions activity in the last month. It gives us the most to read.</li>
     </ol>
