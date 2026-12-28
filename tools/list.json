@@ -1,0 +1,26 @@
+{
+  "base": "/actions-audit-site/",
+  "start": [
+    { "path": "tools/usage-reader", "when": "Have your usage report?", "use": "usage report reader", "why": "Open the file from GitHub to see which workflow costs the most." },
+    { "path": "calculator", "when": "Want a monthly figure?", "use": "cost calculator", "why": "Type your minutes by runner. The page also says where to find them." }
+  ],
+  "groups": [
+    { "id": "cost", "title": "Find the cost", "tools": [
+      { "path": "tools/usage-reader", "name": "Usage report reader", "line": "Open the usage report GitHub emails you and see the cost by workflow, runner, repository and day." },
+      { "path": "calculator", "name": "Cost calculator", "line": "Type your minutes by runner and see what they cost at GitHub's published prices." },
+      { "path": "tools/cron-cost", "name": "Cron schedule cost", "line": "Paste a schedule and see when it runs and about what those runs cost." }
+    ] },
+    { "id": "fix", "title": "Find the cause and fix it", "tools": [
+      { "path": "tools/workflow-checker", "name": "Workflow checker", "line": "Paste a workflow file and see what in it may be costing you money." },
+      { "path": "guides/ci-cost-audit-checklist", "name": "CI cost audit checklist", "line": "Audit your own bill by hand: what to download, what to look for and the order to fix it in." },
+      { "path": "tools/fix-builder", "name": "Workflow fix builder", "line": "Tick what is going wrong and get a workflow file with the fixes in it." },
+      { "path": "tools/push-simulator", "name": "Push simulator", "line": "Push several times in a row and see an estimate of what canceling the old runs saves." }
+    ] },
+    { "id": "runner", "title": "Choose a runner", "tools": [
+      { "path": "tools/runner-picker", "name": "Runner picker", "line": "Enter one job and see the time another runner has to beat to cost no more." }
+    ] },
+    { "id": "practice", "title": "For practice", "tools": [
+      { "path": "quiz", "name": "Which workflow costs more?", "line": "Ten pairs of made-up workflows. Pick the one that costs more in a month." }
+    ] }
+  ]
+}
