@@ -97,7 +97,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .field label, fieldset legend { display: block; font-weight: 600; margin-bottom: 6px; padding: 0; }
 .field .rate { display: block; font-weight: 400; color: var(--muted); font-size: 0.95rem; }
 .field input, .field select { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-height: 44px; }
-.field input[aria-invalid] { border-width: 2px; border-style: dashed; }
+.field input[aria-invalid], .field select[aria-invalid] { border-width: 2px; border-style: dashed; }
 fieldset { border: 0; padding: 0; margin: 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 20px; align-items: end; }
 details { margin-bottom: 16px; }
