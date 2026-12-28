@@ -1,0 +1,71 @@
+/* The cost quiz (hq#2837). Loaded after /style.css and used only by /quiz/. */
+.duel { margin: 24px 0 0; scroll-margin-top: 12px; }
+.duel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 10px; }
+.duel-count { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.duel-squares { display: flex; gap: 5px; }
+.duel-square { width: 16px; height: 16px; border: 2px solid var(--line); border-radius: 3px; }
+.duel-now { border-color: var(--ink); }
+.duel-right { border-color: var(--ink); background: var(--ink); }
+.duel-wrong { border-color: var(--ink); background: linear-gradient(to top right, transparent 43%, var(--ink) 43%, var(--ink) 57%, transparent 57%); }
+
+.duel-card, .duel-js .duel-end { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin: 0 0 24px; }
+.duel-kicker { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.duel-js .duel-kicker { display: none; }
+.duel .duel-name { margin: 0 0 16px; font-size: 1.5rem; line-height: 1.2; }
+.duel-name:focus, .duel-verdict:focus, .duel-score:focus { outline: none; }
+
+.duel-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 0 0 16px; }
+.duel .duel-side { padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.duel-side h3 { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.duel-letter { flex: none; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 5px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.duel-file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 400; font-size: 0.92rem; }
+.duel-side ul { margin: 0; padding: 12px 12px 12px 30px; font-size: 1rem; line-height: 1.45; }
+.duel-side li + li { margin-top: 4px; }
+.duel-side pre { flex: 1; margin: 0; padding: 12px 10px; border-radius: 0; font-size: 0.78rem; line-height: 1.5; }
+.duel-side pre code { font-size: 1em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.duel-ask { margin: 0 0 8px; font-weight: 600; }
+.duel-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.duel-choices button { min-height: 52px; padding: 8px 6px; line-height: 1.25; }
+.duel-choices button:hover { background: var(--accent); color: var(--accent-ink); }
+.duel button:focus-visible, .duel summary:focus-visible, .duel textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.duel-answer { margin: 0; }
+.duel-answer summary { font-weight: 600; }
+
+.duel-why { border-top: 1px dashed var(--line); padding-top: 16px; }
+.duel-why p { margin: 0 0 14px; }
+.duel .duel-verdict { margin: 0 0 8px; font-size: 1.3rem; scroll-margin-top: 20px; }
+.duel-sums { margin: 0 0 14px; }
+.duel-sums > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.duel-sums dt, .duel-sums dd { margin: 0; }
+.duel-sums dd { font-variant-numeric: tabular-nums; }
+.duel-sum { font-size: 0.98rem; color: var(--muted); }
+.duel-total { font-size: 1.25rem; font-weight: 700; text-align: right; }
+.duel-meter { grid-column: 2 / -1; display: block; width: 100%; height: 8px; fill: var(--accent); }
+
+.duel .duel-score { margin: 0 0 8px; font-size: 2rem; }
+.duel-missed ul { padding-left: 20px; }
+.duel-missed li { margin-bottom: 10px; }
+.duel-end label { display: block; margin: 20px 0 6px; font-weight: 600; }
+.duel-share-text { display: block; width: 100%; margin: 0 0 12px; padding: 10px 12px; resize: none; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.duel-status { min-height: 1.6em; margin: 8px 0 12px; }
+.duel-end > p:last-child { margin: 0; }
+.duel-js .duel-end > p:last-child { padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* Until quiz.js has dealt the first pair, do not flash all ten. */
+.duel-js .duel:not(.duel-ready) { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .duel-ready .duel-card { animation: duel-deal 0.2s ease-out; }
+  @keyframes duel-deal { from { opacity: 0; transform: translateY(8px); } }
+}
+@media (max-width: 47rem) {
+  .duel { margin-top: 16px; }
+  .duel-card, .duel-js .duel-end { padding: 14px; }
+  .duel-sides { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .duel-side ul { padding-top: 8px; padding-bottom: 8px; }
+  .duel-side pre { line-height: 1.4; padding: 10px; }
+  .duel-squares { gap: 3px; }
+  .duel-square { width: 12px; height: 12px; border-width: 1.5px; }
+  .duel-choices { gap: 8px; }
+}

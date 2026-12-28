@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which workflow costs more? A ten-pair quiz | Actions Audit</title>
+  <meta name="description" content="Ten pairs of short GitHub Actions workflows. Pick the one that costs more in a month, then see the sum at GitHub's list prices.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which workflow costs more? A ten-pair quiz">
+  <meta property="og:description" content="Ten pairs of short GitHub Actions workflows. Pick the one that costs more in a month, then see the sum at GitHub's list prices.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/quiz/">
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/quiz/quiz.css">
+  <script src="/actions-audit-site/quiz/quiz.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Which workflow costs more?</h1>
+    <p class="lede">Ten pairs of made-up GitHub Actions workflows. Say which one costs more in a month. One pair is a tie.</p>
+    <p class="small">Unless a card says otherwise, the repository is private and the runner is a standard one. Prices are GitHub's list prices, before anything your plan includes.</p>
+    <div class="duel" id="duel-game">
+      <div class="duel-bar" id="duel-bar" hidden>
+        <p class="duel-count" id="duel-count"></p>
+        <div class="duel-squares" id="duel-squares" aria-hidden="true"></div>
+      </div>
+      <article class="duel-card" id="pair-small" data-dearer="b">
+        <p class="duel-kicker">Pair 1 of 10</p>
+        <h2 class="duel-name">One big job, six tiny ones</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">check.yml</span></h3>
+            <ul>
+              <li>One job, 4 min 40 sec</li>
+              <li>500 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run check:all</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">checks.yml</span></h3>
+            <ul>
+              <li>Six jobs, 12 sec each</li>
+              <li>500 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        task: [lint, types, links,
+          spelling, format, dates]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./check ${{ matrix.task }}</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">B costs more.</h3>
+            <p>GitHub rounds every job up to a whole minute, so each 12 second job is billed as a full one. B does 72 seconds of work and pays for six minutes.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">500 runs x 5 min x $0.006</dd>
+                <dd class="duel-total">$15.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="83.3" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">500 runs x 6 jobs x 1 min x $0.006</dd>
+                <dd class="duel-total">$18.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-mac" data-dearer="a">
+        <p class="duel-kicker">Pair 2 of 10</p>
+        <h2 class="duel-name">The quick lint and the slow tests</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">lint.yml</span></h3>
+            <ul>
+              <li>One job, 50 sec</li>
+              <li>400 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npx eslint .</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">test.yml</span></h3>
+            <ul>
+              <li>One job, 9 min 50 sec</li>
+              <li>400 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">A costs more.</h3>
+            <p>One minute on a standard Mac runner costs more than ten on a standard Linux one. Lint gives the same answer on either.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">400 runs x 1 min x $0.062</dd>
+                <dd class="duel-total">$24.80</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">400 runs x 10 min x $0.006</dd>
+                <dd class="duel-total">$24.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="96.8" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-double" data-dearer="a">
+        <p class="duel-kicker">Pair 3 of 10</p>
+        <h2 class="duel-name">Six minutes or ten</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">ci.yml</span></h3>
+            <ul>
+              <li>One job, 5 min 45 sec</li>
+              <li>300 commits a month, each pushed to a branch with an open pull request</li>
+            </ul>
+            <pre><code>on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">ci.yml</span></h3>
+            <ul>
+              <li>One job, 9 min 40 sec</li>
+              <li>300 commits a month, each pushed to a branch with an open pull request</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">A costs more.</h3>
+            <p>A listens for two events, and one push to an open pull request sets off both. Its 300 commits become 600 runs of the same tests.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">600 runs x 6 min x $0.006</dd>
+                <dd class="duel-total">$21.60</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">300 runs x 10 min x $0.006</dd>
+                <dd class="duel-total">$18.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="83.3" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-cron" data-dearer="b">
+        <p class="duel-kicker">Pair 4 of 10</p>
+        <h2 class="duel-name">The long suite and the little ping</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">full-suite.yml</span></h3>
+            <ul>
+              <li>One job, 39 min 40 sec</li>
+              <li>200 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run test:everything</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">ping.yml</span></h3>
+            <ul>
+              <li>One job, 15 sec</li>
+              <li>Every run starts, day and night, for 30 days</li>
+            </ul>
+            <pre><code>on:
+  schedule:
+    - cron: '*/5 * * * *'
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -f https://example.com</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">B costs more.</h3>
+            <p>Every five minutes is 288 runs a day, and each 15 second ping is billed as a minute. Nobody has to push anything for that to add up.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">200 runs x 40 min x $0.006</dd>
+                <dd class="duel-total">$48.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="92.6" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">8,640 runs x 1 min x $0.006</dd>
+                <dd class="duel-total">$51.84</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-matrix" data-dearer="b">
+        <p class="duel-kicker">Pair 5 of 10</p>
+        <h2 class="duel-name">The grid and the slab</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">grid.yml</span></h3>
+            <ul>
+              <li>Each job takes 2 min 10 sec</li>
+              <li>250 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./test ${{ matrix.shard }}</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">slab.yml</span></h3>
+            <ul>
+              <li>One job, 24 min 50 sec</li>
+              <li>250 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./test all</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">B costs more.</h3>
+            <p>Two systems times three shards is six jobs, but they are short and only half are on Windows. A matrix multiplies the bill, so do the multiplication before you blame it.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">250 runs x (3 jobs x 3 min x $0.006 + 3 jobs x 3 min x $0.010)</dd>
+                <dd class="duel-total">$36.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="96" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">250 runs x 25 min x $0.006</dd>
+                <dd class="duel-total">$37.50</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-larger" data-dearer="a">
+        <p class="duel-kicker">Pair 6 of 10</p>
+        <h2 class="duel-name">The big machine</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">build.yml</span></h3>
+            <ul>
+              <li>The standard 2-core runner, at $0.006 a minute</li>
+              <li>One job, 19 min 40 sec</li>
+              <li>300 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make -j2</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">build.yml</span></h3>
+            <ul>
+              <li>An 8-core larger runner, at $0.022 a minute</li>
+              <li>One job, 4 min 45 sec</li>
+              <li>300 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  build:
+    runs-on: ubuntu-24.04-8core
+    steps:
+      - uses: actions/checkout@v7
+      - run: make -j8</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">A costs more.</h3>
+            <p>The 8-core minute costs almost four times as much, and this build needs only a quarter of the minutes. That works for a build that can use every core, and not for one that spends its time waiting.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">300 runs x 20 min x $0.006</dd>
+                <dd class="duel-total">$36.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">300 runs x 5 min x $0.022</dd>
+                <dd class="duel-total">$33.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="91.7" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/answers/#larger-runner">Is a larger runner cheaper because it finishes sooner?</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-split" data-dearer="tie">
+        <p class="duel-kicker">Pair 7 of 10</p>
+        <h2 class="duel-name">Twenty minutes, sliced</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">test.yml</span></h3>
+            <ul>
+              <li>Each job takes 4 min 50 sec</li>
+              <li>300 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./test ${{ matrix.shard }}</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">test.yml</span></h3>
+            <ul>
+              <li>One job, 19 min 20 sec</li>
+              <li>300 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./test all</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">It is a tie.</h3>
+            <p>Four jobs of five billed minutes and one job of twenty come to the same money. A gives you the answer in about a quarter of the time, for nothing extra.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">300 runs x 4 jobs x 5 min x $0.006</dd>
+                <dd class="duel-total">$36.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">300 runs x 20 min x $0.006</dd>
+                <dd class="duel-total">$36.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-cancel" data-dearer="b">
+        <p class="duel-kicker">Pair 8 of 10</p>
+        <h2 class="duel-name">Push, typo, push, typo, push</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">ci.yml</span></h3>
+            <ul>
+              <li>One job, 14 min 50 sec if it finishes</li>
+              <li>100 bursts a month: three pushes to one pull request, 1 min 40 sec apart</li>
+            </ul>
+            <pre><code>on: pull_request
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">ci.yml</span></h3>
+            <ul>
+              <li>One job, 9 min 50 sec</li>
+              <li>100 bursts a month: three pushes to one pull request, 1 min 40 sec apart</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">B costs more.</h3>
+            <p>B runs all three pushes to the end, though only the last one matters. A stops each old run when the next push lands, and pays only for the minutes it had used.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">100 bursts x (2 canceled runs x 2 min x $0.006 + 15 min x $0.006)</dd>
+                <dd class="duel-total">$11.40</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="63.3" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">100 bursts x 3 runs x 10 min x $0.006</dd>
+                <dd class="duel-total">$18.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-storage" data-dearer="a">
+        <p class="duel-kicker">Pair 9 of 10</p>
+        <h2 class="duel-name">The souvenir</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">report.yml</span></h3>
+            <ul>
+              <li>One job, 1 min 40 sec</li>
+              <li>200 runs a month, each saving 256 MB</li>
+              <li>Files are kept for GitHub's default 90 days, and it has run like this for longer than that</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./make-report
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report/</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">test.yml</span></h3>
+            <ul>
+              <li>One job, 19 min 30 sec</li>
+              <li>200 runs a month, saving nothing</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">A costs more.</h3>
+            <p>Ninety days of reports is 600 files, or 150 GB, and GitHub charges for storage by the hour. Adding retention-days: 5 to the upload step would keep about 8 GB in place of 150.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">200 runs x 2 min x $0.006 + 150 GB kept x $0.25</dd>
+                <dd class="duel-total">$39.90</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">200 runs x 20 min x $0.006</dd>
+                <dd class="duel-total">$24.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="60.2" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/answers/#storage-cost">Does GitHub charge for artifacts and caches?</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="duel-card" id="pair-public" data-dearer="b">
+        <p class="duel-kicker">Pair 10 of 10</p>
+        <h2 class="duel-name">The giant and the crumb</h2>
+        <div class="duel-sides">
+          <section class="duel-side" aria-label="Workflow A">
+            <h3><span class="duel-letter">A</span><span class="duel-file">everything.yml</span></h3>
+            <ul>
+              <li>In a public repository</li>
+              <li>Each job takes 29 min 50 sec</li>
+              <li>1,000 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest,
+          windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test</code></pre>
+          </section>
+          <section class="duel-side" aria-label="Workflow B">
+            <h3><span class="duel-letter">B</span><span class="duel-file">spelling.yml</span></h3>
+            <ul>
+              <li>In a private repository</li>
+              <li>One job, 20 sec</li>
+              <li>100 runs a month</li>
+            </ul>
+            <pre><code>on: pull_request
+jobs:
+  spelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./check-spelling</code></pre>
+          </section>
+        </div>
+        <details class="duel-answer">
+          <summary>Show the answer</summary>
+          <div class="duel-why">
+            <h3 class="duel-verdict">B costs more.</h3>
+            <p>Standard runners are free in public repositories, even the Macs. Larger runners are not, so A would get a bill if it moved to one.</p>
+            <dl class="duel-sums">
+              <div>
+                <dt><span class="duel-letter">A</span></dt>
+                <dd class="duel-sum">Public repository, standard runners: no charge</dd>
+                <dd class="duel-total">$0.00</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="0" height="8"/></svg></dd>
+              </div>
+              <div>
+                <dt><span class="duel-letter">B</span></dt>
+                <dd class="duel-sum">100 runs x 1 min x $0.006</dd>
+                <dd class="duel-total">$0.60</dd>
+                <dd class="duel-meter" aria-hidden="true"><svg class="duel-meter" viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect width="100" height="8"/></svg></dd>
+              </div>
+            </dl>
+            <p class="duel-guide">Our page on it: <a href="/actions-audit-site/answers/#public-repositories">Is GitHub Actions free for public repositories?</a></p>
+          </div>
+        </details>
+      </article>
+      <div class="duel-end" id="duel-end">
+        <div id="duel-result" hidden>
+          <h2 class="duel-score" id="duel-score" tabindex="-1"></h2>
+          <p id="duel-comment"></p>
+          <div class="duel-missed" id="duel-missed" hidden>
+            <h3>The ones you missed</h3>
+            <ul id="duel-missed-list"></ul>
+          </div>
+          <label for="duel-share-text">Your result, with no spoilers</label>
+          <textarea class="duel-share-text" id="duel-share-text" rows="5" readonly spellcheck="false"></textarea>
+          <div class="cta-row">
+            <button type="button" class="button" id="duel-copy">Copy result</button>
+            <button type="button" class="button button-quiet" id="duel-share" hidden>Share</button>
+            <button type="button" class="button button-quiet" id="duel-again">Play again</button>
+          </div>
+          <p class="small duel-status" id="duel-status" role="status"></p>
+        </div>
+        <p class="small">Want these sums for your own workflows? <a href="/actions-audit-site/">Actions Audit</a> is a written report on one repository for $590.</p>
+      </div>
+    </div>
+
+    <h2 id="sums">How the sums work</h2>
+    <ul>
+      <li>Runner prices and the rounding rule are from GitHub's <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a>. Storage prices and the free runners for public repositories are from its <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing page</a>.</li>
+      <li>The events, the five minute schedule and its delays are from <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows">GitHub's list of events</a>. It warns that some scheduled runs can be dropped at busy times, so a real ping may run a little less often.</li>
+      <li>The 90 days for saved files is from <a href="https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization">GitHub's page on retention</a>. A shorter setting costs less.</li>
+      <li>A month is 30 days, and every run of a workflow takes the time on its card. Larger runners need a Team or Enterprise Cloud plan.</li>
+    </ul>
+    <p class="small">All were read on December 28, 2026, in the public files GitHub builds its docs from. GitHub changes prices, so check there before you set a budget. The workflows are invented. Your answers stay on this page and are not saved. To price your own minutes, use the <a href="/actions-audit-site/calculator/">cost calculator</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
