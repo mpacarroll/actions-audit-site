@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions workflow checker | Actions Audit</title>
+  <meta name="description" content="Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions workflow checker">
+  <meta property="og:description" content="Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions workflow checker","description":"Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.","url":"https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/js-yaml.js" defer></script>
+  <script src="/actions-audit-site/workflow-rules.js" defer></script>
+  <script src="/actions-audit-site/checker.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/calculator/">Cost calculator</a> / Workflow checker</p>
+    <h1>GitHub Actions workflow checker</h1>
+    <p class="lede">Paste one workflow file. You get a list of what in it may be costing you money, and the change to make.</p>
+    <p>The check runs inside this page. Your file is not uploaded, sent or saved.</p>
+
+    <form data-checker>
+      <div class="field">
+        <label for="yaml">Your workflow file<span class="rate" id="yaml-help">From <code>.github/workflows</code> in your repository. This one is an example, so replace it with yours.</span></label>
+        <textarea id="yaml" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="yaml-help">
+name: test
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx expo prebuild --platform ios
+      - run: xcodebuild -workspace ios/App.xcworkspace -scheme App build
+</textarea>
+      </div>
+      <div class="field">
+        <label for="files">Or choose files<span class="rate">One or several, ending in .yml or .yaml. You can also drop them here.</span></label>
+        <input id="files" type="file" accept=".yml,.yaml" multiple>
+      </div>
+      <p class="cta-row"><button type="submit" class="button">Check it</button> <button type="button" class="button button-quiet" data-clear>Clear the box</button></p>
+    </form>
+
+    <h2 id="result" tabindex="-1">What we found</h2>
+    <p class="result" data-summary role="status">7 things to look at, 3 of them first.</p>
+    <div data-findings>
+<section><h3>Your file</h3><ol class="findings"><li><h4>One commit starts this workflow twice</h4><p class="small">Look at this first. <code>on: push</code> and <code>on: pull_request</code>.</p><p><code>push</code> has no branch filter, and <code>pull_request</code> is on as well. Every commit on a branch with an open pull request is built once for each, and you pay for both.</p><pre><code>on:
+  push:
+    branches: [main]
+  pull_request:</code></pre><p><a href="/actions-audit-site/guides/double-runs/">Stop runs that fire twice</a></p></li><li><h4>It runs on a hosted Mac</h4><p class="small">Look at this first. Job <code>ios</code>, on <code>macos-latest</code>.</p><p>A standard macOS minute is $0.062 at GitHub's list price. A standard Linux minute is $0.006, about a tenth of that. Only steps that use Apple's tools need a Mac, so move the rest to a Linux job, or run this job on a Mac you own.</p><pre><code># a job that uses no Apple tools:
+runs-on: ubuntu-latest
+
+# or, on a Mac you own (private repositories only):
+# runs-on: [self-hosted, macOS]</code></pre><p><a href="/actions-audit-site/guides/macos-minutes/">Which jobs need a Mac</a></p></li><li><h4>Old runs keep going after a new commit</h4><p class="small">Look at this first. The whole workflow, which has no <code>concurrency:</code> block.</p><p>When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it. If the workflow deploys or publishes, set <code>cancel-in-progress: false</code> instead, so a deploy is never cut in half.</p><pre><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre><p><a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a></p></li><li><h4>A change to the docs starts it too</h4><p class="small">Worth a look. <code>on: push</code> and <code>on: pull_request</code>.</p><p>There is no path filter, so a typo fix in the README runs everything. Before you add one, check your branch rules: when a path filter skips a workflow, a required check stays pending and blocks the merge.</p><pre><code>on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'</code></pre><p><a href="/actions-audit-site/guides/path-filters/">Skip runs that do not need to happen</a></p></li><li><h4>Packages look like they are downloaded on every run</h4><p class="small">Worth a look. Job <code>unit</code>, using npm.</p><p>A hosted runner starts empty. We see an install or build step and no cache in the same job. One exception: recent versions of <code>setup-node</code> cache npm by themselves when <code>package.json</code> names npm as its package manager. A cache helps only if it saves a whole billed minute, so time it before and after.</p><pre><code>- uses: actions/setup-node@v7
+  with:
+    node-version: 22
+    cache: npm</code></pre><p><a href="/actions-audit-site/guides/caching/">Cache dependencies</a></p></li><li><h4>A stuck job can run for hours</h4><p class="small">Worth a look. Job <code>ios</code>, with no <code>timeout-minutes</code>.</p><p>GitHub stops a job after 360 minutes if you set no limit. At list price, 360 minutes is $2.16 on a standard Linux runner and $22.32 on a standard Mac. Set the limit a little above the slowest normal run.</p><pre><code>jobs:
+  ios:
+    timeout-minutes: 15</code></pre><p><a href="/actions-audit-site/answers/#six-hours">How long a stuck job can run</a></p></li><li><h4>It has 2 jobs, and each is rounded up</h4><p class="small">Worth a look. Jobs <code>unit</code> and <code>ios</code>.</p><p>Every job bills its own whole minutes, so two jobs of ten seconds cost two minutes. Keep long jobs apart. Turn short ones that follow each other into steps of one job.</p><pre><code>jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm run lint
+      - run: npm test</code></pre><p><a href="/actions-audit-site/guides/rounded-minutes/">Why short jobs cost a full minute</a></p></li></ol></section>
+    </div>
+
+    <h2 id="then">What a file cannot tell you</h2>
+    <p>A workflow file says what could cost money. Your usage report says what did. This check does not know how often the file runs, how long each job takes, or whether the repository is public, where standard runners are free.</p>
+    <p>The $590 audit reads the whole workflow folder next to the usage report, puts an estimated dollar figure on the fixes, and ranks them. If your bill is under about $100 a month, <a href="/actions-audit-site/guides/audit-or-do-it-yourself/">do it yourself</a> with this page and the guides.</p>
+    <div data-checkout="audit">
+      <p class="cta-row"><a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a> <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span></p>
+    </div>
+
+    <h2 id="checks">What it checks for</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/double-runs/">One commit that starts the workflow twice</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Hosted Macs</a>, <a href="/actions-audit-site/guides/bill-too-high/">Windows</a> and <a href="/actions-audit-site/answers/#larger-runner">larger runners</a></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">Schedules</a> that run more than once a day</li>
+      <li><a href="/actions-audit-site/guides/ci-cost-audit-checklist/">A matrix</a> that starts six jobs or more</li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Old runs that are not canceled</a></li>
+      <li><a href="/actions-audit-site/guides/path-filters/">No path filter</a>, so a change to the docs runs everything</li>
+      <li><a href="/actions-audit-site/guides/caching/">Packages</a> and <a href="/actions-audit-site/guides/caching/">Docker layers</a> that are not cached</li>
+      <li><a href="/actions-audit-site/answers/#six-hours">No time limit</a>, or one over two hours</li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Several jobs</a>, each rounded up to a whole minute</li>
+      <li><a href="/actions-audit-site/guides/ci-cost-audit-checklist/">Artifacts</a> with no number of days to keep them</li>
+    </ul>
+    <p>It reads what is written in the file and nothing else. A finding is a reason to look, not proof of waste, and some of what it lists will be right for your team. If it cannot read a file or a job, it says so.</p>
+    <p class="small">Prices and limits are from GitHub's documentation, read on 2026-12-28. The file is read with js-yaml, an open source YAML parser that is part of this page.</p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
