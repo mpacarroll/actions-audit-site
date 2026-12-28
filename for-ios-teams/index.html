@@ -99,7 +99,7 @@ jobs:
     runs-on: macos-latest
     steps:
       # build, simulator tests</code></pre>
-    <p><code>needs</code> keeps the Mac job from starting until the Linux job passes. The concurrency rule cancels the old run on a branch when a new commit arrives, and leaves <code>main</code> alone. Canceling also shortens the wait: GitHub allows 5 macOS jobs at a time on Free, Pro and Team, so a run nobody needs can hold up one you do. Do not cancel a workflow that uploads a release.</p>
+    <p><code>needs</code> keeps the Mac job from starting until the Linux job passes. The concurrency rule cancels the old run on a branch when a new commit arrives, and gives each run on <code>main</code> a group of its own, so every commit there is tested. Canceling also shortens the wait: GitHub allows 5 macOS jobs at a time on Free, Pro and Team, so a run nobody needs can hold up one you do. Do not cancel a workflow that uploads a release.</p>
 
     <h2 id="notes">Four things that catch iOS teams</h2>
     <ul>
