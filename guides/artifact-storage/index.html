@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions artifact storage: cost and cleanup | Actions Audit</title>
+  <meta name="description" content="GitHub keeps Actions artifacts for 90 days by default and bills storage by the hour. How to work out the cost, shorten retention and delete old files.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/artifact-storage/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions artifact storage: cost and cleanup">
+  <meta property="og:description" content="GitHub keeps Actions artifacts for 90 days by default and bills storage by the hour. How to work out the cost, shorten retention and delete old files.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/artifact-storage/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/artifact-storage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions artifact storage: cost and cleanup. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions artifact storage: cost and cleanup">
+  <meta name="twitter:description" content="GitHub keeps Actions artifacts for 90 days by default and bills storage by the hour. How to work out the cost, shorten retention and delete old files.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/artifact-storage.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions artifact storage: cost and cleanup","description":"GitHub keeps Actions artifacts for 90 days by default and bills storage by the hour. How to work out the cost, shorten retention and delete old files.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/artifact-storage/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions artifact storage: cost and cleanup</h1>
+<p>Artifacts in private repositories cost $0.25 for each GB stored for a month, once you pass the storage in your plan. By default GitHub <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts">keeps them for 90 days</a>, so a small file from every run adds up. Set <code>retention-days</code> to a few days and most of that cost goes away.</p>
+<h2>How storage is billed</h2>
+<p>Storage is not like minutes. It <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#how-storage-billing-works">adds up every hour</a> that a file exists. 10 GB kept for 3 days costs the same as 1 GB kept for 30.</p>
+<h2>What each plan includes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cost what each plan includes"><table>
+<thead><tr><th scope="col">Storage</th><th scope="col" class="num">Included</th><th scope="col" class="num">Price above that, per GB a month</th></tr></thead>
+<tbody><tr><td>Artifacts, Free plan</td><td class="num">500 MB</td><td class="num">$0.25</td></tr><tr><td>Artifacts, Pro plan</td><td class="num">1 GB</td><td class="num">$0.25</td></tr><tr><td>Artifacts, Team plan</td><td class="num">2 GB</td><td class="num">$0.25</td></tr><tr><td>Actions cache, each repository</td><td class="num">10 GB</td><td class="num">$0.07</td></tr></tbody>
+</table></div>
+<p>These are the list prices we checked in December 2026. The artifact amount is shared with GitHub Packages. Logs and job summaries do not count towards it.</p>
+<h2>How to check it</h2>
+<ul><li>In your <a href="/actions-audit-site/guides/usage-report/">usage report</a>, look for the <code>actions_storage</code> and <code>actions_cache_storage</code> rows.</li><li>Search your workflow files for <code>upload-artifact</code>. Mark each one with no <code>retention-days</code>.</li><li>List the largest artifacts in one repository. This only reads:<pre><code>gh api --paginate "repos/OWNER/REPO/actions/artifacts" \
+  --jq '.artifacts[] | select(.expired | not) | [.size_in_bytes, .id, .name] | @tsv' \
+  | sort -rn | head -20</code></pre></li></ul>
+<h2>The fix</h2>
+<p>Keep the file for as long as someone will look at it, and upload it only when it is useful:</p>
+<pre><code>- uses: actions/upload-artifact@v4
+  if: failure()
+  with:
+    name: test-report
+    path: test-results/
+    retention-days: 5</code></pre>
+<p>The <code>if: failure()</code> line suits test reports and screenshots. Leave it off for a build that a later job needs.</p>
+<p>To change the default for everything else, open the repository settings, then Actions, then General. A private repository can use <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-repository">1 to 400 days</a>, a public one 1 to 90. The same setting covers logs and run history, so do not set it too low.</p>
+<h2>Old files stay until you delete them</h2>
+<p>A new retention setting applies to new files only. To remove an old artifact, open its run and use the trash icon under Artifacts, or use its id from the list above:</p>
+<pre><code>gh api -X DELETE "repos/OWNER/REPO/actions/artifacts/ARTIFACT_ID"</code></pre>
+<p>It cannot be restored. Deleting also does not refund the month so far. It stops the hours that have not happened yet.</p>
+<h2>Caches are a smaller worry</h2>
+<p>A repository gets 10 GB of cache. When it is full, GitHub <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy">removes the caches used least recently</a>. It also removes any cache not used for 7 days, unless someone changed that. You pay only if someone raised the size limit. A limit of 50 GB, full all month, is 40 GB at $0.07, or $2.80. The <a href="/actions-audit-site/guides/caching/">caching guide</a> covers making a cache useful.</p>
+<h2>When not to cut retention</h2>
+<ul><li>Release builds, or anything a contract or an auditor may ask for. Better still, keep those somewhere other than an artifact.</li><li>Files that pass between jobs. If you re-run a failed job next week, the file it needs must still be there.</li><li>You are under the storage in your plan. Then there is nothing to save.</li></ul>
+<h2>What it is worth</h2>
+<p>A worked example with made-up numbers, not a promise. Each run uploads 256 MB, and there are 20 runs a day. That is 5 GB of new files a day, on the Team plan, with nothing in Packages.</p>
+<ul><li><strong>Kept 90 days:</strong> it levels off at 450 GB. Take away 2 GB, and 448 GB at $0.25 is $112.00 a month.</li><li><strong>Kept 5 days:</strong> it levels off at 25 GB. Take away 2 GB, and 23 GB at $0.25 is $5.75 a month.</li><li><strong>Difference:</strong> $106.25 a month, once the old files are gone.</li></ul>
+<p>Minutes are usually the bigger cost, so check those with the <a href="/actions-audit-site/calculator/">calculator</a> too. The <a href="/actions-audit-site/sample/">sample report</a> shows how findings are ranked by dollars.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+      <li><a href="/actions-audit-site/guides/docker-builds/">Faster, cheaper Docker builds in GitHub Actions</a></li>
+      <li><a href="/actions-audit-site/guides/usage-report/">Read your GitHub Actions usage report in five minutes</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

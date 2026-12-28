@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monorepo CI in GitHub Actions: run only what changed | Actions Audit</title>
+  <meta name="description" content="Build a GitHub Actions matrix from the folders a pull request changed, keep one required check that always reports, and see when it saves money.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/monorepo/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Monorepo CI in GitHub Actions: run only what changed">
+  <meta property="og:description" content="Build a GitHub Actions matrix from the folders a pull request changed, keep one required check that always reports, and see when it saves money.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/monorepo/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/monorepo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monorepo CI in GitHub Actions: run only what changed. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monorepo CI in GitHub Actions: run only what changed">
+  <meta name="twitter:description" content="Build a GitHub Actions matrix from the folders a pull request changed, keep one required check that always reports, and see when it saves money.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/monorepo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Monorepo CI in GitHub Actions: run only what changed","description":"Build a GitHub Actions matrix from the folders a pull request changed, keep one required check that always reports, and see when it saves money.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/monorepo/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>Monorepo CI in GitHub Actions: run only what changed</h1>
+<p>To run only the packages that changed, start with one small job that lists the changed folders as JSON. Use that list as the matrix for the test job. Then require one last job that always reports. One package changed means one test job, not all of them.</p>
+<p>If your repository has only two or three parts, <a href="/actions-audit-site/guides/path-filters/">a path filter for each workflow</a> is simpler. This guide is for the point where those files multiply.</p>
+<h2>How to check it</h2>
+<ul><li>Open a pull request that changed one package. Count the test jobs it started.</li><li>List the folders other packages import from, and the files that affect all of them, such as the lock file.</li><li>In your branch rules, write down which checks are required, by name.</li></ul>
+<h2>The fix</h2>
+<p>This assumes packages in <code>apps/</code> and shared code in <code>packages/</code>:</p>
+<pre><code>on:
+  pull_request:
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          files=$(git diff --name-only "origin/$BASE...")
+          if echo "$files" | grep -qE '^(packages/|\.github/|package)'; then
+            list=$(ls apps)
+          else
+            list=$(echo "$files" | sed -nE 's#^apps/([^/]+)/.*#\1#p' | sort -u)
+          fi
+          for app in $list; do
+            if [ -d "apps/$app" ]; then echo "$app"; fi
+          done &gt; list.txt
+          echo "apps=$(jq -Rnc '[inputs]' list.txt)" &gt;&gt; "$GITHUB_OUTPUT"
+  test:
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm ci
+      - run: npm test
+  ci-ok:
+    needs: [changes, test]
+    if: always()
+    runs-on: ubuntu-slim
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          case "$RESULTS" in
+            *failure*|*cancelled*) exit 1 ;;
+          esac</code></pre>
+<p>GitHub documents this pattern of <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#using-an-output-to-define-two-matrices">using one job's output as another job's matrix</a>. Folder names with spaces will break this script.</p>
+<h2>Shared folders</h2>
+<p>A change in <code>packages/</code> can break any app, so the script then lists them all. The same goes for root files that start with <code>package</code>, and for the workflows. Miss a shared folder and a broken app can pass. If you are unsure about a folder, put it in the shared list.</p>
+<h2>Required checks</h2>
+<p>Require only <code>ci-ok</code>. The names of the matrix jobs change with every pull request, so they make poor required checks.</p>
+<p>The <code>always()</code> matters. When a job fails, the jobs that need it are skipped, and <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks">a skipped job reports success</a>. Without it, a failed test could look like a pass. This job runs every time and fails if anything before it failed.</p>
+<p>This file is for the <code>pull_request</code> event, because <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context"><code>github.base_ref</code> is empty for a push</a>. Run every app on <code>main</code> in a second workflow, to catch what the list missed.</p>
+<h2>When not to do it</h2>
+<ul><li><strong>The tests are short.</strong> Every matrix job is <a href="/actions-audit-site/guides/rounded-minutes/">rounded up to a whole minute</a>. Eight packages at 20 seconds each fit in one job of about three minutes.</li><li><strong>Most changes touch shared code.</strong> You pay for the extra jobs and still run everything.</li></ul>
+<h2>A worked example</h2>
+<p>A made-up repository, not a promise: eight apps, four billed minutes each, 400 pull request runs a month. Prices are the <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">current list prices</a>, $0.006 a minute for 2-core Linux and $0.002 for the 1-core <code>ubuntu-slim</code>.</p>
+<ul><li><strong>Before:</strong> 8 x 4 = 32 minutes a run. 400 x 32 x $0.006 = $76.80.</li><li><strong>300 runs that touch two apps:</strong> 8 test minutes and 1 for <code>changes</code> is $0.054, plus $0.002 for <code>ci-ok</code>. 300 x $0.056 = $16.80.</li><li><strong>100 runs that touch shared code:</strong> 33 minutes is $0.198, plus $0.002. 100 x $0.200 = $20.00.</li><li><strong>After:</strong> $36.80, or $40.00 less a month.</li></ul>
+<p>Put your own minutes in <a href="/actions-audit-site/calculator/">the calculator</a>. The <a href="/actions-audit-site/sample/">sample report</a> shows how we write up a fix like this one.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
+      <li><a href="/actions-audit-site/guides/matrix-builds/">What a GitHub Actions matrix build really costs</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/reusable-workflows/">What reusable workflows cost in GitHub Actions</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

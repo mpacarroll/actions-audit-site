@@ -10,8 +10,18 @@
   <meta property="og:title" content="Read your GitHub Actions usage report in five minutes">
   <meta property="og:description" content="Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/usage-report/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/usage-report.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Read your GitHub Actions usage report in five minutes. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Read your GitHub Actions usage report in five minutes">
+  <meta name="twitter:description" content="Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/usage-report.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Read your GitHub Actions usage report in five minutes","description":"Download the GitHub Actions usage report, read its columns, and find the workflows and runners behind your bill, with nothing but a spreadsheet.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/usage-report/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -35,7 +45,7 @@
     <p>GitHub's usage report is a CSV with one row per day, per product, per workflow. It answers the question every surprise bill raises: which workflow, on which runner, used the minutes. Here is how to read it with nothing but a spreadsheet.</p>
 
     <h2>Minute 1: download it</h2>
-    <p>For a personal account, open Settings, then Billing and licensing, and go to the usage page. For an organization, do the same from the organization's settings; you need to be an owner or billing manager. Choose Get usage report, pick the last 30 days, and ask GitHub to email it. The email has a link to the CSV, and the link expires after 24 hours.</p>
+    <p>For a personal account, open Settings, then Billing and licensing, and go to the usage page. For an organization, do the same from the organization's settings; you need to be an owner or billing manager. Choose Get usage report, pick the detailed report and the last 30 days, and ask GitHub to email it. Only the detailed report has the <code>workflow_path</code> column, and it covers <a href="https://docs.github.com/en/billing/reference/billing-reports">31 days at most</a>. The email has a link to the CSV, and the link expires after 24 hours.</p>
 
     <h2>Minute 2: keep only the Actions rows</h2>
     <p>Open the file in a spreadsheet and filter the <code>product</code> column to <code>actions</code>. Storage and other products have their own rows, and they are not minutes.</p>

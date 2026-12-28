@@ -7,6 +7,7 @@
   <meta name="description" content="After you buy the Actions Audit, send your workflow folder and your GitHub usage report.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -25,16 +26,85 @@
     </div>
   </header>
   <main id="main" class="wrap legal">
-    <h1>Send your files</h1>
-    <p class="lede">For people who have paid for the audit. We need two files, and it takes about five minutes.</p>
+    <h1>Send your two files</h1>
+    <p class="lede">If you have just paid, thank you. The next step is yours: send us two files, and the clock starts when we have both.</p>
+    <p>Stripe handles the payment, and we never see your full card number. If you have not bought the audit yet, start with <a href="/actions-audit-site/#price">what it costs and what you get</a>.</p>
+    <p class="cta-row"><a class="button" href="#email">I have both files</a> <a class="button button-quiet" href="#folder">Show me how to get them</a></p>
+
+    <h2 id="next">What happens next</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="What happens after you send your files"><table>
+      <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><td>The day we have both files</td><td>The clock starts.</td></tr>
+        <tr><td>Within 1 business day</td><td>If we need anything else, we ask once, by email. The clock starts when we have it.</td></tr>
+        <tr><td>Within 5 business days</td><td>We email your report.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For example, if both files arrive on a Monday, your report is due by the next Monday. A public holiday adds a day.</p>
+
+    <h2 id="folder">File 1: your workflow folder</h2>
+    <p>It is called <code>.github/workflows</code>, and it holds the files that tell GitHub Actions what to run. Send the one from the repository you want checked. If that repository is not on your computer, get it from GitHub first.</p>
+    <h3>From GitHub</h3>
     <ol class="steps">
-      <li><strong>Your workflow folder.</strong> Zip <code>.github/workflows</code> from the repository you want checked.</li>
-      <li><strong>Your usage report.</strong> On GitHub, open Settings, Billing and licensing, Usage, then Get usage report. Choose the last 30 days. GitHub emails you a link to a CSV file, which expires after 24 hours. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> has more detail.</li>
-      <li><strong>One email with both attached.</strong> Send it from the address you paid with, so we can match your order.</li>
+      <li>Open the repository's main page. Click <strong>Code</strong>, then <strong>Download ZIP</strong>.</li>
+      <li>Unzip it. It holds your whole repository, so please do not send this file.</li>
+      <li>Zip only the <code>workflows</code> folder inside it, with the steps below.</li>
     </ol>
-    <p class="cta-row"><a class="button" href="mailto:hello@michaelcarroll.studio?subject=My%20Actions%20Audit%20files&amp;body=GitHub%20repository%20name%3A%0D%0A%0D%0ADates%20the%20usage%20report%20covers%3A%0D%0A%0D%0AAnything%20we%20should%20know%20(for%20example%20a%20surprise%20bill%2C%20or%20a%20job%20you%20must%20keep)%3A%0D%0A%0D%0AAttached%3A%20the%20.github%2Fworkflows%20folder%20as%20a%20zip%2C%20and%20the%20usage%20report%20CSV.%0D%0A">Start the email</a></p>
-    <p>If the button does nothing, write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>. Leave out passwords, keys, job logs and any other source code.</p>
-    <p>The 5 business days start when we have both files. If something is missing, we ask within 1 business day. The <a href="/actions-audit-site/terms/">terms</a> cover refunds, and the <a href="/actions-audit-site/privacy/">privacy page</a> says who handles your files and when we delete them.</p>
+    <h3>On a Mac</h3>
+    <ol class="steps">
+      <li>Open the repository's folder in Finder. Press Command, Shift and the period key together to show hidden folders.</li>
+      <li>Open <code>.github</code>. Control-click <code>workflows</code> and choose <strong>Compress</strong>.</li>
+      <li>Send the file it makes, <code>workflows.zip</code>.</li>
+    </ol>
+    <h3>On Windows</h3>
+    <ol class="steps">
+      <li>Open the repository's folder in File Explorer, then open <code>.github</code>.</li>
+      <li>Right-click <code>workflows</code>. On Windows 11, choose <strong>Show more options</strong> first.</li>
+      <li>Choose <strong>Send to</strong>, then <strong>Compressed (zipped) folder</strong>. Send the file it makes.</li>
+    </ol>
+
+    <h2 id="report">File 2: your usage report</h2>
+    <ol class="steps">
+      <li>On GitHub, click your profile picture, then <strong>Settings</strong>. If an organization owns the repository, open the organization's settings instead. You need to be an owner or billing manager there.</li>
+      <li>Open <strong>Billing and licensing</strong>, then <strong>Usage</strong>. An organization may show one more choice: <strong>Metered usage</strong>.</li>
+      <li>Click <strong>Get usage report</strong>. Pick the <strong>detailed</strong> report and the last 30 days. The summarized report has no workflow names, so we cannot use it.</li>
+      <li>GitHub emails you a link to a CSV file. Download it the same day, because the link expires after 24 hours.</li>
+    </ol>
+    <p class="small">GitHub's own pages: <a href="https://docs.github.com/en/billing/how-tos/products/view-productlicense-use">how to get the report</a> and <a href="https://docs.github.com/en/billing/reference/billing-reports">what is in it</a>. Our <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> shows how to read it.</p>
+
+    <h2 id="leave-out">What to leave out</h2>
+    <p>Please do not send access tokens, passwords, secrets, job logs, or any source code other than your workflow files. We do not need any of them. If you send one, we delete our copy and tell you.</p>
+    <ul class="facts">
+      <li>Look through the workflow files for a password or key typed straight in, and take it out. A line such as <code>${{ secrets.DEPLOY_KEY }}</code> is fine. It is only a name.</li>
+      <li>The usage report lists the repositories and GitHub usernames in the account. We use it only for your audit and we never publish it.</li>
+    </ul>
+
+    <h2 id="email">Send one email with both files</h2>
+    <p>Use the address you paid with, so we can match your order. The button opens your email app with the questions filled in. You attach the two files.</p>
+    <p class="cta-row"><a class="button" href="mailto:hello@michaelcarroll.studio?subject=My%20Actions%20Audit%20files&amp;body=GitHub%20repository%20name%3A%0D%0A%0D%0ADates%20the%20usage%20report%20covers%3A%0D%0A%0D%0AEmail%20address%20you%20paid%20with%2C%20if%20it%20is%20not%20this%20one%3A%0D%0A%0D%0AAnything%20we%20should%20know%20(for%20example%20a%20surprise%20bill%2C%20or%20a%20job%20you%20must%20keep)%3A%0D%0A%0D%0AAttached%3A%20the%20.github%2Fworkflows%20folder%20as%20a%20zip%2C%20and%20the%20usage%20report%20CSV.%0D%0A">Start the email</a></p>
+    <p>If the button does nothing, write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a> with the name of the repository, and attach both files.</p>
+
+    <h2 id="get">What you get back</h2>
+    <p>A written report by email: what each workflow costs, what causes it, and the exact change for each fix, ranked by estimated dollars saved. The savings are estimates, not a guarantee. See the <a href="/actions-audit-site/sample/">sample report</a>, which is made from made-up files.</p>
+
+    <h2 id="no-reply">If you hear nothing</h2>
+    <p>We write within 1 business day only if we need something. To be sure your files arrived, or if your report is due and not there:</p>
+    <ol class="steps">
+      <li>Look in your spam folder for a message from hello@michaelcarroll.studio.</li>
+      <li>Write to us again, from the address you paid with, and ask if we have both files.</li>
+    </ol>
+
+    <h2 id="refunds">If you change your mind, or we cannot do it</h2>
+    <p>Write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>. You get a full refund if you:</p>
+    <ul class="facts">
+      <li>cancel any time before we deliver</li>
+      <li>ask because we have not delivered within 10 business days of complete intake</li>
+      <li>cannot give us files the audit can run on, for example when there is no usage data for the repository</li>
+    </ul>
+    <p>We do not take work from banks, fintechs, trading platforms, payments companies or market-data vendors. If that is you, tell us and we refund you in full. Refunds go back to the way you paid, through Stripe. The <a href="/actions-audit-site/terms/">terms</a> have every rule.</p>
+
+    <h2 id="after">Your files afterward</h2>
+    <p>We delete the copies we keep of your files 30 days after we deliver your report, or 30 days after the Deep Dive if you ask for one. The Deep Dive is a free second review, only for an audit that finds nothing. The <a href="/actions-audit-site/privacy/">privacy page</a> names the companies that process your files for us.</p>
   </main>
   <footer class="site-footer">
     <div class="wrap">

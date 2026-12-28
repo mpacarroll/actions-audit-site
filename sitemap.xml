@@ -1,21 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mpacarroll.github.io/actions-audit-site/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/for-startups/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/calculator/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/answers/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/bill-too-high/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/usage-report/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/double-runs/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/concurrency/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/path-filters/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/matrix-builds/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/monorepo/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/scheduled-workflows/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/caching/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/rounded-minutes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/docker-builds/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/reusable-workflows/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/macos-minutes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/windows-runners/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/larger-runners/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/self-hosted-vs-hosted/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/artifact-storage/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/spending-limit/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/calculator-explained/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/guides/audit-or-do-it-yourself/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://mpacarroll.github.io/actions-audit-site/sample/</loc><lastmod>2026-12-27</lastmod></url>

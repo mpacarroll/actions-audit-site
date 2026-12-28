@@ -4,14 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CI cost audit checklist for GitHub Actions | Actions Audit</title>
-  <meta name="description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.">
+  <meta name="description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
   <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="CI cost audit checklist for GitHub Actions">
-  <meta property="og:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.">
+  <meta property="og:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CI cost audit checklist for GitHub Actions","description":"A checklist to audit your own GitHub Actions bill in an afternoon: what to download, twelve things to look for, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/ci-cost-audit-checklist.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CI cost audit checklist for GitHub Actions. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CI cost audit checklist for GitHub Actions">
+  <meta name="twitter:description" content="A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/ci-cost-audit-checklist.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CI cost audit checklist for GitHub Actions","description":"A checklist to audit your own GitHub Actions bill in an afternoon: what to download, eleven things to look for, and the order to fix them in.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/ci-cost-audit-checklist/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -32,16 +42,17 @@
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>CI cost audit checklist for GitHub Actions</h1>
+<p><a href="/actions-audit-site/downloads/ci-cost-audit-checklist.pdf">Print the checklist</a>, a PDF with boxes to tick. US Letter size.</p>
 <p>This is the order we would work in. You need the usage report, the <code>.github/workflows</code> folder and an afternoon. You do not need a tool.</p>
 <h2>1. Find where the money goes</h2>
-<ul><li>Download the detailed usage report for the last 30 days. <a href="/actions-audit-site/guides/usage-report/">Here is where it is</a>.</li><li>Keep the rows where <code>product</code> is <code>actions</code>.</li><li>Total <code>net_amount</code> by <code>workflow_path</code>, then by <code>sku</code>.</li><li>Write down the three most expensive workflows. Ignore the rest for now.</li></ul>
+<ul><li>Download the detailed usage report for the last 30 days. The summarized one has no workflow names. <a href="/actions-audit-site/guides/usage-report/">Here is where it is</a>.</li><li>Keep the rows where <code>product</code> is <code>actions</code>.</li><li>Total <code>net_amount</code> by <code>workflow_path</code>, then by <code>sku</code>.</li><li>Write down the three most expensive workflows. Ignore the rest for now.</li></ul>
 <h2>2. Check the triggers</h2>
 <ul><li>Does one commit start the same workflow twice, once for <code>push</code> and once for <code>pull_request</code>? <a href="/actions-audit-site/guides/double-runs/">Fix it with a branch filter</a>.</li><li>Does a change to the docs start a full build? <a href="/actions-audit-site/guides/path-filters/">Add a path filter</a>.</li><li>Is there a schedule? Look at who read its last result. If nobody did, run it weekly or remove it.</li><li>Does a new push leave the old run going? <a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a>.</li></ul>
 <h2>3. Check the runner</h2>
 <ul><li>Does every macOS job need a Mac? Only steps that use Apple's tools do. <a href="/actions-audit-site/guides/macos-minutes/">Which jobs to move</a>.</li><li>Is a larger runner finishing in half the time? If not, it costs more than the standard one for the same work.</li><li>Would a matrix entry be missed? Test every version before a release, and one or two on each pull request.</li></ul>
 <h2>4. Check the length</h2>
 <ul><li>Are packages downloaded fresh each time? <a href="/actions-audit-site/guides/caching/">Add a cache</a>.</li><li>Are there many jobs under a minute? <a href="/actions-audit-site/guides/rounded-minutes/">Join them</a>, because each one is billed as a full minute.</li><li>Does every job have a time limit? Without one, a stuck job can run for up to six hours.</li><li>How long are artifacts kept? Set a number of days on each upload step.</li></ul>
-<p>The last two and the canceled runs fit in a few lines:</p>
+<p>The time limit and the canceled runs fit in a few lines:</p>
 <pre><code>concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
