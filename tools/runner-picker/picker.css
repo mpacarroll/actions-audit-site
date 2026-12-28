@@ -1,0 +1,22 @@
+/* The runner picker (hq#2825). Colors come from the site's own variables. */
+.picker-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.picker-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.picker-list p { margin: 0 0 8px; }
+.verdict { font-weight: 600; }
+.try { display: grid; grid-template-columns: auto 9rem 1fr; gap: 4px 12px; align-items: center; }
+.try input { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 44px; }
+.try input[aria-invalid] { border-width: 2px; border-style: dashed; }
+.try input::placeholder { color: var(--muted); opacity: 1; }
+.try .out { margin: 0; }
+.field .hint { margin: 6px 0 0; font-size: 0.95rem; color: var(--muted); }
+.field .error { margin: 6px 0 0; font-weight: 600; }
+.field .error:empty, .notice:empty { display: none; }
+.picker-form .fields { align-items: start; }
+.left-out li { margin-bottom: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.picker-list li { position: relative; }
+input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .try { grid-template-columns: 1fr 8rem; }
+  .try .out { grid-column: 1 / -1; }
+}
