@@ -72,7 +72,7 @@
     <h2>While you are in the file</h2>
     <p>Add a concurrency rule, so a run for an old commit stops when a newer commit starts:</p>
     <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
   cancel-in-progress: true</code></pre>
     <p>Without it, pushing three quick fixes to a pull request runs the whole workflow three times to the end.</p>
 

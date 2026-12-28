@@ -119,3 +119,10 @@ button.button { font: inherit; cursor: pointer; }
 .findings pre { margin: 0 0 8px; }
 [data-findings] h3 { overflow-wrap: anywhere; }
 [data-findings] section { padding: 0 0 8px; }
+
+/* On a phone the buy button sits beside the name. Below 345px there is no room for both. */
+@media (min-width: 345px) and (max-width: 640px) {
+  .site-header .wrap { position: relative; gap: 0; padding-top: 14px; padding-bottom: 4px; }
+  nav { gap: 0 16px; }
+  nav a.nav-buy { position: absolute; top: 6px; right: 16px; }
+}

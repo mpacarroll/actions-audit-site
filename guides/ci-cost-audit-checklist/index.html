@@ -57,7 +57,7 @@
 <ul><li>Are packages downloaded fresh each time? <a href="/actions-audit-site/guides/caching/">Add a cache</a>.</li><li>Are there many jobs under a minute? <a href="/actions-audit-site/guides/rounded-minutes/">Join them</a>, because each one is billed as a full minute.</li><li>Does every job have a time limit? Without one, a stuck job can run for up to six hours.</li><li>How long are artifacts kept? Set a number of days on each upload step.</li></ul>
 <p>The time limit and the canceled runs fit in a few lines:</p>
 <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
