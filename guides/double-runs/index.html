@@ -55,7 +55,7 @@
     <ul>
       <li>On a pull request, the checks list shows each job twice, once marked "push" and once marked "pull_request".</li>
       <li>In the Actions tab, filter by a branch with an open pull request. Each commit has two runs of the same workflow.</li>
-      <li>In your billing usage report, the workflow's minutes come to about twice what one run for each commit would use. The report has no count of runs.</li>
+      <li>The billing usage report has no run count, so use it as a second check: divide the workflow's minutes for a day by the minutes one run is billed for. If the answer is close to double the commits you pushed that day, each commit is running twice.</li>
     </ul>
 
     <h2>The fix</h2>
