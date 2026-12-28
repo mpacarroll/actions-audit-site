@@ -10,7 +10,7 @@
   <meta property="og:title" content="Cancel old GitHub Actions runs with concurrency">
   <meta property="og:description" content="Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/concurrency/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cancel old GitHub Actions runs with concurrency","description":"Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/concurrency/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cancel old GitHub Actions runs with concurrency","description":"Push three commits in a row and GitHub Actions finishes all three runs. The concurrency rule that cancels the old ones, and where not to use it.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/concurrency/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
@@ -38,9 +38,10 @@
 <h2>The fix</h2>
 <p>Add this near the top of the file, at the same level as <code>on:</code></p>
 <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre>
-<p>The group is a name. Runs with the same name take turns. This name is made of the workflow and the branch, so two pull requests never cancel each other. The last line cancels old runs everywhere except on <code>main</code>, where you usually want every commit tested.</p>
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre>
+<p>The group is a name. Runs with the same name take turns. This name is made of the workflow and the branch, so two pull requests never cancel each other. The last line cancels the old run when a new one starts.</p>
+<p>On <code>main</code>, where you usually want every commit tested, the name uses the run's own number instead. Each run is then in a group of its own, so none is canceled and none waits. Turning <code>cancel-in-progress</code> off for <code>main</code> is not enough: <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency">GitHub keeps one waiting run for each group</a> by default, and a newer one replaces it (read on December 28, 2026).</p>
 <h2>Where not to use it</h2>
 <ul><li><strong>Deployments.</strong> Canceling one halfway can leave a server in pieces. Give the deploy workflow its own group and set <code>cancel-in-progress: false</code>, so runs wait for each other.</li><li><strong>Releases and database migrations,</strong> for the same reason.</li><li><strong>Two workflows with the same group name.</strong> They will cancel each other. Keep <code>github.workflow</code> in the name.</li></ul>
 <p>Even with <code>cancel-in-progress: false</code>, only one run waits in line by default. A newer one takes the waiting place, and the older waiting run is canceled.</p>
