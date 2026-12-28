@@ -16,6 +16,7 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 ## Tools and answers
 
 - [GitHub Actions cost calculator](https://mpacarroll.github.io/actions-audit-site/calculator/): Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.
+- [GitHub Actions workflow checker](https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/): Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.
 - [Short answers](https://mpacarroll.github.io/actions-audit-site/answers/): 25 common questions about GitHub Actions costs
 
 ## Guides
