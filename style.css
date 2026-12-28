@@ -104,3 +104,15 @@ button.button { font: inherit; cursor: pointer; }
 .sums { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 16px; }
 .sums dt { color: var(--muted); font-size: 0.95rem; }
 .sums dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+/* The workflow checker (hq#2732) */
+.field textarea { width: 100%; font: 400 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; resize: vertical; }
+.field input[type="file"] { padding: 8px; }
+[data-checker].over { outline: 3px dashed var(--ink); outline-offset: 8px; }
+.findings { list-style: none; padding: 0; }
+.findings li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.findings h4 { font-size: 1.125rem; margin: 0 0 4px; }
+.findings p { margin: 0 0 8px; }
+.findings pre { margin: 0 0 8px; }
+[data-findings] h3 { overflow-wrap: anywhere; }
+[data-findings] section { padding: 0 0 8px; }
