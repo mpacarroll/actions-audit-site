@@ -1,0 +1,23 @@
+/* The workflow fix builder (hq#2787) */
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 0 0 16px; min-width: 0; }
+.group legend { font-size: 1.25rem; float: left; width: 100%; margin-bottom: 12px; }
+.group legend + * { clear: both; }
+.checks { display: grid; gap: 4px 20px; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; min-height: 44px; cursor: pointer; }
+.check input { flex: none; width: 1.375rem; height: 1.375rem; margin: 2px 0 0; accent-color: var(--accent); }
+.hint { display: block; color: var(--muted); font-size: 0.95rem; }
+.fields-top { align-items: start; }
+.field .hint, .field .problem { margin-top: 4px; }
+.field textarea { width: 100%; font: 0.95rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; resize: vertical; }
+.group .field input, .group .field select { background: var(--bg); }
+.field textarea[aria-invalid] { border-width: 2px; border-style: dashed; }
+.problem { display: block; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.problem::before { content: "Fix: "; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .yaml:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.yaml { white-space: pre; overflow: auto; max-width: 100%; border: 1px solid var(--line); font-size: 0.875rem; line-height: 1.5; }
+.yaml code { overflow-wrap: normal; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1em; }
+.pieces { padding-left: 20px; }
+.pieces > li { margin-bottom: 24px; min-width: 0; }
+.pieces p { margin: 0 0 8px; }
+.cta-row + h2 { margin-top: 36px; }
+.hidden-text { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
