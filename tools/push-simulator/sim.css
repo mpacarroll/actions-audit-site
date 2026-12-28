@@ -1,0 +1,32 @@
+/* The push simulator page only (hq#2853). Colors come from style.css. */
+.fields-top { align-items: start; }
+.field-error { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.field input:focus-visible, .field select:focus-visible, .table-wrap:focus-visible, .yaml:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 12px; }
+.controls [aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.clock { font-weight: 600; font-variant-numeric: tabular-nums; }
+.say { min-height: 8rem; margin: 0 0 12px; }
+.say p { margin: 0; font-weight: 600; }
+.say ul { list-style: none; margin: 0; padding: 0; }
+.settings { padding-left: 20px; }
+.lane { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 12px 8px; margin: 0 0 12px; }
+.lane-head { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; align-items: baseline; }
+.lane-head { margin-bottom: 8px; }
+.lane-head h3, .lane-head p { margin: 0; }
+.count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lane-box { overflow: hidden; }
+.lane svg { display: block; color: var(--accent); }
+.lane text { fill: var(--ink); font: 400 0.875rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.lane .tick { fill: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.lane .later { fill: var(--muted); }
+.lane .grid { stroke: var(--line); stroke-width: 1; opacity: 0.35; }
+.lane .push { stroke: var(--ink); stroke-width: 2; }
+.lane .wait { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 4; }
+.lane .stopped { stroke: var(--accent); stroke-width: 1.5; }
+.lane .stripe { stroke: var(--accent); stroke-width: 2; }
+.lane .head { stroke: var(--ink); stroke-width: 1.5; }
+.words { min-width: 38rem; }
+.words th, .words td { vertical-align: top; }
+.yaml { white-space: pre; overflow: auto; max-width: 100%; border: 1px solid var(--line); font-size: 0.875rem; line-height: 1.5; }
+.yaml code { overflow-wrap: normal; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1em; }
+@media (max-width: 40rem) { .say { min-height: 10.5rem; } }

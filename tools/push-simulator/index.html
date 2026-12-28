@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Push simulator: what canceling old Actions runs saves | Actions Audit</title>
+  <meta name="description" content="Push four times in a row and watch what GitHub Actions does with no rule, with a line, and with canceling. Minutes and dollars, counted as it plays.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/push-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Push simulator: what canceling old Actions runs saves">
+  <meta property="og:description" content="Push four times in a row and watch what GitHub Actions does with no rule, with a line, and with canceling. Minutes and dollars, counted as it plays.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/push-simulator/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Push simulator: what canceling old Actions runs saves","description":"Push four times in a row and watch what GitHub Actions does with no rule, with a line, and with canceling. Minutes and dollars, counted as it plays.","url":"https://mpacarroll.github.io/actions-audit-site/tools/push-simulator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/push-simulator/sim.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/push-simulator/sim.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>What does canceling old runs save?</h1>
+    <p class="lede">You push, spot a typo, and push again. Watch what GitHub Actions does with each run, and what it costs. Nothing is sent or saved.</p>
+
+    <form data-sim-form>
+      <p>The numbers below are a made-up example. Put in your own.</p>
+      <div class="fields fields-top">
+        <div class="field">
+          <label for="pushes">Pushes to one branch<span class="rate" id="pushes-help">Up to 12, evenly spaced</span></label>
+          <input id="pushes" type="text" inputmode="numeric" autocomplete="off" value="4" aria-describedby="pushes-help pushes-error" data-pushes>
+          <p class="field-error" id="pushes-error" data-pushes-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gap">Minutes between pushes<span class="rate" id="gap-help">Such as 4 or 0.5</span></label>
+          <input id="gap" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="gap-help gap-error" data-gap>
+          <p class="field-error" id="gap-error" data-gap-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="length">Minutes each job takes<span class="rate" id="length-help">From start to finish</span></label>
+          <input id="length" type="text" inputmode="decimal" autocomplete="off" value="10" aria-describedby="length-help length-error" data-length>
+          <p class="field-error" id="length-error" data-length-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="jobs">Jobs in each run<span class="rate" id="jobs-help">Count every matrix job</span></label>
+          <input id="jobs" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="jobs-help jobs-error" data-jobs>
+          <p class="field-error" id="jobs-error" data-jobs-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="times">Times this happens a month<span class="rate" id="times-help">Across all your branches</span></label>
+          <input id="times" type="text" inputmode="numeric" autocomplete="off" value="60" aria-describedby="times-help times-error" data-times>
+          <p class="field-error" id="times-error" data-times-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="runner">Runner<span class="rate">GitHub's list price</span></label>
+          <select id="runner" data-runner>
+            <option data-mills="6">Linux, 2-core (ubuntu-latest), $0.006 a minute</option>
+            <option data-mills="5">Linux arm64, 2-core, $0.005 a minute</option>
+            <option data-limit="15" data-mills="2">Linux, 1-core, $0.002 a minute</option>
+            <option data-mills="10">Windows, 2-core, $0.010 a minute</option>
+            <option data-mills="62">macOS, 3 or 4-core (macos-latest), $0.062 a minute</option>
+            <option data-mills="12">Linux, 4-core, $0.012 a minute</option>
+            <option data-mills="22">Linux, 8-core, $0.022 a minute</option>
+            <option data-mills="42">Linux, 16-core, $0.042 a minute</option>
+            <option data-mills="42">Windows, 8-core, $0.042 a minute</option>
+            <option data-mills="77">macOS, 12-core, $0.077 a minute</option>
+            <option data-mills="102">macOS, 5-core (M2 Pro), $0.102 a minute</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rule">How a canceled job is billed<span class="rate" id="rule-help">We found no line in GitHub's docs about canceled jobs, so this is an assumption. Change it to see how much it matters.</span></label>
+        <select id="rule" aria-describedby="rule-help" data-rule>
+          <option value="used">Like any other job: time used, rounded up to a minute</option>
+          <option value="extra">Time used plus one more minute to stop</option>
+          <option value="free">Not billed at all</option>
+        </select>
+      </div>
+    </form>
+    <noscript><p class="notice">The simulator needs JavaScript. The advice and the YAML below work without it, and so does the <a href="/actions-audit-site/guides/concurrency/">guide to canceling old runs</a>.</p></noscript>
+
+    <h2 id="result">What happens</h2>
+    <p class="result" data-summary role="status"></p>
+    <p data-more hidden></p>
+    <div data-results hidden>
+      <ul class="settings">
+        <li><strong>No rule.</strong> What you get with no <code>concurrency</code> in the file. Every push runs to the end.</li>
+        <li><strong>Wait in line.</strong> A concurrency group with <code>cancel-in-progress: false</code>. One run works and one waits. A newer push takes the waiting place.</li>
+        <li><strong>Cancel old runs.</strong> The same group with <code>cancel-in-progress: true</code>. A new push stops the run in progress.</li>
+      </ul>
+      <div class="controls" role="group" aria-label="Play the timeline">
+        <button type="button" class="button" data-play>Play</button>
+        <button type="button" class="button button-quiet" data-back>Step back</button>
+        <button type="button" class="button button-quiet" data-next>Next step</button>
+        <button type="button" class="button button-quiet" data-last>Go to the end</button>
+        <span class="clock" data-clock></span>
+      </div>
+      <div class="say" data-say aria-live="polite">
+        <p data-event></p>
+        <ul data-event-list></ul>
+      </div>
+      <section class="lane" aria-labelledby="lane-none">
+        <div class="lane-head"><h3 id="lane-none">No rule</h3><p class="count" data-count-none></p></div>
+        <div class="lane-box"><svg data-lane-none role="img" aria-label="Timeline: No rule. The tables below give the same facts."></svg></div>
+      </section>
+      <section class="lane" aria-labelledby="lane-wait">
+        <div class="lane-head"><h3 id="lane-wait">Wait in line</h3><p class="count" data-count-wait></p></div>
+        <div class="lane-box"><svg data-lane-wait role="img" aria-label="Timeline: Wait in line. The tables below give the same facts."></svg></div>
+      </section>
+      <section class="lane" aria-labelledby="lane-cancel">
+        <div class="lane-head"><h3 id="lane-cancel">Cancel old runs</h3><p class="count" data-count-cancel></p></div>
+        <div class="lane-box"><svg data-lane-cancel role="img" aria-label="Timeline: Cancel old runs. The tables below give the same facts."></svg></div>
+      </section>
+      <p class="small">Minutes run left to right. A solid bar is a run at work, a striped bar is a run that was canceled, and a dotted line is a run that waits. The thin mark is the push.</p>
+
+      <h2 id="compare">Side by side</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="The three settings compared"><table>
+        <thead><tr><td></td><th scope="col" class="num">No rule</th><th scope="col" class="num">Wait in line</th><th scope="col" class="num">Cancel old runs</th></tr></thead>
+        <tbody data-totals></tbody>
+      </table></div>
+      <h2 id="runs">Each run, in words</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Each run under the three settings"><table class="words">
+        <thead><tr><td></td><th scope="col">No rule</th><th scope="col">Wait in line</th><th scope="col">Cancel old runs</th></tr></thead>
+        <tbody data-each-run></tbody>
+      </table></div>
+      <p class="small">Times are minutes after the first push. Billed minutes are for all the jobs in the run.</p>
+    </div>
+
+    <h2 id="not">When not to cancel</h2>
+    <ul>
+      <li><strong>Deploys, releases and database changes.</strong> Canceling can stop one halfway. Let them wait in line instead. The second block below does that.</li>
+      <li><strong>Deploys that must all happen.</strong> By default only one run waits, and a newer one replaces it. Add <code>queue: max</code> to the group to let up to 100 wait. GitHub does not allow that together with <code>cancel-in-progress: true</code>. All the runs then finish, so it costs the same as no rule.</li>
+      <li><strong>Required checks.</strong> A required check has to end as successful, skipped or neutral before a pull request can merge. Canceled is none of these. The newest push has its own run, so this is usually fine. It goes wrong when two runs for the same commit share a group and one cancels the other. Keep <code>github.workflow</code> in the group name, so two workflows never share one.</li>
+      <li><strong>Jobs with <code>if: always()</code>.</strong> GitHub does not cancel these. They keep running, and this page does not count that.</li>
+    </ul>
+
+    <h2 id="yaml">The YAML to copy</h2>
+    <h3>For tests: cancel old runs, except on main</h3>
+    <p>Put this at the same level as <code>on:</code>. On <code>main</code> each run gets a group of its own, so every push is still tested. If your main branch has another name, change it here.</p>
+    <pre class="yaml" tabindex="0" role="region" aria-label="YAML for tests"><code id="yaml-tests">concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre>
+    <p class="cta-row"><button type="button" class="button button-quiet" data-copy="yaml-tests" hidden>Copy the test rule</button></p>
+    <h3>For deploys: wait in line</h3>
+    <p>Put this in the deploy workflow, and change the name if you deploy to more than one place.</p>
+    <pre class="yaml" tabindex="0" role="region" aria-label="YAML for deploys"><code id="yaml-deploys">concurrency:
+  group: deploy-production
+  cancel-in-progress: false</code></pre>
+    <p class="cta-row"><button type="button" class="button button-quiet" data-copy="yaml-deploys" hidden>Copy the deploy rule</button></p>
+    <p class="small" data-copied role="status"></p>
+
+    <h2 id="leaves-out">How the numbers are worked out</h2>
+    <ul>
+      <li>Every job in a run starts at once and takes the same time. Real jobs wait for a runner, and some wait for each other.</li>
+      <li>Each job is rounded up to a whole minute, then multiplied by the runner's price. These are the same prices as our <a href="/actions-audit-site/calculator/">cost calculator</a>.</li>
+      <li>A canceled job stops at once here. GitHub gives a job some time to shut down, with a limit of 5 minutes.</li>
+      <li>Your plan includes some usage each month. If you stay inside it, fewer minutes leave more of it for other work, and your bill does not change.</li>
+      <li>Standard runners in public repositories and self-hosted runners cost nothing in GitHub minutes. Do not use the dollar figures for those.</li>
+      <li>Linux with 4 cores or more, Windows with 8, and macOS with 5 or 12 are larger runners. They need a Team or Enterprise Cloud plan.</li>
+      <li>GitHub stops a job after 360 minutes, or after 15 on the 1-core runner, so longer times are refused.</li>
+      <li>Dollars are rounded to the cent. This is an estimate, not a bill.</li>
+    </ul>
+    <p class="small">From GitHub's pages on <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency">concurrency</a>, <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation">how a run is canceled</a>, <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">required checks</a>, <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing</a>, <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner prices</a>, <a href="https://docs.github.com/en/actions/reference/limits">job limits</a> and <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners#single-cpu-runners">the 1-core runner</a>, read in GitHub's public docs source on December 28, 2026. GitHub changes them.</p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

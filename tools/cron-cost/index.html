@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions cron schedule: next runs and cost | Actions Audit</title>
+  <meta name="description" content="Paste a cron line from a GitHub Actions workflow. See it in plain words, the next five runs, and what it costs a month. Nothing leaves your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/cron-cost/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions cron schedule: next runs and cost">
+  <meta property="og:description" content="Paste a cron line from a GitHub Actions workflow. See it in plain words, the next five runs, and what it costs a month. Nothing leaves your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/cron-cost/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions cron schedule: next runs and cost","description":"Paste a cron line from a GitHub Actions workflow. See it in plain words, the next five runs, and what it costs a month. Nothing leaves your browser.","url":"https://mpacarroll.github.io/actions-audit-site/tools/cron-cost/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/cron-cost/cron.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/cron-cost/cron.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>What does this cron schedule cost?</h1>
+    <p class="lede">Paste the cron line from a GitHub Actions workflow. See when it runs and what those runs cost. Nothing is sent or saved.</p>
+
+    <form data-cron-form>
+      <div class="field">
+        <label for="cron">Cron lines, one per line<span class="rate" id="cron-help">You can also paste the <code>schedule:</code> part of a workflow file, with its <code>timezone</code>. The line here is an example.</span></label>
+        <textarea id="cron" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="cron-help cron-error" data-cron>*/5 * * * *</textarea>
+        <p class="field-error" id="cron-error" data-cron-error role="alert" hidden></p>
+      </div>
+      <div class="fields fields-top">
+        <div class="field">
+          <label for="minutes">Minutes each job takes<span class="rate" id="minutes-help">Part minutes round up</span></label>
+          <input id="minutes" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="minutes-help minutes-error" data-minutes>
+          <p class="field-error" id="minutes-error" data-minutes-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="jobs">Jobs in each run<span class="rate" id="jobs-help">Count every matrix job</span></label>
+          <input id="jobs" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="jobs-help jobs-error" data-jobs>
+          <p class="field-error" id="jobs-error" data-jobs-error role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="runner">Runner</label>
+          <select id="runner" data-runner>
+            <option data-mills="6">Linux, 2-core (ubuntu-latest), $0.006 a minute</option>
+            <option data-mills="5">Linux arm64, 2-core, $0.005 a minute</option>
+            <option data-limit="15" data-mills="2">Linux, 1-core, $0.002 a minute</option>
+            <option data-mills="10">Windows, 2-core, $0.010 a minute</option>
+            <option data-mills="62">macOS, 3 or 4-core (macos-latest), $0.062 a minute</option>
+            <option data-larger data-mills="12">Linux, 4-core, $0.012 a minute</option>
+            <option data-larger data-mills="22">Linux, 8-core, $0.022 a minute</option>
+            <option data-larger data-mills="42">Linux, 16-core, $0.042 a minute</option>
+            <option data-larger data-mills="42">Windows, 8-core, $0.042 a minute</option>
+            <option data-larger data-mills="77">macOS, 12-core, $0.077 a minute</option>
+            <option data-larger data-mills="102">macOS, 5-core (M2 Pro), $0.102 a minute</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan">Your GitHub plan</label>
+          <select id="plan" aria-describedby="plan-error" data-plan>
+          <option value="free" data-included="12">GitHub Free, $12 included a month</option>
+          <option value="pro" data-included="18">GitHub Pro, $18 included a month</option>
+          <option value="team" data-included="18">GitHub Team, $18 included a month</option>
+          <option value="enterprise" data-included="300">GitHub Enterprise Cloud, $300 included a month</option>
+        </select>
+          <p class="field-error" id="plan-error" data-plan-error role="alert" hidden></p>
+        </div>
+      </div>
+    </form>
+    <noscript><p class="notice">This page needs JavaScript to read a cron line. The <a href="/actions-audit-site/guides/calculator-explained/">calculator guide</a> shows how to work out the cost by hand.</p></noscript>
+
+    <h2 id="result">What it costs</h2>
+    <p class="result" data-summary role="status"></p>
+    <div data-results hidden>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Runs, minutes and cost"><table>
+        <thead><tr><td></td><th scope="col" class="num">Next 30 days</th><th scope="col" class="num">Typical month</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Runs</th><td class="num" data-runs-30></td><td class="num" data-runs-month></td></tr>
+          <tr><th scope="row">Billed minutes</th><td class="num" data-minutes-30></td><td class="num" data-minutes-month></td></tr>
+          <tr><th scope="row">Cost</th><td class="num" data-cost-30></td><td class="num" data-cost-month></td></tr>
+        </tbody>
+      </table></div>
+      <p data-allowance></p>
+      <p class="small" data-working></p>
+
+      <h2 id="words">In plain words</h2>
+      <ul class="cron-list" data-words></ul>
+      <p class="small" data-same hidden>Each line is counted as its own runs, even when two lines land on the same minute.</p>
+
+      <div data-next-box>
+        <h2 id="next">Next five runs</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Next five runs"><table>
+          <thead><tr><th scope="col">UTC</th><th scope="col">Your time</th><th scope="col" data-line-head hidden>Line</th></tr></thead>
+          <tbody data-next></tbody>
+        </table></div>
+        <p class="small">GitHub can start a run late, or drop it, when it is busy. It says the start of every hour is a busy time.</p>
+      </div>
+
+      <div data-ideas-box>
+        <h2 id="slower">Run it less often</h2>
+        <p data-ideas-for></p>
+        <ul class="cron-list" data-ideas></ul>
+        <p class="small" data-ideas-busy>These use minute 17, to stay away from the start of the hour. Any other quiet minute works as well.</p>
+      </div>
+    </div>
+
+    <h2 id="rules">What GitHub says about schedules</h2>
+    <ul>
+      <li>The shortest interval is once every 5 minutes. A line that asks for more is counted at that rate.</li>
+      <li>Times are UTC, unless you add a <code>timezone</code> with an IANA name, such as <code>America/New_York</code>.</li>
+      <li>Only the workflow file on the default branch counts.</li>
+      <li>In a public repository, schedules turn off by themselves after 60 days with no repository activity.</li>
+      <li>Shortcuts such as <code>@daily</code> are not supported.</li>
+    </ul>
+    <p class="small">From GitHub's page on <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">the schedule event</a>, read in GitHub's public docs source on December 28, 2026.</p>
+
+    <h2 id="leaves-out">How the numbers are worked out</h2>
+    <ul>
+      <li>Each job is rounded up to a whole minute, then multiplied by the runner's price. These are the same prices as our <a href="/actions-audit-site/calculator/">cost calculator</a>.</li>
+      <li>A typical month is the average over the full 400-year calendar cycle, so leap years and short months are in it.</li>
+      <li>Standard runners in public repositories and self-hosted runners cost nothing in GitHub minutes. Do not use the dollar figures for those.</li>
+      <li>Larger runners need a Team or Enterprise Cloud plan.</li>
+      <li>GitHub stops a job after 360 minutes, or after 15 on the 1-core runner, so longer times are refused. The <a href="https://docs.github.com/en/actions/reference/limits">limits page</a> and the <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners#single-cpu-runners">runner page</a> were read the same day.</li>
+      <li>Storage, taxes and any price your company agreed with GitHub are left out.</li>
+      <li>GitHub does not spell out how the two day fields combine, so this page follows common cron programs and says so when it matters. A month you name always has to match.</li>
+      <li>If your job stops early when nothing changed, enter the minutes it takes on a normal day.</li>
+    </ul>
+    <p class="small">Prices are from GitHub's <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a>, and included amounts from its <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing page</a>, both read in GitHub's public docs source on December 28, 2026. GitHub changes them. This is an estimate, not a bill.</p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
