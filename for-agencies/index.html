@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions costs for agencies with many repositories | Actions Audit</title>
+  <meta name="description" content="Client repositories often share one copied pipeline. A free check to find it, how to pick the one repository worth auditing, and how to copy the fix.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for-agencies/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions costs for agencies with many repositories">
+  <meta property="og:description" content="Client repositories often share one copied pipeline. A free check to find it, how to pick the one repository worth auditing, and how to copy the fix.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for-agencies/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-agencies.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions costs for agencies with many repositories. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions costs for agencies with many repositories">
+  <meta name="twitter:description" content="Client repositories often share one copied pipeline. A free check to find it, how to pick the one repository worth auditing, and how to copy the fix.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-agencies.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"GitHub Actions costs for agencies with many repositories","item":"https://mpacarroll.github.io/actions-audit-site/for-agencies/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <h1>Ten client repositories, one copied pipeline, the same waste in all of them.</h1>
+    <p class="lede">When a new client project starts from the last one, the workflow files come along. So does whatever is wrong with them. Audit one, fix it, and copy the fix.</p>
+    <p class="offer"><strong>One order covers one repository, for $590.</strong> We do not have a price for a batch. This page is about choosing the one repository that pays off across the rest.</p>
+    <p class="cta-row" data-checkout="audit">
+      <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span>
+      <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a>
+    </p>
+    <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+
+    <h2 id="free-check">A free check across every client, first</h2>
+    <p>Open a terminal in the folder that holds your clones, one folder per repository. These two commands only read files. They work on a Mac or Linux.</p>
+    <p>Workflow files with no rule to cancel old runs:</p>
+    <pre><code>grep -L "concurrency:" */.github/workflows/*.yml</code></pre>
+    <p>Workflow files that use a hosted Mac, at about ten times the Linux price:</p>
+    <pre><code>grep -l "macos-" */.github/workflows/*.yml</code></pre>
+    <p>If the same file name comes back for client after client, you have found your copied pipeline. Run them again with <code>*.yaml</code> if some projects use that ending. For what to do about each, see <a href="/actions-audit-site/guides/concurrency/">canceling old runs</a> and <a href="/actions-audit-site/guides/macos-minutes/">Mac minutes</a>.</p>
+
+    <h2 id="pick">Which repository to start with</h2>
+    <p>Not always the most expensive one. Pick from the biggest <em>family</em>: the group of repositories that share a pipeline and together cost the most.</p>
+    <ol class="steps">
+      <li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> for the account that pays for the repositories, and choose the detailed one. If each client has their own GitHub organization, that is one report per client.</li>
+      <li>Keep the rows where <code>product</code> is <code>actions</code>, and leave out the rows for storage and for public repositories, where standard runners are free. Add up <code>gross_amount</code> by <code>repository</code>. Use that column and not <code>net_amount</code>, because the plan's included usage is shared by the whole account and hides what each repository really used.</li>
+      <li>Group the repositories that share a pipeline, and total each group.</li>
+      <li>From the group with the highest total, take the repository with the most Actions activity in the last month. It gives us the most to read.</li>
+    </ol>
+    <p>Here is why the family matters. This agency is made up, and so is the one third saving. It is there to show the sum, not to predict yours.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Which repository to audit">
+      <table>
+        <thead><tr><th scope="col">What the audit leads to</th><th scope="col" class="num">Actions cost a month</th><th scope="col" class="num">If a third is saved</th><th scope="col" class="num">Months to earn back $590</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One costly repository, a pipeline of its own</th><td class="num">$150</td><td class="num">$50</td><td class="num">12</td></tr>
+          <tr><th scope="row">One repository of nine that share a pipeline, fixed alone</th><td class="num">$60</td><td class="num">$20</td><td class="num">30</td></tr>
+          <tr><th scope="row">The same repository, with the fix copied to all nine</th><td class="num">$420</td><td class="num">$140</td><td class="num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The second and third rows are the same order at the same price. Copying is what pays for it.</p>
+
+    <h2 id="copy">Copying a fix to the other repositories</h2>
+    <p>Each finding in the report comes with the YAML to change, so there are two ways to spread it.</p>
+    <h3>Paste it into each repository</h3>
+    <p>This works everywhere and is right for a handful of clients. Before each paste, compare the two files. A copied pipeline drifts: one client may deploy from a different branch, or have a check that must run before a merge.</p>
+    <h3>Keep one shared workflow</h3>
+    <p>Put the pipeline in one repository with an <code>on: workflow_call</code> trigger, and have each project call it:</p>
+    <pre><code>jobs:
+  test:
+    uses: your-agency/shared-ci/.github/workflows/test.yml@v1</code></pre>
+    <p>Know these three things before you choose it:</p>
+    <ul>
+      <li><strong>It stays inside one organization if it is private.</strong> GitHub lets a private repository share its workflows with others in the same organization. If your clients each have their own, paste instead.</li>
+      <li><strong>The caller still pays.</strong> Hosted minutes are billed to the repository that calls the workflow, not the one that holds it.</li>
+      <li><strong>Do not repeat the same concurrency group in both files.</strong> In a called workflow, <code>github.workflow</code> is the name of the caller. GitHub warns that using it in both, with canceling on, makes a run cancel itself.</li>
+    </ul>
+
+    <h2 id="who-pays">Whose bill is it?</h2>
+    <p>GitHub charges the owner of the repository, not the person who pushed. If the project sits in your organization, the saving is yours. If it sits in the client's, the saving is theirs, and you may want to agree who pays for the audit before you order it. In that case an owner or billing manager of their organization has to download the usage report.</p>
+
+    <h2 id="client-data">Before you send a client's files</h2>
+    <ul>
+      <li><strong>Get their approval if your agreement needs it.</strong> Our terms ask you to confirm that you are allowed to share the files.</li>
+      <li><strong>Take the other clients out of the usage report.</strong> It lists every repository in the account. Open it in a plain text editor, not a spreadsheet, which can change the dates and numbers so that we cannot read them. Keep the first line and every line for the repository you chose, and delete the rest.</li>
+      <li><strong>Check the client's line of work.</strong> We do not take work for banks, fintechs, trading platforms, payments companies or market-data vendors. If your client is one, please do not order.</li>
+    </ul>
+
+    <h2 id="show">A report you can show the client</h2>
+    <p>The report is a plain document: what the last 30 days cost by runner and by workflow, each finding with its YAML, and the fixes ranked by estimated dollars. Every estimate has its method written beside it, so a client who asks where a number came from can read the answer.</p>
+    <p>It says that MC AI Studio LLC prepared it. It is not an unbranded report. Our terms keep us from sharing it, and nothing in them stops you from showing it to your client. The <a href="/actions-audit-site/sample/">sample report</a> is the real layout, made from invented files.</p>
+
+    <h2 id="who-not">Who should not buy this</h2>
+    <ul>
+      <li><strong>An agency whose projects are all different.</strong> With no shared pipeline, one report helps one client. Do the sum on that repository alone.</li>
+      <li><strong>An agency whose whole Actions bill is under about $100 a month.</strong> You cannot save more than you spend. At $60 a month, $590 is ten months of the entire bill.</li>
+      <li><strong>Anyone who needs every repository reviewed.</strong> Ten repositories would be ten orders, or $5,900. Run the free check above and fix the common problem yourself.</li>
+      <li><strong>Anyone who wants the changes made for them.</strong> We send findings. We do not open pull requests.</li>
+    </ul>
+
+    <h2 id="audit">The audit</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send one repository's workflow folder and its rows from the usage report. You get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Delivered within 5 business days of receiving your files. Savings are estimates, not a guarantee.</p>
+      <p class="small">Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/actions-audit-site/terms/">Read the terms</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+
+    <h2 id="sources">Where the facts come from</h2>
+    <p class="small">We read these pages on December 28, 2026, in the source files GitHub publishes for them. Prices and settings change, so check the page before you act on a number.</p>
+    <ul class="small">
+      <li><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Actions billing</a></li>
+      <li><a href="https://docs.github.com/en/billing/reference/billing-roles">Billing roles</a></li>
+      <li><a href="https://docs.github.com/en/billing/reference/billing-reports">Billing reports</a></li>
+      <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations">Reusing workflow configurations</a></li>
+      <li><a href="https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization">Sharing workflows with your organization</a></li>
+      <li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Actions runner pricing</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

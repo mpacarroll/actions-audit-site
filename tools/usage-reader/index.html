@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions usage report reader | Actions Audit</title>
+  <meta name="description" content="Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions usage report reader">
+  <meta property="og:description" content="Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/usage-reader.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions usage report reader. Bars for the price of one minute: Linux $0.006, Windows $0.010, macOS $0.062.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions usage report reader">
+  <meta name="twitter:description" content="Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/usage-reader.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions usage report reader","description":"Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.","url":"https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mpacarroll.github.io/actions-audit-site/tools/"},{"@type":"ListItem","position":3,"name":"GitHub Actions usage report reader","item":"https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/usage-reader/reader.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/usage-reader/parse.js" defer></script>
+  <script src="/actions-audit-site/tools/usage-reader/sample.js" defer></script>
+  <script src="/actions-audit-site/tools/usage-reader/reader.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/tools/">Free tools</a></p>
+    <h1>See which workflow costs the most</h1>
+    <p class="lede">Open the usage report GitHub emails you. This page adds up the GitHub Actions rows by workflow, runner type, repository and day. The file is read in your browser. Nothing is uploaded or saved.</p>
+
+    <noscript><p class="notice">This page needs JavaScript to read the file. Without it, <a href="/actions-audit-site/guides/usage-report/">read the report in a spreadsheet</a> instead.</p></noscript>
+
+    <div data-app hidden>
+      <div class="ur-drop" data-drop>
+        <label for="ur-file">Choose your usage report (CSV)</label>
+        <input id="ur-file" type="file" accept=".csv,text/csv" data-file aria-describedby="ur-hint">
+        <p class="small" id="ur-hint">Or drop the file anywhere on this page.</p>
+      </div>
+      <p class="ur-row"><button type="button" class="button button-quiet" data-sample>Try the made-up sample</button> <a href="/actions-audit-site/tools/usage-reader/sample.csv" download="made-up-usage-report.csv">Download the sample CSV</a></p>
+      <p class="small" data-status role="status"></p>
+      <p class="ur-error" data-error role="alert" hidden></p>
+
+      <div data-results hidden>
+        <h2 id="ur-title" data-title tabindex="-1">Your Actions usage</h2>
+        <p class="ur-from" data-file-name></p>
+        <dl class="sums">
+          <div><dt>List price (gross)</dt><dd data-gross></dd></div>
+          <div><dt>Discounts</dt><dd data-discount></dd></div>
+          <div><dt>Billed (net)</dt><dd data-net></dd></div>
+          <div><dt>Runner minutes</dt><dd data-minutes></dd></div>
+        </dl>
+        <p class="small" data-dates></p>
+        <ul class="ur-notes" data-notes hidden></ul>
+
+        <div data-facts-wrap>
+          <h2>Three things the numbers say</h2>
+          <ol class="ur-facts" data-facts></ol>
+        </div>
+
+        <fieldset class="ur-choices" data-metric>
+          <legend>Compare by</legend>
+          <div>
+            <label><input type="radio" name="ur-metric" value="gross" checked> List price</label>
+            <label><input type="radio" name="ur-metric" value="net"> Billed</label>
+            <label><input type="radio" name="ur-metric" value="minutes"> Minutes</label>
+          </div>
+        </fieldset>
+        <div data-views></div>
+        <p><button type="button" class="button button-quiet" data-clear>Clear the results</button></p>
+      </div>
+    </div>
+
+    <h2 id="amounts">List price, discounts and billed</h2>
+    <ul>
+      <li><strong>List price</strong> is <code>gross_amount</code>: the usage at GitHub's price, before anything comes off.</li>
+      <li><strong>Discounts</strong> are <code>discount_amount</code>. GitHub puts your plan's included usage here, and also standard runners in public repositories and self-hosted runners.</li>
+      <li><strong>Billed</strong> is <code>net_amount</code>: list price minus discounts. This is the part you pay for.</li>
+    </ul>
+    <p>The views start with list price. Included usage lands on some rows and not others, so billed amounts alone can make a busy workflow look cheap. Check the billed column too: a workflow in a public repository can have a high list price and cost you nothing.</p>
+
+    <h2 id="get">Get the right file</h2>
+    <ol>
+      <li>In GitHub billing settings, open the metered usage page and choose <strong>Get usage report</strong>.</li>
+      <li>Pick the <strong>detailed</strong> report. It covers up to 31 days and names each workflow. The summarized report covers up to a year, but has no workflow column.</li>
+      <li>Choose <strong>Email me the report</strong>. The link in the email works for 24 hours.</li>
+      <li>Open the CSV here as it came. A spreadsheet can change the dates and numbers when it saves.</li>
+    </ol>
+    <p>Our <a href="/actions-audit-site/guides/usage-report/">five minute guide</a> does the same sums by hand.</p>
+
+    <h2 id="cannot">What this cannot tell you</h2>
+    <ul>
+      <li><strong>Which change fixes it.</strong> The report shows where the money went, not why. The cause is in the workflow's YAML file, which this page never sees.</li>
+      <li>Which job or step is slow, how many times a workflow ran, or how many runs failed. The report has none of these.</li>
+      <li>Your next bill. It adds up the days in the file, which may not match your billing cycle, and leaves out taxes.</li>
+    </ul>
+    <p>To look for the cause yourself, take the workflow at the top and work through the free <a href="/actions-audit-site/guides/ci-cost-audit-checklist/">CI cost audit checklist</a>. On a small bill, <a href="/actions-audit-site/guides/audit-or-do-it-yourself/">doing it yourself is the better deal</a>.</p>
+
+    <p class="small">Column names and meanings are from GitHub's <a href="https://docs.github.com/en/billing/reference/billing-reports">billing reports reference</a>, runner names from its <a href="https://docs.github.com/en/billing/reference/product-and-sku-names">product and SKU names</a> and <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing</a> pages, and the download steps from <a href="https://docs.github.com/en/billing/how-tos/products/view-productlicense-use">viewing your usage</a>. All read on December 28, 2026. Your bill from GitHub is the final word.</p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

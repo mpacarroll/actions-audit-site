@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions runner picker | Actions Audit</title>
+  <meta name="description" content="Enter one job's time and see how fast a larger, arm64 or self-hosted GitHub Actions runner must finish to cost no more. Free, and nothing leaves your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/tools/runner-picker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions runner picker: is a larger runner worth it?">
+  <meta property="og:description" content="Enter one job's time and see how fast a larger, arm64 or self-hosted GitHub Actions runner must finish to cost no more. Free, and nothing leaves your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/tools/runner-picker/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/runner-picker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions runner picker: is a larger runner worth it?. Bars for the price of one minute: Linux $0.006, Windows $0.010, macOS $0.062.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions runner picker: is a larger runner worth it?">
+  <meta name="twitter:description" content="Enter one job's time and see how fast a larger, arm64 or self-hosted GitHub Actions runner must finish to cost no more. Free, and nothing leaves your browser.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/runner-picker.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions runner picker","description":"Enter one job's time and see how fast a larger, arm64 or self-hosted GitHub Actions runner must finish to cost no more. Free, and nothing leaves your browser.","url":"https://mpacarroll.github.io/actions-audit-site/tools/runner-picker/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mpacarroll.github.io/actions-audit-site/tools/"},{"@type":"ListItem","position":3,"name":"GitHub Actions runner picker: is a larger runner worth it?","item":"https://mpacarroll.github.io/actions-audit-site/tools/runner-picker/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <link rel="stylesheet" href="/actions-audit-site/tools/runner-picker/picker.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+  <script src="/actions-audit-site/tools/runner-picker/picker.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/tools/">Free tools</a></p>
+    <h1>Is a larger runner worth it?</h1>
+    <p class="lede">Enter one GitHub Actions job. For every other runner, see the time it has to beat to cost no more than you pay now.</p>
+    <p>We do not guess how much faster your job would be. Nobody can tell you that without running it. The sums happen in this page, and nothing is sent or saved.</p>
+    <noscript><p class="notice">This page needs JavaScript to do the sums. You can do them by hand with <a href="#how-sum">the steps below</a>.</p></noscript>
+
+    <form class="picker-form" data-picker>
+      <h2>The job now</h2>
+      <p class="small">The page opens with a made-up job. Replace it with yours.</p>
+      <div class="field">
+        <label for="current">Runner it uses now</label>
+        <select id="current"></select>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="minutes">Time for one job</label>
+          <input id="minutes" type="text" autocomplete="off" value="10" aria-describedby="minutes-hint minutes-error">
+          <p class="hint" id="minutes-hint">As measured, such as 8.5 or 8m 30s. GitHub bills it rounded up to a whole minute.</p>
+          <p class="error" id="minutes-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="runs">Times the job runs a month</label>
+          <input id="runs" type="text" inputmode="numeric" autocomplete="off" value="400" aria-describedby="runs-hint runs-error">
+          <p class="hint" id="runs-hint">If a workflow has several jobs, check them one at a time. Each is rounded up by itself.</p>
+          <p class="error" id="runs-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="visibility">Repository</label>
+          <select id="visibility">
+            <option value="private">Private or internal</option>
+            <option value="public">Public</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan">GitHub plan</label>
+          <select id="plan" aria-describedby="plan-error">
+            <option value="larger">Team or Enterprise Cloud</option>
+            <option value="standard">Free or Pro</option>
+          </select>
+          <p class="error" id="plan-error" role="alert"></p>
+        </div>
+      </div>
+      <h2>What the job needs</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="need-os">Operating system</label>
+          <select id="need-os" aria-describedby="need-os-hint">
+            <option value="same">The one it runs on now</option>
+            <option value="macOS">macOS</option>
+            <option value="Windows">Windows</option>
+            <option value="Linux">Linux</option>
+            <option value="any">Any of them would work</option>
+          </select>
+          <p class="hint" id="need-os-hint">Xcode, the iOS simulator and Apple code signing need macOS. A larger Linux runner cannot do them.</p>
+        </div>
+        <div class="field">
+          <label for="need-arch">Processor</label>
+          <select id="need-arch">
+            <option value="any">Either, or not sure</option>
+            <option value="x64">x64 (Intel) only</option>
+            <option value="arm64">arm64 only</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="result">The time to beat</h2>
+    <p class="result" id="summary" role="status"></p>
+    <p class="notice" id="clash"></p>
+    <div id="results">
+      <p>Type the time you expect on a runner to see the difference a month. The best number comes from one real run on it.</p>
+      <p class="notice" id="none">No other runner fits what you chose. Change what the job needs, or look at your own machine below.</p>
+      <ul class="picker-list" id="can"></ul>
+      <details id="dear-box">
+        <summary id="dear-title">Runners that cannot match the cost at any speed</summary>
+        <p>They may still be worth it if the time matters more than the money.</p>
+        <ul class="picker-list" id="dear"></ul>
+      </details>
+      <details id="cannot-box">
+        <summary id="cannot-title">Runners left out, and why</summary>
+        <ul class="left-out" id="cannot"></ul>
+      </details>
+    </div>
+
+    <h2 id="own">Your own machine</h2>
+    <p>GitHub's documentation says self-hosted runners are free to use with GitHub Actions, and that you pay for keeping the machine. So the cost is yours to fill in. We have no typical numbers to offer.</p>
+    <form class="picker-form" id="self">
+      <div class="fields">
+        <div class="field">
+          <label for="s-machine">Machine, dollars a month</label>
+          <input id="s-machine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="s-machine-hint s-machine-error">
+          <p class="hint" id="s-machine-hint">The rent, or the price divided by the months you will use it. Enter 0 if it is already paid for.</p>
+          <p class="error" id="s-machine-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="s-power">Power, dollars a month</label>
+          <input id="s-power" type="text" inputmode="decimal" autocomplete="off" aria-describedby="s-power-hint s-power-error">
+          <p class="hint" id="s-power-hint">Enter 0 if the rent includes it.</p>
+          <p class="error" id="s-power-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="s-hours">Upkeep, hours a month</label>
+          <input id="s-hours" type="text" inputmode="decimal" autocomplete="off" aria-describedby="s-hours-hint s-hours-error">
+          <p class="hint" id="s-hours-hint">Updates, clean-up, and the day it is offline.</p>
+          <p class="error" id="s-hours-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="s-rate">An hour of your time, dollars</label>
+          <input id="s-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="s-rate-error">
+          <p class="error" id="s-rate-error" role="alert"></p>
+        </div>
+      </div>
+    </form>
+    <div id="self-out" role="status"></div>
+    <p class="notice" id="self-public" hidden>GitHub recommends self-hosted runners for private repositories only. On a public one, a stranger's pull request can run code on your machine.</p>
+    <p>This compares one job. If the machine would take several jobs, add up what they all cost now before you decide. Our guide has <a href="/actions-audit-site/guides/self-hosted-vs-hosted/">what changes when you host</a>.</p>
+
+    <h2 id="how-sum">How the break-even is worked out</h2>
+    <ol class="steps">
+      <li>Round the job up to a whole minute. A job of 8 minutes 30 seconds is billed as 9.</li>
+      <li>Multiply by the price of the runner it uses now. On standard Linux, 9 minutes at $0.006 is $0.054.</li>
+      <li>Divide by the price of the other runner, and drop the part minute. On 4-core Linux, $0.054 divided by $0.012 is 4.5, so the job has 4 minutes. At 4 minutes 10 seconds it is billed as 5, and costs $0.06.</li>
+    </ol>
+    <p>That last step is why a job that runs "twice as fast" on a runner with twice the price can still cost more.</p>
+
+    <h2 id="rules">Rules that change the answer</h2>
+    <ul>
+      <li><strong>Public repositories.</strong> Standard runners are free there. Larger runners are billed, even in a public repository.</li>
+      <li><strong>Plans.</strong> Larger runners are only for organizations and enterprises on Team or Enterprise Cloud, and they need a payment method on file.</li>
+      <li><strong>Included usage.</strong> GitHub Team includes $18 of compute a month and Enterprise Cloud includes $300. In a private repository, both standard and larger runners can draw from it. This page compares list prices, so if your month stays inside the included amount, a cheaper runner does not lower your bill.</li>
+      <li><strong>Time limits.</strong> The 1-core Linux runner stops a job at 15 minutes. Other hosted runners stop one at 6 hours.</li>
+    </ul>
+
+    <h2 id="leaves-out">What this leaves out</h2>
+    <ul>
+      <li>The value of waiting less. A runner that costs a little more may still be the right choice if people sit and wait for it.</li>
+      <li>Runners with a graphics card, and the 2-core arm64 Windows larger runner, which is in GitHub's price table but not in its list of sizes.</li>
+      <li>Storage, custom images, taxes, and any price your company agreed with GitHub.</li>
+      <li>Runners from other companies.</li>
+    </ul>
+    <p class="small">Sources, all GitHub documentation, read on December 28, 2026 in the public files GitHub builds it from: <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner prices</a>, <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">Actions billing</a>, <a href="https://docs.github.com/en/actions/reference/runners/larger-runners">larger runner sizes</a>, <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners">standard runner sizes</a>, <a href="https://docs.github.com/en/actions/reference/limits">limits</a>, and <a href="https://docs.github.com/en/actions/concepts/runners/self-hosted-runners">self-hosted runners</a>. GitHub changes prices, so check there before you set a budget. This is an estimate, not a bill.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/calculator/">Add up a whole month with the cost calculator</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short jobs cost a full minute</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Which jobs need a Mac</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Runner size checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions costs, for engineering managers | Actions Audit</title>
+  <meta name="description" content="Your team's GitHub Actions bill as a task list: what an audit checks, what you can hand to an engineer, what security has to review, and when not to buy.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions costs, for engineering managers">
+  <meta property="og:description" content="Your team's GitHub Actions bill as a task list: what an audit checks, what you can hand to an engineer, what security has to review, and when not to buy.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-engineering-managers.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions costs, for engineering managers. A task list from the made-up sample report: ios-build.yml, move the job off hosted macOS; ci.yml, stop the double run; e2e.yml, cancel old runs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions costs, for engineering managers">
+  <meta name="twitter:description" content="Your team's GitHub Actions bill as a task list: what an audit checks, what you can hand to an engineer, what security has to review, and when not to buy.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-engineering-managers.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"GitHub Actions costs, for engineering managers","item":"https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/">Actions Audit</a> / For engineering managers</p>
+    <h1>GitHub Actions costs, for engineering managers</h1>
+    <p class="lede">An audit is worth buying when the bill runs to a few hundred dollars a month, nobody on the team can explain it, and you want tasks to assign, not another dashboard. Under about $100 a month, use the <a href="/actions-audit-site/guides/">free guides</a> instead.</p>
+    <p>It costs $590, once, for one repository. You send two files and get a written report within 5 business days. <a href="/actions-audit-site/sample/">Read a sample report</a> or go to <a href="#help">the price</a>.</p>
+
+    <h2 id="hand-over">What you can hand to an engineer</h2>
+    <p>The report names the workflow file, gives the YAML change and ranks the fixes by estimated dollars. Each line can become a ticket. This is the ranked list from our sample report, which was run on made-up files for a small imaginary studio:</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Ranked fixes in the sample report"><table>
+      <thead><tr><th scope="col">Task and file</th><th scope="col" class="num">Minutes in 30 days</th><th scope="col" class="num">At list price</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Move the job off hosted macOS<br><code>ios-build.yml</code></th><td class="num">2,580</td><td class="num">$159.96</td></tr>
+        <tr><th scope="row">Cancel old runs<br><code>ios-build.yml</code></th><td class="num">258</td><td class="num">$16.00</td></tr>
+        <tr><th scope="row">Stop the double run<br><code>ci.yml</code></th><td class="num">806</td><td class="num">$4.86</td></tr>
+        <tr><th scope="row">Cancel old runs<br><code>e2e.yml</code></th><td class="num">96</td><td class="num">$0.58</td></tr>
+        <tr><th scope="row">Join the short jobs<br><code>e2e.yml</code></th><td class="num">Not estimated</td><td class="num">Not estimated</td></tr>
+      </tbody>
+    </table></div>
+    <p>Two fixes to one workflow overlap, so the lines add up to more than the report's own total of 3,482 minutes, about $165.39. The largest line also needs a Mac of your own, and that has a cost. All of these are estimates, and the report says how each one was made.</p>
+    <p>We do not edit your workflows. Your engineer makes the change, and it goes through your normal review.</p>
+
+    <h2 id="looks-for">What the audit looks for</h2>
+    <p>You may have noticed the symptom already. This is the cause we would check for each one.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Symptoms and causes"><table>
+      <thead><tr><th scope="col">What you notice</th><th scope="col">What we check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Each pull request shows the same checks twice</th><td>A workflow on both push and pull request, with no branch filter. <a href="/actions-audit-site/guides/double-runs/">Fix double runs</a></td></tr>
+        <tr><th scope="row">The bill rose when the mobile app started</th><td>Jobs on hosted macOS runners, billed at about ten times Linux. <a href="/actions-audit-site/guides/macos-minutes/">Which jobs need one</a></td></tr>
+        <tr><th scope="row">Checks still run for commits nobody will merge</th><td>No concurrency rule, so old runs finish. <a href="/actions-audit-site/guides/concurrency/">Cancel old runs</a></td></tr>
+        <tr><th scope="row">Many small jobs, each done in seconds</th><td>Jobs that each bill a rounded-up minute. <a href="/actions-audit-site/guides/rounded-minutes/">Find short jobs</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="cost">What it costs against a month of minutes</h2>
+    <p>Here is a made-up month for a made-up team on GitHub Team, at GitHub's list prices:</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="A made-up team's month"><table>
+      <thead><tr><th scope="col">Runner</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">macOS</th><td class="num">4,000</td><td class="num">$248.00</td></tr>
+        <tr><th scope="row">Linux, 2-core</th><td class="num">40,000</td><td class="num">$240.00</td></tr>
+        <tr><th scope="row">Windows</th><td class="num">2,000</td><td class="num">$20.00</td></tr>
+        <tr><th scope="row">All minutes</th><td class="num">46,000</td><td class="num">$508.00</td></tr>
+        <tr><th scope="row">Included in the plan</th><td class="num"></td><td class="num">-$18.00</td></tr>
+        <tr><th scope="row">Billed</th><td class="num"></td><td class="num">$490.00</td></tr>
+      </tbody>
+    </table></div>
+    <p>For this team the audit costs 1.2 months of the bill. To pay for itself inside a year, it has to find about $50 a month, which is 10% of what they pay. We cannot tell you before reading the files whether that is there.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Months to pay back the audit"><table>
+      <thead><tr><th scope="col">If the fixes save</th><th scope="col" class="num">$590 is paid back in</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$50 a month</th><td class="num">12 months</td></tr>
+        <tr><th scope="row">$100 a month</th><td class="num">6 months</td></tr>
+        <tr><th scope="row">$200 a month</th><td class="num">3 months</td></tr>
+        <tr><th scope="row">$300 a month</th><td class="num">2 months</td></tr>
+      </tbody>
+    </table></div>
+    <p>Your engineer's time to make the changes is on top. Put your own minutes in the <a href="/actions-audit-site/calculator/">calculator</a> to see which row could apply to you. You cannot save more than you spend.</p>
+
+    <h2 id="security">What security has to review</h2>
+    <p>There is no access to approve. We never ask for an access token, a login or secrets. Nothing is installed, and no app is connected to your organization. The review is about two files leaving the company:</p>
+    <ul>
+      <li><strong>The <code>.github/workflows</code> folder.</strong> Read it before you send it, and take out any password or key that someone pasted in. We do not need any other source code.</li>
+      <li><strong>The usage report.</strong> GitHub's detailed report includes repository names, GitHub usernames and user IDs.</li>
+      <li><strong>Who reads them.</strong> Our AI assistant, Claude, from Anthropic, reads the files and drafts the report. Google hosts the mailbox they arrive in, and xAI's Grok Bot may read the email. The <a href="/actions-audit-site/privacy/#subprocessors">subprocessor list</a> links each company's terms.</li>
+      <li><strong>How long we keep them.</strong> We delete the copies we keep of your files 30 days after we deliver your report, or 30 days after the Deep Dive if you ask for one.</li>
+    </ul>
+    <p>If your policy does not let those two files go to outside AI providers, do not buy this. The <a href="/actions-audit-site/guides/ci-cost-audit-checklist/">checklist</a> lets your own team do the same work.</p>
+
+    <h2 id="not-for">When not to buy</h2>
+    <ul>
+      <li>The bill is under about $100 a month. At that size the free guides are the better deal.</li>
+      <li>One workflow is most of the cost, and you know who wrote it. Ask them first.</li>
+      <li>You only need spending to stop at a number. <a href="/actions-audit-site/guides/spending-limit/">Set a budget</a>.</li>
+      <li>Nobody has time to make the changes. A report that sits in a drawer saves nothing.</li>
+      <li>The cost is spread thinly over many repositories. The price covers one, so pick the one that costs the most, or start with the guides.</li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

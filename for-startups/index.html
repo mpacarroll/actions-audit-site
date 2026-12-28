@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions costs for startups: free steps first | Actions Audit</title>
+  <meta name="description" content="Four free steps for a founder with a growing GitHub Actions bill, a sum that shows when $590 is worth it, and what happens after you pay.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for-startups/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Actions costs for startups: free steps first">
+  <meta property="og:description" content="Four free steps for a founder with a growing GitHub Actions bill, a sum that shows when $590 is worth it, and what happens after you pay.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for-startups/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-startups.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions costs for startups: free steps first. Months to pay back $590: 3 if it saves $200 a month, 6 if it saves $100 a month, 12 if it saves $50 a month.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions costs for startups: free steps first">
+  <meta name="twitter:description" content="Four free steps for a founder with a growing GitHub Actions bill, a sum that shows when $590 is worth it, and what happens after you pay.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-startups.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"GitHub Actions costs for startups: free steps first","item":"https://mpacarroll.github.io/actions-audit-site/for-startups/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/">Actions Audit</a> / For startups</p>
+    <h1>GitHub Actions costs for startups: free steps first</h1>
+    <p class="lede">Do four free things before you pay anyone. On a small bill they may be all you need. If you still pay a few hundred dollars a month after that and cannot see why, the $590 audit starts to make sense.</p>
+
+    <h2 id="free">Four free steps, in this order</h2>
+    <ol class="steps">
+      <li><strong>Cap it.</strong> Set a budget for Actions and tick <strong>Stop usage when budget limit is reached</strong>. Without that tick, GitHub only emails you. The <a href="/actions-audit-site/guides/spending-limit/">budget guide</a> takes about five minutes. A stop also stops your builds, so set it well above a normal month.</li>
+      <li><strong>Find the file that costs the most.</strong> Download the usage report and total it by workflow. It is usually one or two files. The <a href="/actions-audit-site/guides/usage-report/">usage report guide</a> takes about five minutes.</li>
+      <li><strong>Stop paying for the same commit twice.</strong> If that file runs on both push and pull request, add the branch filter. If it has no concurrency rule, add one. Use your own main branch name, and leave the concurrency part out of any workflow that deploys. If the file also runs when you push a tag, for a release say, add a <code>tags:</code> filter beside <code>branches:</code>. A filter on branches alone stops runs for tags. The change:
+<pre><code>on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre></li>
+      <li><strong>Check what runs on a Mac.</strong> A macOS minute costs about ten times a Linux minute. Only steps that use Apple's tools need one. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs to move</a>.</li>
+    </ol>
+    <p>Then wait for the next bill and compare. If it dropped enough, you are done, and it cost you nothing.</p>
+
+    <h2 id="worth-it">Is your bill worth $590?</h2>
+    <p>This table is a made-up sum. It supposes that a quarter of the bill could go. That is a number to reason with, not what we expect to find in yours.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Bill size and payback, if a quarter could go"><table>
+      <thead><tr><th scope="col">You pay a month</th><th scope="col" class="num">A quarter is</th><th scope="col" class="num">Months to pay back</th><th scope="col">What we would do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$50</th><td class="num">$12.50</td><td class="num">48</td><td>Use the free guides</td></tr>
+        <tr><th scope="row">$100</th><td class="num">$25.00</td><td class="num">24</td><td>Use the free guides</td></tr>
+        <tr><th scope="row">$200</th><td class="num">$50.00</td><td class="num">12</td><td>Do the free steps, then look again</td></tr>
+        <tr><th scope="row">$400</th><td class="num">$100.00</td><td class="num">6</td><td>An audit can make sense</td></tr>
+        <tr><th scope="row">$800</th><td class="num">$200.00</td><td class="num">3</td><td>An audit can make sense</td></tr>
+      </tbody>
+    </table></div>
+    <p>To place yourself: on GitHub Team, which includes $18, a $100 bill is about 19,700 standard Linux minutes or about 1,900 macOS minutes in a month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub's list prices</a>. The <a href="/actions-audit-site/calculator/">calculator</a> does the sum for your own mix.</p>
+    <p>One more test: is the bill growing? Look at three months, not one. If each is higher than the last, judge by where it is heading.</p>
+
+    <h2 id="after">What happens after you pay</h2>
+    <ol class="steps">
+      <li><strong>You send two files by email.</strong> The <a href="/actions-audit-site/send/">send your files</a> page starts the message. It takes about five minutes, there is no call, and we never sign in to your GitHub.</li>
+      <li><strong>We check that we have everything.</strong> If something is missing, we ask once, within 1 business day.</li>
+      <li><strong>The report arrives within 5 business days of complete files.</strong> It gives the cost of each workflow, the cause, the exact change, and an estimate of what each change saves.</li>
+      <li><strong>You or your engineer make the changes.</strong> We do not make them for you.</li>
+      <li><strong>You check it on the next bill.</strong> Total the same report by workflow again. A fix you cannot see there did not work.</li>
+    </ol>
+    <p>You get a full refund if you cancel before we deliver, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, there is no refund, and you get a free Deep Dive on the same repository instead. The <a href="/actions-audit-site/terms/">terms</a> have the details. A lower bill is not guaranteed.</p>
+
+    <h2 id="keep">When to keep your money</h2>
+    <ul>
+      <li><strong>Your repository is public</strong> and uses standard runners. GitHub does not charge for those minutes.</li>
+      <li><strong>Your builds are blocked right now.</strong> Five days is too long to wait. Read <a href="/actions-audit-site/guides/minutes-used-up/">what to do today</a>.</li>
+      <li><strong>You wrote the workflows last month.</strong> You already know what is in them. The <a href="/actions-audit-site/guides/ci-cost-audit-checklist/">checklist</a> takes an afternoon.</li>
+      <li><strong>The pipeline is about to be replaced.</strong> Audit the new one, once it has run for a month.</li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

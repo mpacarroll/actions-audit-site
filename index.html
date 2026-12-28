@@ -4,16 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Actions Audit | Find what your GitHub Actions bill is paying for</title>
-  <meta name="description" content="A fixed-price audit of your GitHub Actions bill. We read your workflow files and usage report and send a plain report with the expensive workflows and the exact fixes.">
+  <meta name="description" content="A fixed-price audit of your GitHub Actions bill. We read your workflow files and usage report, then name the expensive workflows and the exact fixes.">
   <!-- SEO -->
   <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Actions Audit: find what your GitHub Actions bill is paying for">
   <meta property="og:description" content="A fixed-price audit of one repository's GitHub Actions bill. A plain report with the exact fixes, in 5 business days. $590.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my GitHub Actions bill so high?","acceptedAnswer":{"@type":"Answer","text":"Usually one or two workflows. The common causes are builds on macOS runners, workflows that run twice for each commit, and old runs that are never canceled. Total net_amount by workflow_path in the usage report to see which. The guide has the steps."}},{"@type":"Question","name":"How much does a GitHub Actions minute cost?","acceptedAnswer":{"@type":"Answer","text":"At GitHub's list prices in December 2026, a standard Linux minute is $0.006, Windows is $0.010 and macOS is $0.062. Each job is rounded up to a whole minute. GitHub's pricing page has the current rates, and our free calculator does the sum for your minutes."}},{"@type":"Question","name":"How many free GitHub Actions minutes do I get?","acceptedAnswer":{"@type":"Answer","text":"The included amount is counted in dollars: $12 a month on GitHub Free, $18 on Pro and Team, and $300 on Enterprise Cloud. $12 is about 2,000 Linux minutes or about 193 macOS minutes. Standard runners are free in public repositories."}},{"@type":"Question","name":"What happens when GitHub Actions minutes run out?","acceptedAnswer":{"@type":"Answer","text":"Extra usage is billed to your account, unless a budget or a missing payment method stops it. Then jobs do not start until you raise the budget or the next billing cycle begins. See what to do today."}},{"@type":"Question","name":"Why are macOS runners so expensive?","acceptedAnswer":{"@type":"Answer","text":"A standard macOS minute costs about ten times a Linux minute. Only steps that use Apple's tools need one. Tests, linting and Android builds can run on Linux. See which jobs need a Mac."}},{"@type":"Question","name":"Are self-hosted runners free?","acceptedAnswer":{"@type":"Answer","text":"GitHub does not charge for their minutes. You pay for the machine and the time to look after it. They make the most sense for macOS jobs, and only on private repositories. See what each costs."}},{"@type":"Question","name":"How do I stop GitHub Actions from overspending?","acceptedAnswer":{"@type":"Answer","text":"Set a budget for Actions and select Stop usage when budget limit is reached. Without that box ticked, a budget only sends an email. See how to set one."}},{"@type":"Question","name":"What does a GitHub Actions audit cost?","acceptedAnswer":{"@type":"Answer","text":"Actions Audit charges a fixed $590 for one repository. You send your workflow folder and usage report, with no account access. Within 5 business days you get each finding, the YAML change that fixes it, and an estimate of the dollars saved. It is not a savings guarantee."}}]}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Find what your GitHub Actions bill is paying for. Two bars from the made-up sample report: macOS is 2,580 of 5,844 minutes and $159.96 of $179.60.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Actions Audit: find what your GitHub Actions bill is paying for">
+  <meta name="twitter:description" content="A fixed-price audit of one repository's GitHub Actions bill. A plain report with the exact fixes, in 5 business days. $590.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/home.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my GitHub Actions bill so high?","acceptedAnswer":{"@type":"Answer","text":"Usually one or two workflows. The common causes are builds on macOS runners, workflows that run twice for each commit, and old runs that are never canceled. Total net_amount by workflow_path in the usage report to see which. The guide has the steps."}},{"@type":"Question","name":"How much does a GitHub Actions minute cost?","acceptedAnswer":{"@type":"Answer","text":"At GitHub's list prices in December 2026, a standard Linux minute is $0.006, Windows is $0.010 and macOS is $0.062. Each job is rounded up to a whole minute. GitHub's pricing page has the current rates, and our free calculator does the sum for your minutes."}},{"@type":"Question","name":"How many free GitHub Actions minutes do I get?","acceptedAnswer":{"@type":"Answer","text":"The included amount is counted in dollars: $12 a month on GitHub Free, $18 on Pro and Team, and $300 on Enterprise Cloud. $12 is about 2,000 Linux minutes or about 193 macOS minutes. Standard runners are free in public repositories."}},{"@type":"Question","name":"What happens when GitHub Actions minutes run out?","acceptedAnswer":{"@type":"Answer","text":"Extra usage is billed to your account, unless a budget or a missing payment method stops it. Then jobs do not start until you raise the budget, add a payment method, or the next billing cycle begins. See what to do today."}},{"@type":"Question","name":"Why are macOS runners so expensive?","acceptedAnswer":{"@type":"Answer","text":"A standard macOS minute costs about ten times a Linux minute. Only steps that use Apple's tools need one. Tests, linting and Android builds can run on Linux. See which jobs need a Mac."}},{"@type":"Question","name":"Are self-hosted runners free?","acceptedAnswer":{"@type":"Answer","text":"GitHub does not charge for their minutes. You pay for the machine and the time to look after it. They make the most sense for macOS jobs, and only on private repositories. See what each costs."}},{"@type":"Question","name":"How do I stop GitHub Actions from overspending?","acceptedAnswer":{"@type":"Answer","text":"Set a budget for Actions and select Stop usage when budget limit is reached. Without that box ticked, a budget only sends an email. See how to set one."}},{"@type":"Question","name":"What does a GitHub Actions audit cost?","acceptedAnswer":{"@type":"Answer","text":"Actions Audit charges a fixed $590 for one repository. You send your workflow folder and usage report, with no account access. Within 5 business days you get each finding, the YAML change that fixes it, and an estimate of the dollars saved. It is not a savings guarantee."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@michaelcarroll.studio"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Actions Audit","serviceType":"GitHub Actions cost audit","description":"A written report on one repository's GitHub Actions bill: what each workflow costs, what causes it, and the exact change for each fix.","url":"https://mpacarroll.github.io/actions-audit-site/","provider":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"offers":{"@type":"Offer","price":"590","priceCurrency":"USD","url":"https://mpacarroll.github.io/actions-audit-site/#price"}}</script>
   <!-- /SEO -->
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -26,9 +38,10 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="#price">Price</a>
-        <a href="#faq">Questions</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -42,6 +55,7 @@
         <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span>
         <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a>
       </p>
+      <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
       <p class="small">Full refund any time before we deliver. Savings are estimates, not a guarantee.</p>
     </section>
 
@@ -54,7 +68,7 @@
         </li>
         <li>
           <h3>Hosted macOS minutes</h3>
-          <p>macOS runners bill at about ten times Linux. We show which jobs need a Mac and which do not.</p>
+          <p>macOS runners bill at about ten times Linux. We show which workflows use one and what those minutes cost. <a href="/actions-audit-site/for-ios-teams/">For iPhone app teams</a>.</p>
         </li>
         <li>
           <h3>Runs nobody needs</h3>
@@ -65,13 +79,14 @@
           <p>Each job bills its own rounded-up minute. Short jobs in a chain can often be one job.</p>
         </li>
       </ul>
+      <p>Want to look first? The free <a href="/actions-audit-site/tools/workflow-checker/">workflow checker</a> reads one file in your browser, and nothing is uploaded.</p>
     </section>
 
     <section class="wrap" id="how" aria-labelledby="how-h">
       <h2 id="how-h">How it works</h2>
       <ol class="steps">
         <li><strong>You buy the audit.</strong> One fixed price, paid by card.</li>
-        <li><strong>You send two files.</strong> Your <code>.github/workflows</code> folder and the usage report from GitHub billing (Settings, Billing and licensing, Usage, Get usage report, 30 days, CSV). Use the <a href="/actions-audit-site/send/">send your files</a> page, or email them to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a> from the address you paid with.</li>
+        <li><strong>You send two files.</strong> Your <code>.github/workflows</code> folder and the detailed usage report from GitHub billing (Settings, Billing and licensing, Usage, Get usage report, last 30 days, CSV). Use the <a href="/actions-audit-site/send/">send your files</a> page, or email them to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a> from the address you paid with.</li>
         <li><strong>You get the report within 5 business days.</strong> Every finding with the workflow it is in, the YAML change that fixes it, what the window cost by runner and by workflow, and the fixes ranked by estimated dollars saved.</li>
       </ol>
     </section>
@@ -89,20 +104,19 @@
       <h2 id="price-h">Price</h2>
       <div class="price-card">
         <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
-        <p class="launch" data-launch hidden>Launch offer: <strong>$390</strong> with the launch code, for a limited time.</p>
         <div data-checkout="audit">
           <p data-checkout-on>
             <a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a>
           </p>
           <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
           <p class="small">After you pay, come back here and <a href="/actions-audit-site/send/">send your two files</a>.</p>
-          <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
         </div>
         <p class="small">Delivered within 5 business days of receiving your files.</p>
         <!-- REFUNDS -->
         <p class="small" data-refunds>Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/actions-audit-site/terms/">Read the terms</a>.</p>
         <!-- /REFUNDS -->
         <p class="small">Minutes saved are estimates, with the method stated beside each figure. The report is not a savings guarantee.</p>
+        <p class="small"><a href="/actions-audit-site/questions/">Questions before you buy</a>: who does the work, when the clock starts, and what happens to your files.</p>
       </div>
       <!-- DEEP DIVE -->
       <!-- /DEEP DIVE -->
@@ -113,7 +127,7 @@
       <ul class="cards">
         <li>
           <h3>A surprise bill</h3>
-          <p>You run a small software business, and GitHub just charged your account for minutes, or your jobs stopped at the limit.</p>
+          <p>You run a small software business, and GitHub just charged your account for minutes, or your jobs stopped at the limit. <a href="/actions-audit-site/guides/minutes-used-up/">What to do today</a>.</p>
         </li>
         <li>
           <h3>Workflows you inherited</h3>
@@ -121,9 +135,10 @@
         </li>
         <li>
           <h3>Many client repos</h3>
-          <p>You run an agency, and every client's pipeline was copied from the last one.</p>
+          <p>You run an agency, and every client's pipeline was copied from the last one. <a href="/actions-audit-site/for-agencies/">For agencies</a>.</p>
         </li>
       </ul>
+      <p class="reader-links">Two pages go further: <a href="/actions-audit-site/for-engineering-managers/">for engineering managers</a>, with what you can hand over and what security has to review, and <a href="/actions-audit-site/for-startups/">for startups</a>, with the free steps to do first.</p>
     </section>
 
     <section class="wrap" aria-labelledby="answers">
@@ -136,7 +151,7 @@
       <h3>How many free GitHub Actions minutes do I get?</h3>
       <p>The included amount is counted in dollars: $12 a month on GitHub Free, $18 on Pro and Team, and $300 on Enterprise Cloud. $12 is about 2,000 Linux minutes or about 193 macOS minutes. Standard runners are free in public repositories.</p>
       <h3>What happens when GitHub Actions minutes run out?</h3>
-      <p>Extra usage is billed to your account, unless a budget or a missing payment method stops it. Then jobs do not start until you raise the budget or the next billing cycle begins. See <a href="/actions-audit-site/guides/minutes-used-up/">what to do today</a>.</p>
+      <p>Extra usage is billed to your account, unless a budget or a missing payment method stops it. Then jobs do not start until you raise the budget, add a payment method, or the next billing cycle begins. See <a href="/actions-audit-site/guides/minutes-used-up/">what to do today</a>.</p>
       <h3>Why are macOS runners so expensive?</h3>
       <p>A standard macOS minute costs about ten times a Linux minute. Only steps that use Apple's tools need one. Tests, linting and Android builds can run on Linux. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs need a Mac</a>.</p>
       <h3>Are self-hosted runners free?</h3>
@@ -146,7 +161,7 @@
       <h3>What does a GitHub Actions audit cost?</h3>
       <p>Actions Audit charges a fixed $590 for one repository. You send your workflow folder and usage report, with no account access. Within 5 business days you get each finding, the YAML change that fixes it, and an estimate of the dollars saved. It is not a savings guarantee.</p>
       <!-- /QUICK ANSWERS -->
-      <p>Work out your own bill with the free <a href="/actions-audit-site/calculator/">cost calculator</a>, or read one of <a href="/actions-audit-site/guides/">14 free guides</a>, each with the change to make. There are <a href="/actions-audit-site/answers/">25 short answers</a> too.</p>
+      <p>Work out your own bill with the free <a href="/actions-audit-site/calculator/">cost calculator</a>, or read one of <a href="/actions-audit-site/guides/">25 free guides</a>, each with the change to make. All six <a href="/actions-audit-site/tools/">free tools</a> run in your browser. There are <a href="/actions-audit-site/answers/">25 short answers</a> too.</p>
     </section>
 
     <section class="wrap band" id="faq" aria-labelledby="faq-h">
@@ -178,13 +193,14 @@
       <!-- /DELIVERY AND REFUNDS -->
       <h3>Do you change my workflows for me?</h3>
       <p>No. The audit is findings only. You get the exact change for each finding and decide what to apply.</p>
+      <p>More on refunds, AI and your files: <a href="/actions-audit-site/questions/">questions before you buy</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

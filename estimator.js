@@ -4,12 +4,24 @@
   "use strict";
   var MAX = 100000000;
 
+  // null when it is not a number. A comma may only stand between groups of three digits,
+  // so 1,5 is refused and never read as 15.
   function minutes(text) {
-    var clean = String(text).replace(/[,\s]/g, "");
+    var clean = String(text).trim();
     if (clean === "") return 0;
-    if (!/^\d+(\.\d+)?$/.test(clean)) return null;
-    var n = Math.ceil(Number(clean)); // a part minute is billed as a whole one
-    return n > MAX ? null : n;
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(clean)) clean = clean.replace(/,/g, "");
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(clean)) return null;
+    return Math.ceil(Number(clean)); // a part minute is billed as a whole one
+  }
+
+  // Why there is no estimate, or "". rows: [{ minutes, larger }]
+  function problem(rows, plan, planName) {
+    if (rows.some(function (r) { return r.minutes === null; })) return "Use whole numbers for minutes, such as 3000 or 3,000.";
+    if (rows.some(function (r) { return r.minutes > MAX; })) return "This page counts up to 100,000,000 minutes for one runner. Enter a smaller number.";
+    if (/^(free|pro)$/.test(plan) && rows.some(function (r) { return r.larger && r.minutes > 0; })) {
+      return "Larger runners need GitHub Team or Enterprise Cloud, so " + planName + " has no bill for them. Change the plan, or empty the larger runner boxes.";
+    }
+    return "";
   }
 
   // rows: [{ label, mills, minutes }], included: dollars a month
@@ -40,21 +52,30 @@
     var plan = form.querySelector("[data-plan]");
     var inputs = [].slice.call(form.querySelectorAll("[data-mills]"));
     var set = function (name, text) { doc.querySelector("[" + name + "]").textContent = text; };
+    function mark(el, bad) { if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
     function run() {
-      var bad = false;
+      var option = plan.options[plan.selectedIndex];
       var rows = inputs.map(function (el) {
-        var n = minutes(el.value);
-        if (n === null) { bad = true; el.setAttribute("aria-invalid", "true"); } else el.removeAttribute("aria-invalid");
-        return { label: el.getAttribute("data-label"), mills: Number(el.getAttribute("data-mills")), minutes: n || 0 };
+        return { label: el.getAttribute("data-label"), mills: Number(el.getAttribute("data-mills")), minutes: minutes(el.value), larger: el.hasAttribute("data-larger") };
       });
+      var wrong = problem(rows, plan.value, option.textContent.split(",")[0]);
+      var typo = false;
+      rows.forEach(function (r, i) {
+        var bad = r.minutes === null || r.minutes > MAX;
+        mark(inputs[i], bad);
+        if (bad) typo = true;
+        // Never leave the box to fix inside a closed section.
+        if (wrong && r.larger && (bad || r.minutes > 0)) inputs[i].closest("details").open = true;
+      });
+      mark(plan, wrong && !typo);
       var body = doc.querySelector("[data-rows]");
       body.textContent = "";
-      if (bad) {
-        set("data-summary", "Use whole numbers for minutes, such as 3000.");
+      if (wrong) {
+        set("data-summary", wrong);
         ["data-total", "data-covered", "data-extra"].forEach(function (k) { set(k, "-"); });
         return;
       }
-      var e = estimate(rows, Number(plan.options[plan.selectedIndex].getAttribute("data-included")));
+      var e = estimate(rows, Number(option.getAttribute("data-included")));
       set("data-summary", summary(e));
       set("data-total", money(e.total));
       set("data-covered", money(e.included));
@@ -80,7 +101,7 @@
     run(); // the browser may have kept numbers from an earlier visit
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { minutes: minutes, estimate: estimate, money: money, summary: summary };
+  if (typeof module === "object" && module.exports) module.exports = { minutes: minutes, problem: problem, estimate: estimate, money: money, summary: summary };
   else if (root.document) {
     if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", function () { start(root.document); });
     else start(root.document);

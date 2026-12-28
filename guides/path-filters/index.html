@@ -10,8 +10,19 @@
   <meta property="og:title" content="Skip GitHub Actions runs that do not need to happen">
   <meta property="og:description" content="A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.">
   <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/path-filters/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Skip GitHub Actions runs that do not need to happen","description":"A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/path-filters/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/path-filters.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Skip GitHub Actions runs that do not need to happen. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skip GitHub Actions runs that do not need to happen">
+  <meta name="twitter:description" content="A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/path-filters.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Skip GitHub Actions runs that do not need to happen","description":"A typo fix in the README should not run your full test suite. How to use path filters in GitHub Actions, and the required check problem to avoid.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/path-filters/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"Skip GitHub Actions runs that do not need to happen","item":"https://mpacarroll.github.io/actions-audit-site/guides/path-filters/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -24,8 +35,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -50,6 +63,7 @@
       - 'packages/shared/**'
       - '.github/workflows/ios.yml'</code></pre>
 <p>Use one or the other for an event, not both. List the shared folders too, and the workflow file itself, or you will change the build without ever testing it.</p>
+<p>On a pull request, GitHub compares all the files the pull request changes, not only the last commit. A docs commit added to a pull request that also changes code still starts the run.</p>
 <h2>The problem with required checks</h2>
 <p>If a workflow is skipped by a path filter, its checks stay pending. When branch protection requires one of them, the pull request cannot be merged.</p>
 <p>The way round it is to let the workflow start, and skip the expensive job inside it. A job skipped by a condition reports success:</p>
@@ -59,31 +73,33 @@
     outputs:
       app: ${{ steps.diff.outputs.app }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: diff
         env:
           BASE: ${{ github.base_ref }}
         run: |
-          files=$(git diff --name-only "origin/$BASE...")
+          files=$(git diff --name-only --no-renames "origin/$BASE...")
           if echo "$files" | grep -qv '\.md$'; then
             echo "app=true" &gt;&gt; "$GITHUB_OUTPUT"
           fi
   test:
     needs: changes
-    if: needs.changes.outputs.app == 'true'
+    if: ${{ !cancelled() &amp;&amp; (needs.changes.result != 'success' || needs.changes.outputs.app == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - run: echo "your tests here"</code></pre>
-<p>This is for the pull request event. The small job still costs a minute, so it is worth it only when the job it skips is much longer.</p>
+<p>Keep the whole condition. If the <code>changes</code> job fails, a shorter one skips the tests, and <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions">GitHub counts a skipped job as passed</a>. This one runs the tests instead. If someone cancels the run before the tests start, they can still show as skipped, so run it again before you merge.</p>
+<p>This is for the pull request event. The small job still costs a minute, so it is worth it only when the job it skips is much longer. Version 7 was the <a href="https://github.com/actions/checkout/releases">latest release of checkout</a> on December 28, 2026.</p>
 <h2>Scheduled runs</h2>
-<p>A job every hour is about 720 runs a month, whether or not anything changed. Once a day is about 30. Start with this one if you find it, because it is a one line change.</p>
+<p>A job every hour is about 720 runs a month, whether or not anything changed. Once a day is about 30. Start with this one if you find it, because it is a one line change. <a href="/actions-audit-site/tools/cron-cost/">See what a cron schedule costs</a>.</p>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
 
     <h2 id="next">Read next</h2>
     <ul>
+      <li><a href="/actions-audit-site/tools/fix-builder/">Build the fixed workflow file</a></li>
       <li><a href="/actions-audit-site/guides/double-runs/">Stop GitHub Actions from running every commit twice</a></li>
       <li><a href="/actions-audit-site/guides/concurrency/">Cancel old GitHub Actions runs with concurrency</a></li>
       <li><a href="/actions-audit-site/guides/caching/">Cache dependencies in GitHub Actions to cut minutes</a></li>
@@ -94,18 +110,18 @@
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p class="small">The audit looks for four things: double runs, runs that do not cancel, hosted macOS and short jobs. Path filter checks are in the free Deep Dive, which you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
       </div>
-      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->
