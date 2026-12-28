@@ -49,7 +49,7 @@
 <h2>Who pays</h2>
 <p>Billing is <a href="https://docs.github.com/en/actions/concepts/billing-and-usage#billing-for-reusable-workflows">always tied to the caller</a>. If the shared file lives in a repository called <code>ci</code> and <code>shop</code> calls it, the minutes count as <code>shop</code>. Keeping the shared file in a public repository does not make a private caller's minutes free.</p>
 <h2>How the two compare</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Cost how the two compare"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="How the two compare"><table>
 <thead><tr><th scope="col">Question</th><th scope="col">Reusable workflow</th><th scope="col">Composite action</th></tr></thead>
 <tbody><tr><td>What it holds</td><td>One or more jobs</td><td>Steps only</td></tr><tr><td>Where it runs</td><td>A runner for each job inside</td><td>The runner of the job that uses it</td></tr><tr><td>Rounding</td><td>Once for each job inside</td><td>None of its own</td></tr><tr><td>Can pick the runner</td><td>Yes</td><td>No</td></tr></tbody>
 </table></div>
