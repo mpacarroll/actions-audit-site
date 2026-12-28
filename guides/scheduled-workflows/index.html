@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What scheduled GitHub Actions workflows cost | Actions Audit</title>
+  <meta name="description" content="A cron job in GitHub Actions runs whether or not anything changed. What each schedule costs a month, and how to skip nights with no new commits.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/scheduled-workflows/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What scheduled GitHub Actions workflows cost">
+  <meta property="og:description" content="A cron job in GitHub Actions runs whether or not anything changed. What each schedule costs a month, and how to skip nights with no new commits.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/scheduled-workflows/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What scheduled GitHub Actions workflows cost","description":"A cron job in GitHub Actions runs whether or not anything changed. What each schedule costs a month, and how to skip nights with no new commits.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/scheduled-workflows/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>What scheduled GitHub Actions workflows cost</h1>
+<p>A scheduled workflow costs its runs in a month, times its minutes, times the runner's price. It runs whether or not anyone pushed code. On Linux a short nightly job costs cents. A job every five minutes, or a long nightly build on macOS, can cost more than the rest of your workflows.</p>
+<h2>What a schedule costs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cost what a schedule costs"><table>
+<thead><tr><th scope="col">Schedule</th><th scope="col">Cron</th><th scope="col" class="num">Runs in 30 days</th><th scope="col" class="num">Cost at 1 Linux minute each</th></tr></thead>
+<tbody><tr><td>Every 5 minutes</td><td><code>*/5 * * * *</code></td><td class="num">8,640</td><td class="num">$51.84</td></tr><tr><td>Every 15 minutes</td><td><code>*/15 * * * *</code></td><td class="num">2,880</td><td class="num">$17.28</td></tr><tr><td>Every hour</td><td><code>17 * * * *</code></td><td class="num">720</td><td class="num">$4.32</td></tr><tr><td>Every night</td><td><code>17 3 * * *</code></td><td class="num">30</td><td class="num">$0.18</td></tr></tbody>
+</table></div>
+<p>This uses the $0.006 list price we checked in December 2026. A job that takes ten seconds still <a href="/actions-audit-site/guides/rounded-minutes/">costs a full minute</a>. Multiply by the real minutes of your job, and by about ten for macOS.</p>
+<h2>How to check it</h2>
+<ul><li>Search <code>.github/workflows</code> for <code>schedule:</code> and list every <code>cron</code> line.</li><li>For each one, write down who reads the result. If there is no name, turn it off.</li><li>Find out who gets the failure emails. GitHub sends them to <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">whoever last changed the cron line</a>, and that person may have left.</li><li>In the Actions tab, open the last 20 scheduled runs. Count the ones that tested the same commit as the night before.</li></ul>
+<p>To turn one off without deleting it:</p>
+<pre><code>gh workflow disable nightly.yml</code></pre>
+<h2>Skip the nights when nothing changed</h2>
+<p>This goes in <code>nightly.yml</code>. A short Linux job compares today's commit with the last scheduled run that passed. The long job starts only if they differ:</p>
+<pre><code>on:
+  schedule:
+    - cron: '17 3 * * 1-5'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.last.outputs.changed }}
+    steps:
+      - id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --workflow nightly.yml --event schedule \
+            --status success --limit 1 --json headSha --jq '.[].headSha')
+          if [ "$last" != "$GITHUB_SHA" ]; then
+            echo "changed=true" &gt;&gt; "$GITHUB_OUTPUT"
+          fi
+  build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/nightly.sh</code></pre>
+<p>If last night failed, tonight runs again, because only a passing run counts.</p>
+<h2>The 60 day rule will not save you</h2>
+<p>GitHub turns off scheduled workflows after <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">60 days with no repository activity</a>, but only in public repositories. Standard runners are free there. In a private repository, where you pay, a forgotten schedule keeps running until someone stops it.</p>
+<h2>Pick a better time</h2>
+<p>Runs can be late when GitHub is busy, and the start of each hour is one of those times. Some may be dropped. Use an odd minute such as 17. Times are in UTC unless you set <code>timezone</code>.</p>
+<h2>When not to skip</h2>
+<ul><li>The job tests something outside the repository, such as a live service. That can break with no commit.</li><li>It looks for new security problems in your dependencies. The list of known problems changes every day.</li><li>It is a backup or a clean up task.</li></ul>
+<p>For these, run less often instead. Ask whether every five minutes is needed, or whether every hour would do.</p>
+<h2>What it is worth</h2>
+<p>A worked example with made-up numbers, not a promise. A 35 minute build runs on macOS every night, at $0.062 a minute.</p>
+<ul><li><strong>Before:</strong> 30 nights is 1,050 minutes, or $65.10 a month.</li><li><strong>Weekdays only:</strong> 22 nights is 770 minutes, or $47.74.</li><li><strong>Weekdays, and skip 8 nights with no new commits:</strong> 14 builds is 490 minutes, or $30.38. The 22 checks on Linux add $0.13. The total is $30.51.</li><li><strong>Difference:</strong> $34.59 a month.</li></ul>
+<p>If the build does not need a Mac, moving it saves more. See <a href="/actions-audit-site/guides/macos-minutes/">macOS minutes</a>. Try your own numbers in the <a href="/actions-audit-site/calculator/">calculator</a>, or read the <a href="/actions-audit-site/sample/">sample report</a>.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/path-filters/">Skip GitHub Actions runs that do not need to happen</a></li>
+      <li><a href="/actions-audit-site/guides/rounded-minutes/">Why short GitHub Actions jobs cost a full minute each</a></li>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p>The audit looks at patterns such as double runs, runs that do not cancel and hosted macOS. A close look at how often scheduled workflows run is part of the <a href="/actions-audit-site/terms/">Deep Dive</a>, a free second review you can ask for if the audit finds nothing.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

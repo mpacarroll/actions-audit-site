@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions Windows runner cost, and how to cut it | Actions Audit</title>
+  <meta name="description" content="A Windows minute costs $0.010 against $0.006 on Linux. How to find the jobs that need Windows, move the rest, and what Windows arm64 runners cost.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/windows-runners/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions Windows runner cost, and how to cut it">
+  <meta property="og:description" content="A Windows minute costs $0.010 against $0.006 on Linux. How to find the jobs that need Windows, move the rest, and what Windows arm64 runners cost.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/windows-runners/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions Windows runner cost, and how to cut it","description":"A Windows minute costs $0.010 against $0.006 on Linux. How to find the jobs that need Windows, move the rest, and what Windows arm64 runners cost.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/windows-runners/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions Windows runner cost, and how to cut it</h1>
+<p>A standard Windows minute costs $0.010. The same minute on Linux costs $0.006, so Windows costs about 1.7 times as much. The way to cut it is to keep Windows for the jobs that need it, and to run those jobs less often.</p>
+<h2>What each runner costs</h2>
+<p>These are <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub's list prices</a>, in US dollars a minute:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: What each runner costs"><table>
+<thead><tr><th scope="col">Runner</th><th scope="col" class="num">Linux</th><th scope="col" class="num">Windows</th></tr></thead>
+<tbody><tr><td>2-core x64, standard</td><td class="num">$0.006</td><td class="num">$0.010</td></tr><tr><td>2-core arm64, standard</td><td class="num">$0.005</td><td class="num">$0.010</td></tr><tr><td>4-core x64, larger</td><td class="num">$0.012</td><td class="num">$0.022</td></tr><tr><td>4-core arm64, larger</td><td class="num">$0.008</td><td class="num">$0.014</td></tr></tbody>
+</table></div>
+<p>The standard Windows arm64 runner costs the same as x64, so moving to it does not lower the price of a minute. It helps the bill only if your job finishes sooner. Among larger runners, arm64 is cheaper: 4 cores at $0.014, not $0.022. Those need a Team or Enterprise Cloud plan. See <a href="/actions-audit-site/guides/larger-runners/">when a larger runner costs less</a>.</p>
+<p>Standard runners, Windows included, are <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage">free in public repositories</a>. All of this is about private ones.</p>
+<h2>How to check it</h2>
+<ul><li>Search your workflow files for <code>windows-</code>. Look in <code>runs-on:</code> and in every <code>matrix:</code>.</li><li>In the <a href="/actions-audit-site/guides/usage-report/">usage report</a>, total the Windows minutes by <code>workflow_path</code>.</li><li>For each Windows job, ask what would fail on Linux. If nobody knows, try it on a branch.</li></ul>
+<h2>Which jobs need Windows</h2>
+<p>Keep these on Windows:</p>
+<ul><li>Building an installer, or signing a Windows program.</li><li>Code for .NET Framework, and desktop interfaces made for Windows.</li><li>Tests of paths, file locks, the registry or services on Windows.</li></ul>
+<p>These can usually move: linting, type checks, documentation, and unit tests of code that does not touch the system.</p>
+<p>Some jobs have to be on Linux anyway. Docker container actions, job containers and service containers <a href="https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers">need an Ubuntu runner</a> if GitHub hosts it.</p>
+<h2>The fix</h2>
+<p>Run the cheap checks on Linux first. Start Windows only if they pass, and only on <code>main</code>:</p>
+<pre><code>on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+  installer:
+    needs: checks
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run build:installer</code></pre>
+<p>Two things often break in the move. Steps written for PowerShell need <code>shell: pwsh</code> on Linux, or a rewrite for Bash. File names that differ only in capital letters are different files on Linux.</p>
+<h2>When not to do it</h2>
+<ul><li><strong>Your users are on Windows and your code touches the system.</strong> A bug found after the merge can cost more than the minutes. Keep a Windows test on pull requests that change that code.</li><li><strong>The job is short.</strong> Moving a job that bills one minute saves $0.004 a run. Splitting a job in two to move half of it can cost more, because <a href="/actions-audit-site/guides/rounded-minutes/">each job is rounded up</a>.</li></ul>
+<h2>A worked example</h2>
+<p>This is a made-up team, not a promise: 600 runs a month, all on Windows. Each run has lint (2 billed minutes), documentation (1), unit tests (6) and an installer (5), so 14 minutes.</p>
+<ul><li><strong>Before:</strong> 600 x 14 x $0.010 = $84.00.</li><li><strong>Move all but the installer to Linux:</strong> 9 x $0.006 is $0.054, and 5 x $0.010 is $0.050. 600 x $0.104 = $62.40.</li><li><strong>Also build the installer only on <code>main</code>, 100 of the 600 runs:</strong> 600 x $0.054 is $32.40, and 100 x $0.050 is $5.00. Total $37.40.</li></ul>
+<p>Moving the jobs saves $21.60 a month. Running the installer less often saves another $25.00. This assumes each job takes as long on Linux as on Windows, so time yours.</p>
+<p>Try your own numbers in <a href="/actions-audit-site/calculator/">the calculator</a>, or see how the <a href="/actions-audit-site/sample/">sample report</a> ranks fixes by dollars.</p>
+
+    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/macos-minutes/">Why GitHub Actions bills macOS at ten times Linux</a></li>
+      <li><a href="/actions-audit-site/guides/larger-runners/">When a larger GitHub Actions runner costs less</a></li>
+      <li><a href="/actions-audit-site/guides/matrix-builds/">What a GitHub Actions matrix build really costs</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
