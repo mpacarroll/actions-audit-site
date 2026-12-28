@@ -54,7 +54,7 @@
 <pre><code>jobs:
   ios:
     runs-on: [self-hosted, macOS]</code></pre>
-<p>Move one job, watch it for a week, then decide about the next.</p>
+<p>Move one job, watch it for a week, then decide about the next. We moved <a href="/actions-audit-site/our-own-runs/#mac">our own iOS tests</a>, and that page says what we did not measure.</p>
 <h2>What changes when you host</h2>
 <ul><li><strong>Nothing is cleaned up for you.</strong> A hosted runner starts from a clean image each time. Yours keeps files from the last job, so clean the workspace at the start.</li><li><strong>Jobs wait for the machine.</strong> If the runner is offline, the job stays queued, and it fails after 24 hours.</li><li><strong>It runs one job at a time.</strong> Four pull requests at once means a queue.</li><li><strong>You update it.</strong> Xcode, the system and the tools are yours to keep current.</li></ul>
 <h2>The safety rule</h2>

@@ -8,6 +8,7 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 
 - [What you get and the price](https://mpacarroll.github.io/actions-audit-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/actions-audit-site/sample/): a full report made from synthetic files
+- [Our own GitHub Actions runs: 35 of 99 were repeats](https://mpacarroll.github.io/actions-audit-site/our-own-runs/): We counted one day in our own repository: 35 of 99 runs checked a commit twice. The line we added, what it was worth, and how to check yours.
 - [GitHub Actions costs, for engineering managers](https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/): Your team's GitHub Actions bill as a task list: what an audit checks, what you can hand to an engineer, what security has to review, and when not to buy.
 - [GitHub Actions costs for startups: free steps first](https://mpacarroll.github.io/actions-audit-site/for-startups/): Four free steps for a founder with a growing GitHub Actions bill, a sum that shows when $590 is worth it, and what happens after you pay.
 - [Terms](https://mpacarroll.github.io/actions-audit-site/terms/): the full terms

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our own GitHub Actions runs: 35 of 99 were repeats | Actions Audit</title>
+  <meta name="description" content="We counted one day in our own repository: 35 of 99 runs checked a commit twice. The line we added, what it was worth, and how to check yours.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/our-own-runs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our own GitHub Actions runs: 35 of 99 were repeats">
+  <meta property="og:description" content="We counted one day in our own repository: 35 of 99 runs checked a commit twice. The line we added, what it was worth, and how to check yours.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/our-own-runs/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/our-own-runs.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Our own GitHub Actions runs: 35 of 99 were repeats. A bar of the 99 runs of one check in one day: 64 first checks and 35 repeats. Our own repository, not a customer's.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our own GitHub Actions runs: 35 of 99 were repeats">
+  <meta name="twitter:description" content="We counted one day in our own repository: 35 of 99 runs checked a commit twice. The line we added, what it was worth, and how to check yours.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/our-own-runs.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Our own runs","item":"https://mpacarroll.github.io/actions-audit-site/our-own-runs/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/">Actions Audit</a> / Our own runs</p>
+    <h1>Our own GitHub Actions runs: 35 of 99 were repeats</h1>
+    <p class="lede">On one busy day, 35 of the 99 runs of one check tested a commit that the same check had already tested. One missing branch filter caused it, and one added line fixed it.</p>
+    <p>This was our own private repository, not a customer's. Your result will differ.</p>
+
+    <h2 id="figures">What we counted and what we worked out</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Our figures and where each one comes from"><table>
+      <thead><tr><th scope="col">Figure</th><th scope="col">Kind</th><th scope="col">Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">99 runs, 35 of them repeats</th><td>Counted</td><td>One check in one repository on September 14, 2026, before the fix.</td></tr>
+        <tr><th scope="row">2 runs, no repeats</th><td>Counted</td><td>The same check on September 16, after the fix. There was one change that day: one run for its pull request and one for the merge.</td></tr>
+        <tr><th scope="row">35 minutes, $0.21</th><td>Worked out</td><td>35 repeats at one minute each, at the Linux list price. Not a bill.</td></tr>
+        <tr><th scope="row">1,443 macOS minutes</th><td>Counted</td><td>One full run of an iOS test matrix in another of our repositories. Not a month.</td></tr>
+        <tr><th scope="row">$89.47</th><td>Worked out</td><td>Those minutes at the macOS list price. Not a line from an invoice.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">List prices are from GitHub's <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a>, which also says that each job is rounded up to a whole minute.</p>
+
+    <h2 id="change">The line we added</h2>
+    <p>Before, the check ran on every push to every branch, and again for the pull request:</p>
+    <pre><code>on:
+  push:
+  pull_request:</code></pre>
+    <p>After, a push starts it only on the main branch:</p>
+    <pre><code>on:
+  push:
+    branches: [main]
+  pull_request:</code></pre>
+    <p>It works because a new commit on a branch with an open pull request is two events, a push and a pull request update. Each one starts its own run. With the filter, the pull request run does the checking, and the merge to <code>main</code> is still checked by the push.</p>
+    <p>The run you keep is the more useful one. GitHub <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request">runs pull request checks against the merged result</a>, not the branch alone.</p>
+
+    <h2 id="worth">What it was worth</h2>
+    <p>Very little money. The check takes seconds, which GitHub rounds up to a minute, so 35 repeats come to 35 minutes, or $0.21. Thirty days as busy as that one would be 1,050 minutes, or $6.30, and we do not expect every day to be that busy.</p>
+    <p>We did not even pay that. GitHub was stopping our jobs before their first step that day, so we counted runs, not billed minutes.</p>
+    <p>The two days had different amounts of work, so compare the share of repeats, not the number of runs. That share is what carries over. About one run in three was a repeat, and it costs more when the workflow is slow. A made-up example: if each run took 20 minutes, the same 35 repeats would be 700 minutes, or $4.20, in one day.</p>
+
+    <h2 id="check">Check your own in five minutes</h2>
+    <ol class="steps">
+      <li>Open each file in <code>.github/workflows</code> and look under <code>on:</code>. If it lists both <code>push</code> and <code>pull_request</code>, and <code>push</code> has no <code>branches</code> line, you have the pattern.</li>
+      <li>In the Actions tab, click that workflow and find a branch that had a pull request open. Two runs for one commit, one from the push and one from the pull request, is the repeat.</li>
+      <li>To count them, use <a href="https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history">GitHub's command line tool</a> in your copy of the repository. Put your own file name in place of <code>ci.yml</code>:
+<pre><code>gh run list --workflow ci.yml --limit 100 --json headSha,event --jq '
+  map(select(.event == "push" or .event == "pull_request"))
+  | "\(length) runs, \(length - (unique_by(.headSha) | length)) repeats"'</code></pre></li>
+      <li>Add the <code>branches</code> line, with your own main branch name. After a week, count again and compare the share of repeats, not the number of runs.</li>
+    </ol>
+
+    <h2 id="limits">When it will not help</h2>
+    <ul>
+      <li><strong>You rely on checks before a pull request exists.</strong> With the filter, a branch with no pull request is not checked.</li>
+      <li><strong>The pull request has a merge conflict.</strong> GitHub does not start pull request runs until the conflict is resolved.</li>
+      <li><strong>The minutes are already free.</strong> GitHub does not charge for standard runners in public repositories. You would save waiting time, not money.</li>
+      <li><strong>The cost is somewhere else.</strong> If one slow job or a macOS runner is most of your bill, start there. The <a href="/actions-audit-site/guides/usage-report/">usage report</a> shows which.</li>
+    </ul>
+
+    <h2 id="mac">Our macOS run, and what it does not show</h2>
+    <p>One full run of an iOS test matrix used 1,443 minutes on GitHub's Macs. At $0.062 a minute that is $89.47 for a single run. We moved those tests to a Mac we own, so the line changed from this:</p>
+    <pre><code>runs-on: macos-latest</code></pre>
+    <p>to this:</p>
+    <pre><code>runs-on: [self-hosted, macOS]</code></pre>
+    <p>GitHub does not charge for minutes on your own machine, so its charge for that run is now $0. The run is not free. There is the Mac, the electricity, the updates, and the days it is offline. We have not measured those, so we do not claim a net saving.</p>
+    <p>Do this on private repositories only. GitHub says self-hosted runners should <a href="https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners">almost never be used for public repositories</a>, because anyone can open a pull request that runs code on your machine. Our guide to <a href="/actions-audit-site/guides/self-hosted-vs-hosted/">self-hosted runners</a> has the sum to do first.</p>
+
+    <h2 id="buy-or-not">Would we have needed an audit for this?</h2>
+    <p>No. A leak this size does not justify $590, and the check above is free. Under about $100 a month, use the <a href="/actions-audit-site/guides/">guides</a>. An audit is for a larger bill, spread over several workflows, that nobody can explain.</p>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
