@@ -63,7 +63,7 @@
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre>
     <p>Without it, pushing three quick fixes to a pull request runs the whole workflow three times to the end.</p>
-    <p>The last line leaves runs on <code>main</code> alone, because canceling one can stop a deploy halfway.</p>
+    <p>The last line lets a run on <code>main</code> finish once it has started, because canceling one can stop a deploy halfway.</p>
 
     <h2>Check every workflow, not just one</h2>
     <p>Each file in <code>.github/workflows</code> has its own trigger. A repository often has the fix in its main CI file and the old pattern in a lint, test or build file copied from somewhere else.</p>
