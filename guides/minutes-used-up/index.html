@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="GitHub Actions minutes used up: what to do today">
   <meta name="twitter:description" content="Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.">
   <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/minutes-used-up.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions minutes used up: what to do today","description":"Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions minutes used up: what to do today","description":"Jobs stopped because the included GitHub Actions usage ran out? How to get builds moving again today, and how to stop it happening next month.","datePublished":"2026-12-27","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"GitHub Actions minutes used up: what to do today","item":"https://mpacarroll.github.io/actions-audit-site/guides/minutes-used-up/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
@@ -35,28 +35,99 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
-        <a href="/actions-audit-site/questions/">Questions</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap legal">
     <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
     <h1>GitHub Actions minutes used up: what to do today</h1>
-<p>Your plan includes a monthly amount of Actions usage. When it runs out, one of two things happens: extra usage is billed to your account, or jobs stop because a budget or a missing payment method blocks it.</p>
-<h2>How much you had</h2>
-<p>GitHub counts the included amount in dollars, and each minute is taken out of it at the runner's price. When we checked (December 2026), GitHub Free included $12 a month, Pro and Team $18, and Enterprise Cloud $300.</p>
-<p>That goes a long way on Linux and not far on macOS. Twelve dollars is about 2,000 minutes on a standard Linux runner, or about 193 minutes on a standard macOS one. The amount resets at the start of each billing cycle.</p>
-<h2>Get moving again today</h2>
-<ul><li><strong>Look at the budget first.</strong> In billing settings, open Budgets and alerts. If the Actions budget is set to stop usage at its limit, raise the limit or wait for the next cycle.</li><li><strong>Stop what you do not need.</strong> Disable scheduled workflows and any iOS build that runs on every push. In the Actions tab, open the workflow and choose Disable workflow.</li><li><strong>Cancel what is running.</strong> Old runs on old commits still use minutes.</li><li><strong>Use a machine you own.</strong> Self-hosted runners do not draw from the included amount. On a private repository, one Linux box or a spare Mac can take the job today:<p>jobs:</p><pre><code>build:
-  runs-on: [self-hosted, linux]</code></pre></li><li><strong>Skip a run by hand.</strong> Put <code>[skip ci]</code> in the commit message for a change that needs no build. It works for the push and pull request events only. If a check is required on the pull request, the merge stays blocked until a commit runs it.</li></ul>
-<h2>Stop it happening next month</h2>
-<ul><li>Get the <a href="/actions-audit-site/guides/usage-report/">usage report</a> and find the workflow that used the most.</li><li>Cancel superseded runs with a <a href="/actions-audit-site/guides/concurrency/">concurrency rule</a>.</li><li>Limit push runs to your main branch, so a pull request does not <a href="/actions-audit-site/guides/double-runs/">run everything twice</a>.</li><li>Turn on the included usage alerts. GitHub emails you at 90% and at 100%.</li></ul>
-<h2>One thing not to do</h2>
-<p>Do not make a private repository public to get free minutes, unless you meant to publish the code. Standard runners are free there, but so is everybody's view of your source and its history.</p>
+    <p class="lede">A budget, a payment method or the calendar is holding your jobs. Checking all three takes about ten minutes, and you need nothing from us to do it.</p>
+    <p><strong>What we sell will not unblock you today.</strong> Our audit takes up to 5 business days. It explains why the minutes went and what to change so next month is different. Get your jobs running first.</p>
+    <p>You need to be the owner of the personal account, or an owner or billing manager of the organization that owns the repository. If you are not, send that person this page.</p>
 
-    <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
+    <h2 id="now">The next ten minutes</h2>
+    <ol class="steps">
+      <li><strong>Check the payment method.</strong> Click your profile picture, open Settings (for an organization, that organization's settings), then Billing &amp; Licensing, then Payment information. With no valid payment method, GitHub blocks usage once the included amount is gone. With one, extra usage is charged to it, so do step 2 before you walk away. If a payment failed, fix that first: GitHub says a payment can take up to 24 hours to process.</li>
+      <li><strong>Look at every budget, not just the Actions one.</strong> On the same menu, open Budgets and alerts. A budget with <strong>Stop usage when budget limit is reached</strong> ticked blocks jobs when it is spent. Usage can count toward several budgets at once, and any one of them can stop you. Find the one at its limit, open the menu beside it, choose Edit, and raise it. The table below shows what a few dollars buys.</li>
+      <li><strong>Cancel what you do not need.</strong> In the Actions tab, open each queued or running job on an old commit and choose Cancel workflow. Otherwise the money you just added goes to those first.</li>
+      <li><strong>Switch off what can wait.</strong> Open a scheduled or optional workflow, open its menu, and choose Disable workflow. This stops new runs. It does not cancel runs already going, so do step 3 as well. You can turn it back on later.</li>
+      <li><strong>Skip a run by hand.</strong> Put <code>[skip ci]</code> in the commit message for a change that needs no build. It works for the push and pull request events only. If a check is required on the pull request, the merge stays blocked until a commit runs it.</li>
+      <li><strong>Re-run the one job that matters.</strong> If it starts, you are done for today.</li>
+    </ol>
+
+    <h3>What a raised budget buys</h3>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="What a raised budget buys">
+      <table>
+        <thead><tr><th scope="col">Budget added</th><th scope="col" class="num">Linux minutes at $0.006</th><th scope="col" class="num">Windows minutes at $0.010</th><th scope="col" class="num">macOS minutes at $0.062</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">$10</th><td class="num">1,666</td><td class="num">1,000</td><td class="num">161</td></tr>
+          <tr><th scope="row">$25</th><td class="num">4,166</td><td class="num">2,500</td><td class="num">403</td></tr>
+          <tr><th scope="row">$50</th><td class="num">8,333</td><td class="num">5,000</td><td class="num">806</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Standard runners in a private repository, at GitHub's list prices, rounded down.</p>
+
+    <h2 id="no-money">If you cannot raise the budget</h2>
+    <h3>Run the job on a machine you own</h3>
+    <p>Self-hosted runners do not use the included amount. In the repository, open Settings, Actions, Runners, and choose New self-hosted runner. GitHub shows the commands to paste into that machine. The token in them expires after an hour. Then change one line in the workflow:</p>
+    <pre><code>runs-on: [self-hosted, linux]</code></pre>
+    <p>On a Mac, use <code>[self-hosted, macOS]</code>.</p>
+    <p>Do this for private repositories only. GitHub warns that on a public repository, a stranger's pull request could run code on your machine. The machine also has to be on and connected: a job with no runner waits, then fails after 24 hours.</p>
+    <h3>Run the release by hand</h3>
+    <p>If one build has to go out today, run the commands from the workflow's <code>run:</code> lines on your own computer. It is not elegant, and it needs nobody's permission.</p>
+    <h3>Wait for the reset</h3>
+    <p>For metered products such as Actions, GitHub's billing period starts at 00:00 UTC on the first of each month, and the included amount resets then. That can be a different day from the one your card is charged on. If it is the 30th, waiting may be the right answer.</p>
+
+    <h2 id="does-not-work">What will not help today</h2>
+    <ul>
+      <li><strong>Moving a job from a Mac to Linux.</strong> An Actions budget that is spent blocks every GitHub-hosted runner, whatever the system. The move makes the next budget last longer, and it does not start a job now.</li>
+      <li><strong>Creating a new, bigger budget next to the old one.</strong> The one that is spent still blocks you. Edit that one.</li>
+      <li><strong>Making the repository public.</strong> Standard runners are free there, and so is everybody's view of your code and its history.</li>
+    </ul>
+
+    <h2 id="still-stuck">Still blocked</h2>
+    <p>If the payment method is good and no budget is at its limit, the account's billing may be locked. GitHub says a failed card check, for example while raising a budget, can lock a personal account's billing and block Actions, even on the Free plan. Save your payment details again to trigger a new check. If the billing page shows nothing to fix, ask GitHub Support to review the billing lock. We cannot see or change your account, so we cannot help with that part.</p>
+
+    <h2 id="why">Then find out why it happened</h2>
+    <p>The included amount is in dollars, so how far it goes depends on the runner.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="What each plan includes">
+      <table>
+        <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Included a month</th><th scope="col" class="num">All on Linux</th><th scope="col" class="num">All on macOS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Free</th><td class="num">$12</td><td class="num">2,000 min</td><td class="num">193 min</td></tr>
+          <tr><th scope="row">Pro and Team</th><td class="num">$18</td><td class="num">3,000 min</td><td class="num">290 min</td></tr>
+          <tr><th scope="row">Enterprise Cloud</th><td class="num">$300</td><td class="num">50,000 min</td><td class="num">4,838 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Start with three checks. <a href="/actions-audit-site/guides/usage-report/">Download the usage report</a> and look for:</p>
+    <ul>
+      <li><strong>Mac minutes.</strong> One 20 minute iOS build costs $1.24, so ten of them pass the Free plan's $12. See <a href="/actions-audit-site/guides/macos-minutes/">which jobs need a Mac</a>.</li>
+      <li><strong>Every commit running twice.</strong> A workflow set to run on both push and pull request does this. See <a href="/actions-audit-site/guides/double-runs/">the two-line fix</a>.</li>
+      <li><strong>Old runs finishing for nothing.</strong> Push three times and three runs complete. See <a href="/actions-audit-site/guides/concurrency/">the rule that cancels them</a>.</li>
+    </ul>
+    <p>Last, turn on the emails GitHub sends at 90% and 100% of the included amount. They are under Budgets and alerts, in Included usage alerts.</p>
+
+    <h2 id="who-not">Should you buy the audit?</h2>
+    <p>Probably not, if this is your first time running out. The most an audit could ever save is your whole Actions bill, and no audit does that. Here is the best case, with every dollar gone:</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Best case payback">
+      <table>
+        <thead><tr><th scope="col">You pay GitHub for Actions</th><th scope="col" class="num">Months to earn back $590, at the very best</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nothing beyond your plan</th><td class="num">Never</td></tr>
+          <tr><th scope="row">$30 a month</th><td class="num">20</td></tr>
+          <tr><th scope="row">$100 a month</th><td class="num">6</td></tr>
+          <tr><th scope="row">$300 a month</th><td class="num">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Real savings are smaller, so real payback is longer. Under about $100 a month, use the free guides above. The audit makes sense when jobs keep stopping, the bill is a few hundred dollars a month, and nobody can say which workflow is doing it.</p>
+
 
     <h2 id="next">Read next</h2>
     <ul>
@@ -73,10 +144,22 @@
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
       </div>
       <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
+
+    <h2 id="sources">Where the facts come from</h2>
+    <p class="small">We read these pages on December 28, 2026, in the source files GitHub publishes for them. Prices and settings change, so check the page before you act on a number.</p>
+    <ul class="small">
+      <li><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Actions billing</a></li>
+      <li><a href="https://docs.github.com/en/billing/how-tos/set-up-budgets">Setting up budgets</a></li>
+      <li><a href="https://docs.github.com/en/billing/concepts/budgets-and-alerts">Budgets and alerts</a></li>
+      <li><a href="https://docs.github.com/en/billing/concepts/billing-cycles">Billing cycles</a></li>
+      <li><a href="https://docs.github.com/en/billing/how-tos/troubleshooting/locked-account">Unlocking a locked account</a></li>
+      <li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Actions runner pricing</a></li>
+      <li><a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">Disabling and enabling a workflow</a></li>
+      <li><a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners">Adding self-hosted runners</a></li>
+    </ul>
   </main>
   <footer class="site-footer">
     <div class="wrap">

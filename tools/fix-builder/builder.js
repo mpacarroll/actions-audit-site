@@ -132,12 +132,12 @@
   function concurrencyLines(o) {
     return [
       "concurrency:",
-      "  group: ${{ github.workflow }}-${{ github.ref }}",
+      "  group: ${{ github.workflow }}-${{ " + (o.deploys ? "" : "github.ref == " + literal("refs/heads/" + o.branch) + " && github.run_id || ") + "github.ref }}",
       "  # Saves money: a new push stops the run for the older commit.",
       o.deploys
         ? "  # Only pull request runs are stopped, so a deploy is never cut off halfway."
-        : "  # Runs on your main branch are left to finish.",
-      "  cancel-in-progress: ${{ " + (o.deploys ? "github.event_name == 'pull_request'" : "github.ref != " + literal("refs/heads/" + o.branch)) + " }}"
+        : "  # Each run on your main branch has a group of its own, so none is stopped.",
+      o.deploys ? "  cancel-in-progress: ${{ github.event_name == 'pull_request' }}" : "  cancel-in-progress: true"
     ];
   }
 

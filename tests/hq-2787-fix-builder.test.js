@@ -79,7 +79,9 @@ test("every combination is valid YAML with the right structure", { skip: noYaml 
 
     if (f.cancel) {
       assert.equal(doc.concurrency["cancel-in-progress"], c.deploys === "yes"
-        ? "${{ github.event_name == 'pull_request' }}" : "${{ github.ref != 'refs/heads/main' }}", say);
+        ? "${{ github.event_name == 'pull_request' }}" : "true", say);
+      assert.equal(doc.concurrency.group, c.deploys === "yes" ? "${{ github.workflow }}-${{ github.ref }}"
+        : "${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}", say);
     }
     assert.deepEqual(Object.keys(doc.jobs), (gated ? ["changes"] : []).concat("test", c.deploys === "yes" ? "deploy" : []), say);
     for (const job of Object.values(doc.jobs)) {
@@ -135,7 +137,7 @@ test("typed text comes back out of the YAML unchanged", { skip: noYaml }, () => 
     const lit = "'refs/heads/" + branch.replace(/'/g, "''") + "'";
     assert.deepEqual(docs[i].on.push.branches, [branch]);
     assert.ok(docs[i].jobs.deploy.if.endsWith("github.ref == " + lit + " }}"), docs[i].jobs.deploy.if);
-    assert.equal(docs[i + branches.length].concurrency["cancel-in-progress"], "${{ github.ref != " + lit + " }}");
+    assert.equal(docs[i + branches.length].concurrency.group, "${{ github.workflow }}-${{ github.ref == " + lit + " && github.run_id || github.ref }}");
   });
   assert.deepEqual(docs[docs.length - 2].on.push["paths-ignore"], paths);
   assert.deepEqual(docs[docs.length - 1].on.push.paths, paths.concat(".github/workflows/ci.yml"));

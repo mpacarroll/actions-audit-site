@@ -249,7 +249,10 @@
 
   // ---- The check ----------------------------------------------------------------------
 
-  var FIX_CANCEL = "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}";
+  // The rule on /guides/concurrency/: a new push cancels the old run, and main is never canceled.
+  var FIX_CANCEL = "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}\n  cancel-in-progress: true";
+  // With no pull request event the point is the waiting run, so main keeps its group.
+  var FIX_QUEUE = "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}";
 
   // Guides are paths on this site. Every code here has one, and a test opens each.
   var GUIDES = {
@@ -383,9 +386,9 @@
       if (!blocks.length) add("NO-CANCEL", pr ? 1 : 2, "Old runs keep going after a new commit", "The whole workflow, which has no `concurrency:` block",
         pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it. If the workflow deploys or publishes, set `cancel-in-progress: false` instead, so a deploy is never cut in half."
           : "When several commits land close together, each one runs to the end. A concurrency group lets a newer run take the place of one that is still waiting. If the workflow deploys or publishes, set `cancel-in-progress: false`.",
-        FIX_CANCEL);
+        pr ? FIX_CANCEL : FIX_QUEUE);
       else if (/github\.(run_id|run_number|sha)/.test(group) && !/\|\|/.test(group)) add("NO-CANCEL", pr ? 1 : 2, "The concurrency group never matches an older run", "`concurrency:` at the top of the file",
-        "The group name contains a value that is new for every run or commit, so no run ever cancels another. Name the group after the branch.", FIX_CANCEL);
+        "The group name contains a value that is new for every run or commit, so no run ever cancels another. Name the group after the branch.", pr ? FIX_CANCEL : FIX_QUEUE);
       else if (pr && !cancels) add("NO-CANCEL", 2, "New commits wait for the old run instead of canceling it", "The `concurrency:` block, which does not set `cancel-in-progress`",
         "Runs take turns, so the run for the older commit still finishes and is still billed. Leave it this way if the workflow deploys. Otherwise let the new run cancel the old one.", FIX_CANCEL);
     }

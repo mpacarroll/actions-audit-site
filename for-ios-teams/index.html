@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GitHub Actions costs for iPhone app teams | Actions Audit</title>
   <meta name="description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
-  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for/ios-teams/">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/for-ios-teams/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GitHub Actions costs for iPhone app teams">
   <meta property="og:description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
-  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for/ios-teams/">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/for-ios-teams/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-ios-teams.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions costs for iPhone app teams. A bar of the minutes in the made-up sample report: ios-build.yml 2,580, ci.yml 2,304, e2e.yml 960.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions costs for iPhone app teams">
+  <meta name="twitter:description" content="Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/for-ios-teams.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"GitHub Actions costs for iPhone app teams","item":"https://mpacarroll.github.io/actions-audit-site/for-ios-teams/"}]}</script>
   <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/actions-audit-site/style.css">
   <script src="/actions-audit-site/config.js" defer></script>
   <script src="/actions-audit-site/checkout.js" defer></script>
@@ -23,8 +34,10 @@
       <nav aria-label="Main">
         <a href="/actions-audit-site/#how">How it works</a>
         <a href="/actions-audit-site/sample/">Sample report</a>
-        <a href="/actions-audit-site/#price">Price</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
         <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
       </nav>
     </div>
   </header>
@@ -72,8 +85,8 @@
 
     <h2 id="change">The change itself</h2>
     <pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   checks:
@@ -111,10 +124,10 @@ jobs:
       <p>Send your workflow folder and your usage report. The report shows what your Mac minutes cost by workflow, the jobs that ran on a Mac, runs that fired twice or were never canceled, and the YAML change for each. No certificates, profiles or app source: please do not send them.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
-        <p class="notice" data-checkout-test hidden>Test mode: no card is charged.</p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
       </div>
       <p class="small">No account access and no login. Delivered within 5 business days of receiving your files. Savings are estimates, not a guarantee.</p>
-      <p class="small">Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/actions-audit-site/terms/">Read the terms</a>.</p>
+      <p class="small">Refunds: a full refund if you cancel before delivery, if we have not delivered within 10 business days of complete intake, or if the audit cannot be run with the files you have. If the audit finds nothing, you get a free Deep Dive on the same repository instead. <a href="/actions-audit-site/terms/">Read the terms</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
     </div>
 
     <h2 id="sources">Where the facts come from</h2>
@@ -131,7 +144,7 @@ jobs:
   <footer class="site-footer">
     <div class="wrap">
       <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
-      <p><a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
       <!-- CONTACT -->
       <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
       <!-- /CONTACT -->

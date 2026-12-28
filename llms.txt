@@ -2,21 +2,27 @@
 
 > A fixed-price audit of one repository's GitHub Actions bill. $590, paid once. Within 5 business days you get a written report: what each workflow costs, what causes it, the exact YAML change for each fix, and an estimate of the dollars saved.
 
-Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files, the workflow folder and the usage report. There is no account access and no login. Savings are estimates, not a guarantee. On a bill under about $100 a month, the free guides are the better deal. Prices in the guides were read in GitHub's documentation on 2026-12-27, and GitHub changes them.
+Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files, the workflow folder and the usage report. There is no account access and no login. Savings are estimates, not a guarantee. On a bill under about $100 a month, the free guides are the better deal. Prices in the guides were read in GitHub's documentation on 2026-12-28, and GitHub changes them.
 
 ## The service
 
 - [What you get and the price](https://mpacarroll.github.io/actions-audit-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/actions-audit-site/sample/): a full report made from synthetic files
+- [Questions before you buy](https://mpacarroll.github.io/actions-audit-site/questions/): refunds, when the clock starts, who does the work, what files are sent and when they are deleted
 - [GitHub Actions costs, for engineering managers](https://mpacarroll.github.io/actions-audit-site/for-engineering-managers/): Your team's GitHub Actions bill as a task list: what an audit checks, what you can hand to an engineer, what security has to review, and when not to buy.
 - [GitHub Actions costs for startups: free steps first](https://mpacarroll.github.io/actions-audit-site/for-startups/): Four free steps for a founder with a growing GitHub Actions bill, a sum that shows when $590 is worth it, and what happens after you pay.
-- [Questions before you buy](https://mpacarroll.github.io/actions-audit-site/questions/): refunds, when the clock starts, who does the work, what files are sent and when they are deleted
+- [GitHub Actions costs for iPhone app teams](https://mpacarroll.github.io/actions-audit-site/for-ios-teams/): Which steps of an iOS workflow need a Mac on GitHub Actions, a worked cost example with the sums shown, and who should not pay for an audit.
+- [GitHub Actions costs for agencies with many repositories](https://mpacarroll.github.io/actions-audit-site/for-agencies/): Client repositories often share one copied pipeline. A free check to find it, how to pick the one repository worth auditing, and how to copy the fix.
 - [Terms](https://mpacarroll.github.io/actions-audit-site/terms/): the full terms
 
 ## Tools and answers
 
 - [GitHub Actions cost calculator](https://mpacarroll.github.io/actions-audit-site/calculator/): Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.
+- [GitHub Actions usage report reader](https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/): Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.
+- [GitHub Actions cron schedule: next runs and cost](https://mpacarroll.github.io/actions-audit-site/tools/cron-cost/): Paste a cron line from a GitHub Actions workflow. See it in plain words, the next five runs, and what it costs a month. Nothing leaves your browser.
 - [GitHub Actions workflow checker](https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/): Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.
+- [GitHub Actions workflow fix builder](https://mpacarroll.github.io/actions-audit-site/tools/fix-builder/): Tick what is wasting minutes and get the exact workflow YAML: cancel old runs, stop double runs, path filters, timeouts and caching. Free, in your browser.
+- [GitHub Actions runner picker: is a larger runner worth it?](https://mpacarroll.github.io/actions-audit-site/tools/runner-picker/): Enter one job's time and see how fast a larger, arm64 or self-hosted GitHub Actions runner must finish to cost no more. Free, and nothing leaves your browser.
 - [Short answers](https://mpacarroll.github.io/actions-audit-site/answers/): 25 common questions about GitHub Actions costs
 
 ## Guides
@@ -48,4 +54,5 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 ## Optional
 
 - [All guides](https://mpacarroll.github.io/actions-audit-site/guides/): one list of every guide
+- [All free tools](https://mpacarroll.github.io/actions-audit-site/tools/): one list of every tool
 - [Privacy and subprocessors](https://mpacarroll.github.io/actions-audit-site/privacy/): who handles the files a buyer sends, and when they are deleted
