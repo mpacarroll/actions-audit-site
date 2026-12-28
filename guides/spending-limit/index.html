@@ -40,7 +40,7 @@
 <h2>Should it stop, or only warn?</h2>
 <p><strong>Stop</strong> protects you from a runaway workflow. It also means nobody can ship a fix when the limit is hit, and that tends to happen on a busy day.</p>
 <p><strong>Warn</strong> keeps builds running, and relies on somebody reading the email.</p>
-<p>A fair middle: a stop budget well above a normal month, with the alerts on, going to someone who will act.</p>
+<p>A fair middle: a stop budget well above a normal month, with the alerts on, going to someone who will act. If coding agents push to your repositories, check <a href="/actions-audit-site/guides/coding-agents/">the other five settings</a> too.</p>
 <h2>Two traps</h2>
 <ul><li><strong>A new budget starts from today.</strong> It does not count what you used earlier in the month, so the first bill can still go over.</li><li><strong>Budgets overlap.</strong> If a budget on Actions and a budget on one runner type both apply, whichever runs out first stops the jobs. GitHub recommends not doubling them up.</li></ul>
 <h2>A budget does not lower the bill</h2>
