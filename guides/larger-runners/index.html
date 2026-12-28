@@ -73,7 +73,7 @@
 <p>Made up, not a promise: a build takes 14 minutes 20 seconds on standard Linux, 500 times a month. On either 4-core runner it takes 8 minutes 40.</p>
 <ul><li><strong>Standard:</strong> 15 x $0.006 = $0.090 a run, $45.00 a month.</li><li><strong>4-core arm64:</strong> 9 x $0.008 = $0.072 a run, $36.00 a month. It saves $9.00.</li><li><strong>4-core x64:</strong> 9 x $0.012 = $0.108 a run, $54.00 a month. It costs $9.00 more.</li></ul>
 <p>The x64 runner would have to bill 7 minutes to win. You might still choose it: $9.00 buys about 47 hours less waiting. That is a fair trade, but it is not a saving.</p>
-<p>Work out the standard cost in <a href="/actions-audit-site/calculator/">the calculator</a>. The <a href="/actions-audit-site/sample/">sample report</a> shows how a runner change is written up.</p>
+<p>Work out the standard cost in <a href="/actions-audit-site/calculator/">the calculator</a>. The <a href="/actions-audit-site/sample/">sample report</a> shows how findings are ranked by dollars.</p>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
 
@@ -89,6 +89,7 @@
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p>The audit looks at patterns such as double runs, runs that do not cancel and hosted macOS. A close look at runner size is part of the <a href="/actions-audit-site/terms/">Deep Dive</a>, a free second review you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
