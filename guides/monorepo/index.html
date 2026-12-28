@@ -59,14 +59,14 @@ jobs:
     outputs:
       apps: ${{ steps.pick.outputs.apps }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: pick
         env:
           BASE: ${{ github.base_ref }}
         run: |
-          files=$(git diff --name-only "origin/$BASE...")
+          files=$(git diff --name-only --no-renames "origin/$BASE...")
           if echo "$files" | grep -qE '^(packages/|\.github/|package)'; then
             list=$(ls apps)
           else
@@ -87,7 +87,7 @@ jobs:
       run:
         working-directory: apps/${{ matrix.app }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm test
   ci-ok:
@@ -103,10 +103,10 @@ jobs:
           esac</code></pre>
 <p>GitHub documents this pattern of <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#using-an-output-to-define-two-matrices">using one job's output as another job's matrix</a>. Folder names with spaces will break this script.</p>
 <h2>Shared folders</h2>
-<p>A change in <code>packages/</code> can break any app, so the script then lists them all. The same goes for root files that start with <code>package</code>, and for the workflows. Miss a shared folder and a broken app can pass. If you are unsure about a folder, put it in the shared list.</p>
+<p>A change in <code>packages/</code> can break any app, so the script then lists them all. The same goes for root files that start with <code>package</code>, and for the workflows. The <code>--no-renames</code> flag matters too. Without it, a file moved out of <code>packages/</code> is listed only at its new place, so the shared change is missed. Miss a shared folder and a broken app can pass. If you are unsure about a folder, put it in the shared list.</p>
 <h2>Required checks</h2>
 <p>Require only <code>ci-ok</code>. The names of the matrix jobs change with every pull request, so they make poor required checks.</p>
-<p>The <code>always()</code> matters. When a job fails, the jobs that need it are skipped, and <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks">a skipped job reports success</a>. Without it, a failed test could look like a pass. This job runs every time and fails if anything before it failed.</p>
+<p>The <code>always()</code> matters. When a job fails, the jobs that need it are skipped, and <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks">a skipped job reports success</a>. Without it, a failed test could look like a pass. This job runs every time and fails if anything before it failed, the <code>changes</code> job included. Do not require <code>changes</code> or the test jobs in its place.</p>
 <p>This file is for the <code>pull_request</code> event, because <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context"><code>github.base_ref</code> is empty for a push</a>. Run every app on <code>main</code> in a second workflow, to catch what the list missed.</p>
 <h2>When not to do it</h2>
 <ul><li><strong>The tests are short.</strong> Every matrix job is <a href="/actions-audit-site/guides/rounded-minutes/">rounded up to a whole minute</a>. Eight packages at 20 seconds each fit in one job of about three minutes.</li><li><strong>Most changes touch shared code.</strong> You pay for the extra jobs and still run everything.</li></ul>
