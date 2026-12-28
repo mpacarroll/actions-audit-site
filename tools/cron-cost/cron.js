@@ -20,6 +20,7 @@
     "@daily": "0 0 * * *", "@midnight": "0 0 * * *", "@hourly": "0 * * * *"
   };
   var MAX_LINES = 20;
+  var SHORTEST = 5; // GitHub starts a schedule once every 5 minutes at most
 
   function fail(message) { throw new Error(message); }
 
@@ -87,8 +88,12 @@
     var f = parts.map(function (p, i) { return field(p, FIELDS[i]); });
     var cron = { text: clean, timezone: timezone || "", minute: f[0], hour: f[1], dom: f[2], month: f[3], dow: f[4] };
     if (cron.timezone) zone(cron.timezone);
-    cron.times = [];
-    cron.hour.list.forEach(function (h) { cron.minute.list.forEach(function (m) { cron.times.push(h * 60 + m); }); });
+    // written: every time of day in the line. times: the ones that are 5 minutes or more after
+    // the last one kept, which is the most GitHub can start. Everything is counted from times.
+    cron.written = [];
+    cron.hour.list.forEach(function (h) { cron.minute.list.forEach(function (m) { cron.written.push(h * 60 + m); }); });
+    var kept = -Infinity;
+    cron.times = cron.written.filter(function (t) { if (t - kept < SHORTEST) return false; kept = t; return true; });
     // Two day fields: when both are set, a day that matches either one counts. A field that
     // starts with * is not "set", which is how common cron programs read it.
     cron.either = !cron.dom.star && !cron.dow.star;
@@ -100,12 +105,13 @@
   function read(text) {
     var src = String(text).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, "\"").replace(/[\u2010-\u2015]/g, "-").split(/\r?\n/);
     var live = src.filter(function (l) { return l.trim() && l.trim().charAt(0) !== "#"; });
-    var KEY = /(?:^|[\s{,\-])["']?cron["']?\s*:\s*(?:"([^"]*)"|'([^']*)'|([^}]*))/;
+    var KEY = /(?:^|[\s{,\-])["']?cron["']?\s*:\s*(?:&[^\s,{}\[\]]+\s+)?(?:"([^"]*)"|'([^']*)'|([^}]*))/;
     var ZONE = /(?:^|[\s{,\-])["']?timezone["']?\s*:\s*(?:"([^"]*)"|'([^']*)'|([^\s},]*))/;
     var pick = function (m) { return (m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3].replace(/\s#.*$/, "")).trim(); };
     var yaml = live.some(function (l) { return KEY.test(l); });
     var items = [];
     if (yaml) {
+      if (live.some(function (l) { return /^ *\t/.test(l) && (KEY.test(l) || ZONE.test(l) || /schedule\s*:/.test(l)); })) fail("These lines are indented with tabs, and YAML does not allow that, so GitHub cannot read the file. Use spaces.");
       var item = null;
       live.forEach(function (l) {
         if (/^\s*-/.test(l)) item = null;
@@ -166,7 +172,7 @@
   function perMonth(cron, flip) { return cycle(cron, flip).days * cron.times.length; }
 
   function shortestGap(cron) {
-    var t = cron.times, gap = Infinity;
+    var t = cron.written, gap = Infinity;
     for (var i = 1; i < t.length; i++) gap = Math.min(gap, t[i] - t[i - 1]);
     return cycle(cron).inRow ? Math.min(gap, t[0] + 1440 - t[t.length - 1]) : gap;
   }
@@ -253,7 +259,7 @@
 
   function when(cron) {
     var m = cron.minute.list, h = cron.hour.list, all = h.length === 24;
-    if (!all && cron.times.length <= 6) return "at " + and(cron.times.map(clock));
+    if (!all && cron.written.length <= 6) return "at " + and(cron.written.map(clock));
     if (all && m.length === 1) return m[0] ? "at " + m[0] + (m[0] === 1 ? " minute" : " minutes") + " past every hour" : "at the start of every hour";
     var step = m.length > 1 ? m[1] - m[0] : 0;
     var even = step && m[0] === 0 && 60 % step === 0 && m.length === 60 / step && m.every(function (v, i) { return v === i * step; });
@@ -285,7 +291,7 @@
     var out = [];
     if (!perMonth(cron)) { out.push("This date never comes, so the schedule never runs. Check the day and the month."); return out; }
     var gap = shortestGap(cron);
-    if (gap < 5) out.push("Some of these runs are " + gap + (gap === 1 ? " minute" : " minutes") + " apart. GitHub's shortest interval is once every 5 minutes. The numbers here count every time as written, so expect fewer runs." + (cron.minute.list.length === 60 ? " Every 5 minutes is written */5." : ""));
+    if (gap < SHORTEST) out.push("Some of these runs are " + gap + (gap === 1 ? " minute" : " minutes") + " apart. GitHub's shortest interval is once every 5 minutes. So on each day, the numbers here leave out any time less than 5 minutes after the last one counted. GitHub does not say which times it skips." + (cron.minute.list.length === 60 ? " Every 5 minutes is written */5." : ""));
     if (cron.either) out.push("Both day fields are set, so it runs when either one matches, not only when both do. That is the standard cron rule. GitHub's page links to the standard and does not repeat the rule.");
     if (cron.unclear) out.push("Both day fields are set and at least one starts with *. Common cron programs then need both to match, and that is counted here. GitHub does not say which way it reads this. If it runs when either matches, a typical month is " + many(perMonth(cron, true), "run") + ". A plain list of days is safer.");
     if (cron.dow.text === "*" && cron.dom.list[0] > 28) out.push("Months without a day " + cron.dom.list[0] + " are skipped" + (cron.dom.list.length > 1 ? " or have fewer runs." : "."));
@@ -302,16 +308,29 @@
 
   // ---- Money ----
 
+  // null when it is not a number. A comma may only stand between groups of three digits,
+  // so 1,5 is refused and never read as 15.
+  function plainNumber(text) {
+    var t = String(text).trim();
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
+    return /^(\d+(\.\d+)?|\.\d+)$/.test(t) ? Number(t) : null;
+  }
   function wholeMinutes(text) {
-    var clean = String(text).replace(/[,\s]/g, "");
-    if (!/^\d+(\.\d+)?$/.test(clean)) return null;
-    var n = Math.ceil(Number(clean)); // GitHub rounds each job up to a whole minute
-    return n >= 1 && n <= 10000 ? n : null;
+    var n = plainNumber(text);
+    return n ? Math.ceil(n) : null; // GitHub rounds each job up to a whole minute
   }
   function wholeJobs(text) {
-    var clean = String(text).replace(/[,\s]/g, "");
-    if (!/^\d+$/.test(clean)) return null;
-    return Number(clean) >= 1 && Number(clean) <= 1000 ? Number(clean) : null;
+    var n = plainNumber(text);
+    return n >= 1 && n <= 1000 && n === Math.floor(n) ? n : null;
+  }
+  // What is wrong with the minutes, or "". limit: when GitHub stops a job on this runner.
+  function minutesProblem(n, limit) {
+    if (n === null) return "Use a number above 0, such as 3 or 1.5. Part minutes round up.";
+    return n > limit ? "This runner stops a job at " + limit + " minutes. Enter the time for one job, not the whole month." : "";
+  }
+  // Larger runners do not exist on GitHub Free and GitHub Pro.
+  function planProblem(plan, larger) {
+    return larger && /^(free|pro)$/.test(plan) ? "Larger runners need GitHub Team or Enterprise Cloud. Change the plan or the runner." : "";
   }
   // The same rounding and format as money() in estimator.js, except under half a cent.
   function money(mills) {
@@ -385,13 +404,16 @@
       try { crons = read(el.cron.value); } catch (e) { message = e.message; }
       problem("cron", message);
       var minutes = wholeMinutes(el.minutes.value), jobs = wholeJobs(el.jobs.value);
-      problem("minutes", minutes === null ? "Use a number from 1 to 10,000. Part minutes round up." : "");
+      var option = el.runner.options[el.runner.selectedIndex];
+      var long = minutesProblem(minutes, Number(option.getAttribute("data-limit")) || 360);
+      var wrongPlan = planProblem(el.plan.value, option.hasAttribute("data-larger"));
+      problem("minutes", long);
+      problem("plan", wrongPlan);
       problem("jobs", jobs === null ? "Use a whole number from 1 to 1,000." : "");
-      var ok = crons && minutes !== null && jobs !== null;
+      var ok = crons && !long && !wrongPlan && jobs !== null;
       $("data-results").hidden = !ok;
       if (!ok) { $("data-summary").textContent = "Fix the marked box to see the cost."; return; }
 
-      var option = el.runner.options[el.runner.selectedIndex];
       var job = { minutes: minutes, jobs: jobs, mills: Number(option.getAttribute("data-mills")) };
       var included = Number(el.plan.options[el.plan.selectedIndex].getAttribute("data-included")) * 1000;
       var now = Date.now(), end = now + 30 * DAY, exact = 0, typical = 0;
@@ -469,7 +491,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = { parse: parse, read: read, perMonth: perMonth, next: next, countBetween: countBetween, describe: describe, notes: notes, suggest: suggest, shortestGap: shortestGap, wholeMinutes: wholeMinutes, wholeJobs: wholeJobs, money: money, number: number, cost: cost };
+    module.exports = { parse: parse, read: read, perMonth: perMonth, next: next, countBetween: countBetween, describe: describe, notes: notes, suggest: suggest, shortestGap: shortestGap, wholeMinutes: wholeMinutes, wholeJobs: wholeJobs, minutesProblem: minutesProblem, planProblem: planProblem, money: money, number: number, cost: cost };
   } else if (root.document) {
     if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", function () { start(root.document); });
     else start(root.document);

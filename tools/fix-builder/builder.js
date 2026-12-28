@@ -241,6 +241,10 @@
     maven: "mvn -B verify", gradle: "./gradlew build", go: "go test ./..."
   };
 
+  // What the test step is known to write. Nothing else in the full workflow builds anything.
+  var OUTPUT = { maven: /^target(\/|$)/, gradle: /^build(\/|$)/ };
+  function builds(o) { return Boolean(OUTPUT[o.manager] && OUTPUT[o.manager].test(o.artifactPath)); }
+
   function placeholder(what) {
     return ["# This fails until you replace it, so an empty job can never look like a pass.", "- run: echo \"Put your " + what + " commands here\" && exit 1"];
   }
@@ -401,6 +405,9 @@
     if (o.manager === "pnpm") add("pnpm needs a version.", "The pnpm step fails if package.json has no packageManager line for pnpm. Add the line, or give the step a version.");
     if (o.manager === "yarn") add("This is written for Yarn 1.", "On Yarn 2 or newer, use yarn install --immutable in place of --frozen-lockfile.");
     if (o.manager === "go" && !o.fixes.cache) add("Go is cached anyway.", "setup-go turns its own cache on unless you set cache: false.");
+    if (o.fixes.retention && !builds(o)) {
+      add("Nothing in the full workflow builds " + o.artifactPath + ".", "It installs, tests and then uploads. If your tests do not create " + o.artifactPath + ", add your build command before the upload step. The upload action only warns when it finds no files, so the job would still pass with nothing stored.");
+    }
     if (o.fixes.retention) {
       add("After " + o.retention + " days the uploaded files are gone.", "Keep anything you ship, or must keep by law or contract, somewhere else. If a matrix runs this job several times, give each upload its own name.");
     }
@@ -431,7 +438,10 @@
     if (o.fixes.timeout) test = test.concat(indent(timeoutLines(o), 2));
     test.push("  steps:", "    - uses: " + USES.checkout);
     test = test.concat(indent(setupSteps(o), 4), indent(testSteps(o), 4));
-    if (o.fixes.retention) test = test.concat(indent(uploadSteps(o), 4));
+    if (o.fixes.retention) {
+      if (!builds(o)) test.push("    # Add your build command here, unless the tests already create " + o.artifactPath + ".");
+      test = test.concat(indent(uploadSteps(o), 4));
+    }
 
     var lines = ["name: CI", ""].concat(onLines(o), "");
     if (o.fixes.cancel) lines = lines.concat(concurrencyLines(o), "");

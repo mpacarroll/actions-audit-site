@@ -35,7 +35,7 @@ const KNOWN = [
   ["0 0 */2 * *", "2027-02-01", "2027-03-01", 14, "1, 3, ... 27"],
   ["0 0 10-20/5 * *", "2027-01-01", "2027-02-01", 3, "10, 15 and 20"],
   ["10-30/7 * * * *", "2027-01-01", "2027-01-02", 72, "minutes 10, 17 and 24"],
-  ["*/7 * * * *", "2027-01-01", "2027-01-02", 216, "0, 7, ... 56 is nine an hour"],
+  ["*/7 * * * *", "2027-01-01", "2027-01-02", 193, "0, 7, ... 56 is nine in the first hour, then 0 comes 4 minutes after 56, so eight in each of 23 hours"],
   ["0 */5 * * *", "2027-01-01", "2027-01-02", 5, "0, 5, 10, 15 and 20"],
   ["0 9-17 * * 1-5", "2027-02-01", "2027-03-01", 180, "nine hours, 20 weekdays"],
   ["0 0 1,15 * 1", "2027-02-01", "2027-03-01", 4, "Mondays 1, 8, 15, 22 already hold both dates"],
@@ -165,7 +165,7 @@ test("prices, plans and money format are the calculator's", () => {
   const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
   const calc = read("calculator/index.html"), page = read("tools/cron-cost/index.html");
   const theirs = [...calc.matchAll(/data-mills="(\d+)" data-label="([^"]*)"/g)].map((m) => `${m[2]} ${m[1]}`);
-  const ours = [...page.matchAll(/<option data-mills="(\d+)">(.*), \$([\d.]+) a minute</g)].map((m) => {
+  const ours = [...page.matchAll(/<option(?: data-larger| data-limit="15")? data-mills="(\d+)">(.*), \$([\d.]+) a minute</g)].map((m) => {
     assert.equal(Number(m[3]) * 1000, Number(m[1]));
     return `${m[2]} ${m[1]}`;
   });
