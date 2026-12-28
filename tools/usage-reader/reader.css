@@ -1,0 +1,45 @@
+/* The usage report reader (hq#2785). Colors come from the site's own variables, so light
+   and dark both follow. One series, one color: the bar is never the only place a value is. */
+.ur-drop { border: 2px dashed var(--line); border-radius: 8px; background: var(--surface); padding: 20px 16px; margin: 0 0 16px; }
+.ur-drop.ur-over { border-style: solid; border-color: var(--accent); }
+.ur-drop label { display: block; font-weight: 600; margin-bottom: 8px; }
+.ur-drop input { display: block; width: 100%; font: inherit; color: var(--ink); min-height: 44px; }
+.ur-drop input::file-selector-button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 18px; margin-right: 12px; border-radius: 6px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.ur-drop p { margin: 12px 0 0; }
+.ur-drop input:focus-visible, .ur-choices input:focus-visible, .table-wrap:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ur-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.ur-error { border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); padding: 14px 16px; overflow-wrap: anywhere; }
+#ur-title:focus { outline: none; }
+.ur-notes { border-left: 4px solid var(--line); margin: 0 0 16px; padding: 4px 12px; list-style: none; }
+.ur-notes li + li { margin-top: 8px; }
+.ur-notes li, .ur-from { overflow-wrap: anywhere; }
+.ur-facts { padding-left: 24px; }
+.ur-facts li { margin-bottom: 14px; overflow-wrap: anywhere; }
+.ur-sum { display: block; color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.ur-choices { margin: 28px 0 8px; }
+.ur-choices div { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.ur-choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.ur-choices input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.ur-view { margin: 28px 0 0; }
+.ur-view h3 { font-size: 1.15rem; margin: 0; }
+.ur-view > .small { margin: 0 0 12px; }
+.ur-bars { list-style: none; margin: 0 0 8px; padding: 0; }
+.ur-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: end; margin-bottom: 14px; }
+.ur-name { overflow-wrap: anywhere; }
+.ur-note { display: block; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+th.ur-name { min-width: 11rem; font-weight: 600; }
+.ur-value { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ur-track { grid-column: 1 / -1; display: block; height: 12px; }
+.ur-bar { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.ur-readout { margin: 0 0 8px; font-weight: 600; }
+.ur-columns { display: flex; height: 140px; border-bottom: 1px solid var(--line); }
+.ur-slot { flex: 1 1 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; min-width: 0; }
+.ur-slot:hover { background: var(--code-bg); }
+.ur-col { display: block; width: 100%; max-width: 24px; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.ur-none { min-height: 0; }
+.ur-ends { display: flex; justify-content: space-between; margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.ur-view details { margin: 4px 0 0; }
+.ur-view tr { vertical-align: top; }
+@media (forced-colors: active) {
+  .ur-bar, .ur-col { background: CanvasText; forced-color-adjust: none; }
+}
