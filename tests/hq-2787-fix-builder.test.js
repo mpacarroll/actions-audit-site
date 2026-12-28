@@ -78,10 +78,9 @@ test("every combination is valid YAML with the right structure", { skip: noYaml 
     if (gated) assert.equal(doc.on.pull_request, "", "a required check must always start: " + say);
 
     if (f.cancel) {
-      assert.equal(doc.concurrency["cancel-in-progress"], c.deploys === "yes"
-        ? "${{ github.event_name == 'pull_request' }}" : "true", say);
-      assert.equal(doc.concurrency.group, c.deploys === "yes" ? "${{ github.workflow }}-${{ github.ref }}"
-        : "${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}", say);
+      assert.deepEqual(doc.concurrency, c.deploys === "yes"
+        ? { group: "${{ github.workflow }}-${{ github.ref }}", "cancel-in-progress": "${{ github.event_name == 'pull_request' }}" }
+        : { group: "${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}", "cancel-in-progress": "true" }, say);
     }
     assert.deepEqual(Object.keys(doc.jobs), (gated ? ["changes"] : []).concat("test", c.deploys === "yes" ? "deploy" : []), say);
     for (const job of Object.values(doc.jobs)) {
@@ -258,6 +257,9 @@ test("the right warnings appear", () => {
   assert.match(titles(input({ deploys: "yes" }, ["paths"])), /does not deploy/);
   assert.match(titles(input({}, ["cancel"])), /If this file deploys anything/);
   assert.match(titles(input({}, ["cancel"])), /still runs twice/);
+  const queue = (on) => build(input({ deploys: "yes" }, on)).warnings.find((w) => /^Deploys take turns/.test(w.title)).text;
+  assert.match(queue(["cancel"]), /not tested or deployed on its own/);
+  assert.match(queue(["timeout"]), /can deploy after a newer one/);
   assert.match(titles(input({ language: "other" }, ["cache"])), /lock file path/);
 });
 
