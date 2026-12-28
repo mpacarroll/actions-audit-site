@@ -83,7 +83,7 @@
   cancel-in-progress: true</code></pre></li>
       <li><strong>Run the job on a Mac you already own.</strong> A self-hosted runner on your own Mac does not use hosted minutes:
     <pre><code>runs-on: [self-hosted, macOS]</code></pre>
-      Keep it on private repositories only, because a self-hosted runner runs whatever code a workflow gives it.</li>
+      Keep it on private repositories only, because a self-hosted runner runs whatever code a workflow gives it. We did this with <a href="/actions-audit-site/our-own-runs/#mac">our own iOS tests</a>.</li>
     </ol>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
