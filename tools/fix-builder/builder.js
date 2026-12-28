@@ -129,15 +129,25 @@
     return lines;
   }
 
+  // GitHub keeps one waiting run in a group, and a newer run takes its place. So with no deploy,
+  // each run on the main branch gets a group of its own and every commit there is tested. With a
+  // deploy, those runs share a group and take turns, so an older commit cannot deploy last.
   function concurrencyLines(o) {
+    if (o.deploys) {
+      return [
+        "concurrency:",
+        "  group: ${{ github.workflow }}-${{ github.ref }}",
+        "  # Saves money: a new push to a pull request stops the run for the older commit.",
+        "  # Other runs take turns, so a deploy is never cut off. A newer run replaces one still waiting.",
+        "  cancel-in-progress: ${{ github.event_name == 'pull_request' }}"
+      ];
+    }
     return [
       "concurrency:",
-      "  group: ${{ github.workflow }}-${{ github.ref }}",
-      "  # Saves money: a new push stops the run for the older commit.",
-      o.deploys
-        ? "  # Only pull request runs are stopped, so a deploy is never cut off halfway."
-        : "  # Runs on your main branch are left to finish.",
-      "  cancel-in-progress: ${{ " + (o.deploys ? "github.event_name == 'pull_request'" : "github.ref != " + literal("refs/heads/" + o.branch)) + " }}"
+      "  # Each run on the branch you merge into has its own group, so every commit there is tested.",
+      "  group: ${{ github.workflow }}-${{ github.ref == " + literal("refs/heads/" + o.branch) + " && github.run_id || github.ref }}",
+      "  # Saves money: anywhere else, a new push stops the run for the older commit.",
+      "  cancel-in-progress: true"
     ];
   }
 
@@ -363,12 +373,11 @@
       add("Check every other place this file deploys from.", "Only pull request runs are canceled here. If your file also deploys previews from pull requests, give that job its own group and cancel-in-progress: false, or move it to its own workflow file.");
     }
     if (o.deploys) {
-      add("Deploys take turns, and one can be passed over.", "One deploy waits in line by default. If a newer one arrives, it takes that place and the older waiting one is canceled. That is fine when the newest commit contains the older ones.");
+      add("Deploys take turns, and one can be passed over.", o.fixes.cancel
+        ? "Runs on " + o.branch + " go one at a time, and a running deploy is never stopped. One run waits in line. If a newer one arrives, the waiting one is canceled, so that commit is not tested or deployed on its own. The newer commit normally contains it."
+        : "A running deploy is never stopped. One deploy waits in line, and a newer one takes its place. Tests still run side by side, so an older commit with slow tests can deploy after a newer one. Tick \"Old runs keep going after a new push\" to make whole runs take turns.");
     } else if (o.fixes.cancel) {
-      add("If this file deploys anything, change your answer above.", "Canceling a deploy halfway can leave a server in pieces. Answer Yes to the deploy question and only pull request runs are canceled.");
-    }
-    if (o.fixes.cancel && !o.deploys) {
-      add("Runs on " + o.branch + " wait for each other.", "The one that is running always finishes. Only one waits in line, so with several quick merges a commit in the middle may never get its own run.");
+      add("If this file deploys anything, change your answer above.", "This version can cancel a deploy that runs from a pull request, a tag or another branch, and it lets two merges deploy at the same time. Answer Yes to the deploy question to get the version for deploys.");
     }
     if (o.fixes.double) {
       add("A branch with no pull request is no longer tested.", "Its first run starts when you open the pull request, a draft included. Tags stop starting this workflow too. If you release from tags, add a tags line under push or keep releases in their own file.");
