@@ -124,6 +124,7 @@ runs-on: ubuntu-latest
     <p>The $590 audit reads the whole workflow folder next to the usage report, puts an estimated dollar figure on the fixes, and ranks them. If your bill is under about $100 a month, <a href="/actions-audit-site/guides/audit-or-do-it-yourself/">do it yourself</a> with this page and the guides.</p>
     <div data-checkout="audit">
       <p class="cta-row"><a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a> <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span></p>
+      <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
     </div>
 
     <h2 id="checks">What it checks for</h2>
@@ -132,7 +133,7 @@ runs-on: ubuntu-latest
       <li><a href="/actions-audit-site/guides/macos-minutes/">Hosted Macs</a>, <a href="/actions-audit-site/guides/bill-too-high/">Windows</a> and <a href="/actions-audit-site/answers/#larger-runner">larger runners</a></li>
       <li><a href="/actions-audit-site/guides/path-filters/">Schedules</a> that run more than once a day</li>
       <li><a href="/actions-audit-site/guides/ci-cost-audit-checklist/">A matrix</a> that starts six jobs or more</li>
-      <li><a href="/actions-audit-site/guides/concurrency/">Old runs that are not canceled</a></li>
+      <li><a href="/actions-audit-site/guides/concurrency/">Old runs that are not canceled</a>, and runs on the main branch that are</li>
       <li><a href="/actions-audit-site/guides/path-filters/">No path filter</a>, so a change to the docs runs everything</li>
       <li><a href="/actions-audit-site/guides/caching/">Packages</a> and <a href="/actions-audit-site/guides/caching/">Docker layers</a> that are not cached</li>
       <li><a href="/actions-audit-site/answers/#six-hours">No time limit</a>, or one over two hours</li>

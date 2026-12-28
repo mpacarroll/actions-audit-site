@@ -282,9 +282,27 @@
   function fixCancel(branch) {
     return "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref == " + asText("refs/heads/" + branch) + " && github.run_id || github.ref }}\n  cancel-in-progress: true";
   }
-  // With no pull request event the point is the waiting run, so the main branch keeps one group.
-  function fixQueue(branch) {
-    return "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != " + asText("refs/heads/" + branch) + " }}";
+  // For pushes to a fixed list of branches only, where a group for each run would do nothing.
+  var FIX_QUEUE = "# one run goes and one waits; a newer run takes the place of the waiting one.\n# leave this out if every run matters\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: false";
+
+  // Contexts that are empty on a push, and ones that are the same for every push to one branch.
+  var EMPTY_ON_PUSH = /^github\.(head_ref|base_ref|event\.number|event\.pull_request\.(number|head\.ref))$/;
+  var BRANCH = /^github\.ref(_name)?$/;
+  var FIXED = /^github\.(workflow|workflow_ref|repository|event_name)$/;
+
+  // True only when every push to a branch surely gets the same group, named after the branch.
+  // Each expression has to be plain contexts joined by ||. Anything else is not guessed at.
+  function groupsByBranch(group) {
+    var sure = true, branch = false;
+    var rest = group.replace(/\$\{\{([\s\S]*?)\}\}/g, function (all, expr) {
+      var used = expr.split("||").map(function (c) { return c.trim().toLowerCase(); })
+        .filter(function (c) { return !EMPTY_ON_PUSH.test(c); })[0];
+      if (used === undefined) return "";
+      if (BRANCH.test(used)) branch = true;
+      else if (!FIXED.test(used)) sure = false;
+      return "";
+    });
+    return sure && branch && rest.indexOf("${{") < 0;
   }
 
   // Guides are paths on this site. Every code here has one, and a test opens each.
@@ -295,6 +313,7 @@
     "SCHEDULE": ["/guides/path-filters/", "Skip runs that do not need to happen"],
     "MATRIX": ["/guides/ci-cost-audit-checklist/", "The CI cost checklist"],
     "NO-CANCEL": ["/guides/concurrency/", "Cancel old runs"],
+    "MAIN-CANCEL": ["/guides/concurrency/", "Keep every run on the main branch"],
     "WINDOWS": ["/guides/bill-too-high/", "Find the cause of a high bill"],
     "NO-PATHS": ["/guides/path-filters/", "Skip runs that do not need to happen"],
     "NO-CACHE": ["/guides/caching/", "Cache dependencies"],
@@ -421,14 +440,27 @@
       var blocks = [top].concat(jobs.map(function (j) { return j.job.concurrency; })).filter(function (c) { return c !== undefined && c !== null; });
       var group = isMap(top) ? text(top.group) : text(top);
       var cancels = blocks.some(function (c) { return isMap(c) && !off(c["cancel-in-progress"]); });
+      var everywhere = pr || reach === "all", fix = everywhere ? fixCancel(branch) : FIX_QUEUE;
+      var turns = "use `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: " + (pr ? "${{ github.event_name == 'pull_request' }}" : "false") + "` instead, so deploys take turns and none is cut in half. If several are waiting, GitHub keeps only the newest.";
+      var queue = "This block lets one run go and one wait. A newer run takes the place of the one waiting, so that commit may never be tested by itself. If every run matters, leave the block out.";
       if (!blocks.length) add("NO-CANCEL", pr ? 1 : 2, "Old runs keep going after a new commit", "The whole workflow, which has no `concurrency:` block",
-        pr ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on `" + branch + "` finish. If the workflow deploys or publishes, use `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` instead, so deploys take turns and none is cut in half. If several are waiting, GitHub keeps only the newest." + rename
-          : "When several commits land close together, each one runs to the end. A concurrency group lets a newer run take the place of one that is still waiting. If the workflow deploys or publishes, set `cancel-in-progress: false`." + rename,
-        pr ? fixCancel(branch) : fixQueue(branch));
+        everywhere ? "When someone pushes again, the run for the older commit still finishes, although nobody needs its result. This stops it, and still lets every run on `" + branch + "` finish. If the workflow deploys or publishes, " + turns + rename
+          : "When several commits land close together, each one runs to the end. " + queue,
+        fix);
       else if (/github\.(run_id|run_number|sha)/.test(group) && !/\|\|/.test(group)) add("NO-CANCEL", pr ? 1 : 2, "The concurrency group never matches an older run", "`concurrency:` at the top of the file",
-        "The group name contains a value that is new for every run or commit, so no run ever cancels another. Name the group after the branch." + rename, pr ? fixCancel(branch) : fixQueue(branch));
+        "The group name contains a value that is new for every run or commit, so no run ever cancels another. " + (everywhere ? "Name the group after the branch." + rename : "If every run matters, that is fine, and you can leave the block out. " + queue.replace("This block", "The one below").replace(/ If every run matters.*$/, "")), fix);
       else if (pr && !cancels) add("NO-CANCEL", 2, "New commits wait for the old run instead of canceling it", "The `concurrency:` block, which does not set `cancel-in-progress`",
         "Runs take turns, so the run for the older commit still finishes and is still billed. Leave it this way if the workflow deploys. Otherwise let the new run cancel the old one." + rename, fixCancel(branch));
+
+      // Said only when it is certain: the block is the whole file's, it always cancels, a push to
+      // the main branch starts the file, and some job there runs without a condition.
+      var always = isMap(top) && /^true$/i.test(text(top["cancel-in-progress"]));
+      var onMain = push && (reach === "all" || (named && list(on.push.branches).map(text).indexOf(named) >= 0)) &&
+        !(isMap(on.push) && list(on.push.branches).some(function (b) { return text(b).charAt(0) === "!"; }));
+      var runsThere = Object.keys(doc.jobs).some(function (id) { var j = doc.jobs[id]; return isMap(j) && !has(j, "if") && !has(j, "needs"); });
+      if (everywhere && always && onMain && runsThere && groupsByBranch(group)) add("MAIN-CANCEL", 2, "A new push to the main branch cancels the run before it", "`concurrency:` at the top of the file",
+        "Every push to `" + branch + "` gets the same group name, and `cancel-in-progress` is `true`. So when two commits land close together, the run for the first is stopped, and that commit may never be tested by itself. If only the newest commit matters to you, leave it. This version still cancels old runs elsewhere, and lets every run on `" + branch + "` finish. If the workflow deploys or publishes, " + turns + rename,
+        fixCancel(branch));
     }
 
     if (kinds.windows) add("WINDOWS", 2, "It runs on Windows", names(kinds.windows.ids) + ", on " + labelsOf("windows"),

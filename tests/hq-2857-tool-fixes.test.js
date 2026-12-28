@@ -51,7 +51,7 @@ test("checker: the concurrency block names the file's own main branch and never 
   assert.deepEqual(yaml.load(master.fix).concurrency, { group: "${{ github.workflow }}-${{ github.ref == 'refs/heads/master' && github.run_id || github.ref }}", "cancel-in-progress": true });
   assert.match(master.why, /so deploys take turns/);
   assert.match(block("on: pull_request").why, /If your main branch is not called `main`, change the name\./);
-  assert.match(block("on:\n  push:\n    branches: [master]").fix, /github\.ref != 'refs\/heads\/master'/);
+  assert.doesNotMatch(block("on:\n  push:\n    branches: [master]").fix, /run_id|cancel-in-progress: true/);
 });
 
 test("checker: the page says the result is the example's when it cannot check a file", () => {
