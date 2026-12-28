@@ -56,15 +56,17 @@
     branches: [main]
   pull_request:</code></pre></li></ul>
 <h4>e2e.yml</h4>
-<ul><li><strong>NO-CANCEL</strong>: no concurrency block, superseded runs keep going<p>Fix:</p><pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre></li><li><strong>SPLIT-JOBS</strong>: 2 jobs, each billing its own rounded-up minute<p>Fix:</p><pre><code># fold short sequential jobs into steps of one job;
+<ul><li><strong>NO-CANCEL</strong>: no concurrency block, superseded runs keep going<p>Fix:</p><pre><code># use your default branch; each run on it gets its own group, so none is canceled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre></li><li><strong>SPLIT-JOBS</strong>: 2 jobs, each billing its own rounded-up minute<p>Fix:</p><pre><code># fold short sequential jobs into steps of one job;
 # each job bills its own rounded-up minute</code></pre></li></ul>
 <h4>ios-build.yml</h4>
 <ul><li><strong>MACOS</strong>: runs-on macos-14, billed at 10x hosted Linux<p>Fix:</p><pre><code># move this job to a self-hosted Mac runner:
-runs-on: [self-hosted, macOS]</code></pre></li><li><strong>NO-CANCEL</strong>: no concurrency block, superseded runs keep going<p>Fix:</p><pre><code>concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}</code></pre></li></ul>
+runs-on: [self-hosted, macOS]</code></pre></li><li><strong>NO-CANCEL</strong>: no concurrency block, superseded runs keep going<p>Fix:</p><pre><code># use your default branch; each run on it gets its own group, so none is canceled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref == 'refs/heads/main' &amp;&amp; github.run_id || github.ref }}
+  cancel-in-progress: true</code></pre></li></ul>
 <h3>What the report window cost</h3>
 <p>Window 2026-10-01 to 2026-10-30: 5844 minutes, gross $179.60, included-minutes discount $12.03, net $167.57. 1 non-Actions row was left out.</p>
 <p><strong>By runner</strong></p>
