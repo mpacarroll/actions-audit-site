@@ -74,7 +74,7 @@ jobs:
     if: needs.check.outputs.changed == 'true'
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: ./scripts/nightly.sh</code></pre>
 <p>If last night failed, tonight runs again, because only a passing run counts.</p>
 <h2>The 60 day rule will not save you</h2>
