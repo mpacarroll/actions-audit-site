@@ -92,7 +92,7 @@ jobs:
 <tbody><tr><td>Linux</td><td class="num">3</td><td class="num">18</td><td class="num">$0.006</td><td class="num">$0.108</td></tr><tr><td>Windows</td><td class="num">3</td><td class="num">18</td><td class="num">$0.010</td><td class="num">$0.180</td></tr><tr><td>macOS</td><td class="num">3</td><td class="num">18</td><td class="num">$0.062</td><td class="num">$1.116</td></tr><tr><td>Total</td><td class="num">9</td><td class="num">54</td><td class="num"></td><td class="num">$1.404</td></tr></tbody>
 </table></div>
 <ul><li><strong>Before:</strong> 300 pull request runs and 60 runs on <code>main</code> is 360 full runs, or $505.44 a month.</li><li><strong>After:</strong> 300 small runs at $0.036 is $10.80. The 60 full runs are $84.24. Together that is $95.04.</li><li><strong>Difference:</strong> $410.40 a month, before the usage your plan includes.</li></ul>
-<p>Most of that is <a href="/actions-audit-site/guides/macos-minutes/">macOS minutes</a>. A matrix with only Linux in it would save far less. Put your own minutes in the <a href="/actions-audit-site/calculator/">calculator</a>, or see how a matrix finding looks in the <a href="/actions-audit-site/sample/">sample report</a>.</p>
+<p>Most of that is <a href="/actions-audit-site/guides/macos-minutes/">macOS minutes</a>. A matrix with only Linux in it would save far less. Put your own minutes in the <a href="/actions-audit-site/calculator/">calculator</a>, or see how the <a href="/actions-audit-site/sample/">sample report</a> ranks findings by dollars.</p>
 
     <p class="small">Prices and settings were checked against GitHub's documentation in late 2026. GitHub changes them, so look at its <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">runner pricing page</a> before you do the sums.</p>
 
@@ -108,6 +108,7 @@ jobs:
     <div class="price-card">
       <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
       <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <p>The audit looks at patterns such as double runs, runs that do not cancel and hosted macOS. A close look at matrix entries is part of the <a href="/actions-audit-site/terms/">Deep Dive</a>, a free second review you can ask for if the audit finds nothing.</p>
       <div data-checkout="audit">
         <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
         <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
