@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions stopped near $1,000 with budget left | Actions Audit</title>
+  <meta name="description" content="Hosted jobs stopped at about $1,000 in a month, but your budget is higher and payments went through? What to check, what to send Support, and what to move.">
+  <link rel="canonical" href="https://mpacarroll.github.io/actions-audit-site/guides/stopped-near-1000/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Actions stopped near $1,000 with budget left">
+  <meta property="og:description" content="Hosted jobs stopped at about $1,000 in a month, but your budget is higher and payments went through? What to check, what to send Support, and what to move.">
+  <meta property="og:url" content="https://mpacarroll.github.io/actions-audit-site/guides/stopped-near-1000/">
+  <meta property="og:site_name" content="Actions Audit">
+  <meta property="og:image" content="https://mpacarroll.github.io/actions-audit-site/share/stopped-near-1000.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitHub Actions stopped near $1,000 with budget left. Check the budget, check the payments, write to Support, move the checks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Actions stopped near $1,000 with budget left">
+  <meta name="twitter:description" content="Hosted jobs stopped at about $1,000 in a month, but your budget is higher and payments went through? What to check, what to send Support, and what to move.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/actions-audit-site/share/stopped-near-1000.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Actions stopped near $1,000 with budget left","description":"Hosted jobs stopped at about $1,000 in a month, but your budget is higher and payments went through? What to check, what to send Support, and what to move.","datePublished":"2026-12-27","dateModified":"2026-12-30","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/actions-audit-site/guides/stopped-near-1000/","author":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"},"publisher":{"@type":"Organization","@id":"https://mpacarroll.github.io/actions-audit-site/#organization","name":"MC AI Studio LLC","url":"https://mpacarroll.github.io/actions-audit-site/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Actions Audit","item":"https://mpacarroll.github.io/actions-audit-site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mpacarroll.github.io/actions-audit-site/guides/"},{"@type":"ListItem","position":3,"name":"GitHub Actions stopped near $1,000 with budget left","item":"https://mpacarroll.github.io/actions-audit-site/guides/stopped-near-1000/"}]}</script>
+  <link rel="icon" href="/actions-audit-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/actions-audit-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/actions-audit-site/style.css">
+  <script src="/actions-audit-site/config.js" defer></script>
+  <script src="/actions-audit-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/actions-audit-site/">Actions Audit</a>
+      <nav aria-label="Main">
+        <a href="/actions-audit-site/#how">How it works</a>
+        <a href="/actions-audit-site/sample/">Sample report</a>
+        <a href="/actions-audit-site/tools/">Free tools</a>
+        <a href="/actions-audit-site/guides/">Guides</a>
+        <a href="/actions-audit-site/questions/">Questions</a>
+        <a class="nav-buy" href="/actions-audit-site/#price">Get the audit, $590</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap legal">
+    <p class="small"><a href="/actions-audit-site/guides/">Guides</a></p>
+    <h1>GitHub Actions stopped near $1,000 with budget left</h1>
+    <p class="lede">Your budget is not used up, your payments went through, and every GitHub-hosted job still refuses to start. Other teams report the same thing. Here is how to rule out the ordinary causes, what to send GitHub, and how to keep merging while you wait.</p>
+    <p><strong>We cannot lift a block, and our audit will not get your builds running.</strong> Only GitHub can change your account. The audit is for making next month's bill smaller.</p>
+
+    <h2 id="message">The message</h2>
+    <pre><code>The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing &amp; plans' section in your settings</code></pre>
+    <p>GitHub shows this for a failed payment and for a budget that ran out. Neither may be true for you.</p>
+
+    <h2 id="reports">What teams report</h2>
+    <p>On GitHub Community, teams on the Free, Team and Enterprise Cloud plans describe hosted jobs stopping when the month's Actions use passed about $1,000. Their budgets were higher, from $1,200 up, and their payments showed as successful. The longest threads are <a href="https://github.com/orgs/community/discussions/199036">this one from June</a>, <a href="https://github.com/orgs/community/discussions/206941">one from September</a> and <a href="https://github.com/orgs/community/discussions/213641">one from November</a>. New reports were still arriving in late December 2026.</p>
+    <ul>
+      <li><strong>GitHub has not said there is a $1,000 limit.</strong> We found none in its billing documentation, and no explanation from GitHub in those threads. Treat the number as a pattern in user reports.</li>
+      <li><strong>Raising the budget or replacing the card did not help</strong> the people who wrote that they had tried it.</li>
+      <li><strong>Self-hosted runners kept working</strong> for several of them in the same organization.</li>
+    </ul>
+
+    <h2 id="rule-out">First, rule out the ordinary causes</h2>
+    <p>You need to be an owner or a billing manager. These checks take a few minutes.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="How to tell the causes apart">
+      <table>
+        <thead><tr><th scope="col">Cause</th><th scope="col">What you would see</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A budget ran out</th><td>Under Budgets and alerts, a budget at its limit with <strong>Stop usage when budget limit is reached</strong> ticked</td><td>Raise that one. See <a href="/actions-audit-site/guides/minutes-used-up/#now">the steps</a></td></tr>
+          <tr><th scope="row">A budget you cannot see</th><td>Your organization belongs to an enterprise, and the budget is set there</td><td>Ask the enterprise owner to look at every budget that covers you</td></tr>
+          <tr><th scope="row">A payment failed</th><td>A past-due balance or a declined payment in Billing &amp; Licensing</td><td>Update the payment method. GitHub says unlocking can take up to 24 hours</td></tr>
+          <tr><th scope="row">A card check failed</th><td>No unpaid bill, but a recent change to a budget, a plan or a card</td><td>Save the payment details again, which starts a new check</td></tr>
+          <tr><th scope="row">No machine was free</th><td>A different message: the job was not acquired by a runner</td><td>Not billing. See <a href="/actions-audit-site/guides/runner-not-acquired/">that guide</a></td></tr>
+          <tr><th scope="row">The pattern above</th><td>None of these, and this month's Actions use is just past $1,000</td><td>Write to GitHub Support, below</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Look at every budget that covers Actions, not only the largest. Several can apply at once, and any one that has run out stops the jobs. After each change, start a new run before you try the next thing.</p>
+
+    <h2 id="ticket">What to put in the support ticket</h2>
+    <p>Open it at <a href="https://support.github.com">support.github.com</a>, from an owner's account, as a billing question. Some people in those threads waited more than a week for an answer, so put everything in the first message:</p>
+    <pre><code>Subject: Hosted Actions jobs refused, budget not reached, payments successful
+
+Organization or enterprise:
+Plan:
+First refused run (URL and time in UTC):
+Latest refused run (URL):
+Exact message on the run:
+Actions use this month, gross and billed:
+Every budget that covers Actions (amount, used, stop usage on or off):
+Last successful payment (date and amount):
+What we changed, and when:
+Do jobs on self-hosted runners start? yes / no / not tried
+
+Questions:
+1. Is there a billing lock or a usage threshold on this account?
+2. If so, what is it, and what do you need from us to raise it?
+3. Will it still apply after our usage resets on the first of the month?</code></pre>
+    <ul>
+      <li><strong>Attach screenshots</strong> of the budgets page and the payment history. Leave out card details, tokens and secrets.</li>
+      <li><strong>Add news to the same ticket.</strong> If you have an account manager at GitHub, send them the ticket number.</li>
+      <li><strong>Do not post account details in a public thread.</strong> A maintainer says the community forum cannot move a ticket along.</li>
+    </ul>
+
+    <h2 id="keep-merging">Keep merging: move only the jobs that block a merge</h2>
+    <p>You do not need to move everything. Move the checks a pull request must pass, and let the rest wait.</p>
+    <ol class="steps">
+      <li><strong>List the required checks.</strong> In the repository's Settings, look under Rules, then Rulesets, and under Branches. Those jobs are your list.</li>
+      <li><strong>Add a machine.</strong> In Settings, Actions, Runners, choose New self-hosted runner and follow the commands. When it asks for labels, add <code>merge-checks</code>. The machine needs the tools your job expects, such as Docker.</li>
+      <li><strong>Make the runner a setting,</strong> so you can go back without another commit:
+        <pre><code>jobs:
+  test:
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}</code></pre>
+        In Settings, Secrets and variables, Actions, open the Variables tab and create <code>CI_RUNNER</code> with the value <code>merge-checks</code>. Delete it to return to GitHub's runner.</li>
+      <li><strong>Keep the job's name.</strong> The required check is matched by name, so a renamed job leaves the pull request waiting.</li>
+      <li><strong>Turn the optional workflows off</strong> from the Actions tab until this is over. Do not skip a required job with <code>if:</code>. GitHub reports a skipped job as a success, so the pull request could merge untested.</li>
+    </ol>
+    <p>GitHub does not charge for minutes on your own runner. You pay for the machine: <a href="/actions-audit-site/guides/self-hosted-vs-hosted/">what each one costs</a>.</p>
+
+    <h3 id="security">Security limits, before the first job runs</h3>
+    <p>A runner on your machine executes whatever the workflow says, and unlike GitHub's it is not wiped after each job.</p>
+    <ul>
+      <li><strong>Private repositories only.</strong> On a public one, a stranger's pull request could run code on your machine. GitHub says self-hosted runners should almost never be used there.</li>
+      <li><strong>Private is not a guarantee.</strong> GitHub warns that anyone who can fork the repository and open a pull request can compromise the runner. In Settings, Actions, General, leave <strong>Run workflows from fork pull requests</strong> off.</li>
+      <li><strong>Use a machine with nothing else on it.</strong> No personal files, no SSH keys, no cloud credentials, and no route to production. Not somebody's laptop.</li>
+      <li><strong>Limit who can use it.</strong> Add it to the one repository. If it has to serve several, put it in a runner group and select them by name.</li>
+      <li><strong>Leave deployments off it.</strong> They hold your most valuable secrets, and they do not block a merge.</li>
+      <li><strong>Start clean if you keep it.</strong> The <code>--ephemeral</code> option takes one job and then removes the runner. It helps only if each new runner also starts on a fresh machine.</li>
+    </ul>
+
+    <h2 id="reset">Will the first of the month fix it?</h2>
+    <p>Do not plan on it. GitHub's usage period starts again at 00:00 UTC on the first. In <a href="https://github.com/orgs/community/discussions/199036">the June thread</a>, one person wrote that their use had reset by the time Support answered, 11 days later, and that they were locked again the next month. Start one small job on the first to find out, and keep the ticket open either way.</p>
+    <p>A second organization is not a way out. One team there wrote that its new ones were stopped too.</p>
+
+    <h2 id="under">Stay under it next month</h2>
+    <p>Even if nobody can tell you where the line is, you can see yourself coming up to it. At GitHub's list prices, $1,000 buys:</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="What $1,000 buys">
+      <table>
+        <thead><tr><th scope="col">Standard runner</th><th scope="col" class="num">Price a minute</th><th scope="col" class="num">Minutes for $1,000</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linux, 2 cores</th><td class="num">$0.006</td><td class="num">166,666</td></tr>
+          <tr><th scope="row">Windows, 2 cores</th><td class="num">$0.010</td><td class="num">100,000</td></tr>
+          <tr><th scope="row">macOS</th><td class="num">$0.062</td><td class="num">16,129</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="steps">
+      <li><strong>Set a warning on the first.</strong> Add an $800 Actions budget with alerts on and <strong>Stop usage</strong> off. GitHub emails you at 75%, 90% and 100%, which is $600, $720 and $800. A new budget counts only from the day you make it, so do it on the first.</li>
+      <li><strong>Check the pace on the 10th.</strong> Divide what you have used by 10 and multiply by the days in the month. $400 by January 10 is heading for $1,240.</li>
+      <li><strong>Find the expensive workflow.</strong> Open your usage report in the <a href="/actions-audit-site/tools/usage-reader/">free report reader</a>. It stays in your browser.</li>
+      <li><strong>Check that file.</strong> Paste it into the <a href="/actions-audit-site/tools/workflow-checker/">free workflow checker</a> and take the easy fixes first: <a href="/actions-audit-site/guides/double-runs/">double runs</a>, <a href="/actions-audit-site/guides/concurrency/">old runs that keep going</a>, and <a href="/actions-audit-site/guides/macos-minutes/">Mac jobs that do not need a Mac</a>.</li>
+      <li><strong>Plan the next three months</strong> in the <a href="/actions-audit-site/ci-budget-worksheet/">budget worksheet</a>. If it still comes out near $1,000, ask Support about a limit before you get there, and keep the runner from the steps above ready.</li>
+    </ol>
+
+    <h2 id="who">Should you buy the audit?</h2>
+    <p>Not to end a block, and not before you have tried the two free tools. It can make sense afterward, if one repository is most of the bill and nobody has time to work through it. On a $1,000 bill, $590 is earned back like this:</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Payback on a $1,000 bill">
+      <table>
+        <thead><tr><th scope="col">If the bill falls by</th><th scope="col" class="num">Saved a month</th><th scope="col" class="num">Months to earn back $590</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10%</th><td class="num">$100</td><td class="num">6</td></tr>
+          <tr><th scope="row">20%</th><td class="num">$200</td><td class="num">3</td></tr>
+          <tr><th scope="row">30%</th><td class="num">$300</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Those are examples, not a forecast. One audit covers one repository. If your cost is spread over ten, it will not pay back this way, so <a href="/actions-audit-site/for-agencies/">look for a shared pipeline</a> first.</p>
+
+    <h2 id="next">Read next</h2>
+    <ul>
+      <li><a href="/actions-audit-site/guides/bill-too-high/">GitHub Actions bill too high? Find the cause first</a></li>
+      <li><a href="/actions-audit-site/guides/minutes-used-up/">GitHub Actions minutes used up: what to do today</a></li>
+      <li><a href="/actions-audit-site/guides/spending-limit/">Set a GitHub Actions budget before the next bill</a></li>
+      <li><a href="/actions-audit-site/guides/self-hosted-vs-hosted/">Self-hosted vs GitHub-hosted runners: what each costs</a></li>
+    </ul>
+
+    <h2 id="help">Have it found for you</h2>
+    <div class="price-card">
+      <p class="price"><span class="amount">$590</span> <span class="unit">per audit, one repository</span></p>
+      <p>Send your workflow folder and your usage report. Within 5 business days you get a written report: what each workflow costs, what causes it, and the exact YAML change for each fix, ranked by estimated dollars saved.</p>
+      <div data-checkout="audit">
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/bJebJ1cgv2xB7G7cCm18c01">Buy the audit, $590</a></span> <a class="button button-quiet" href="/actions-audit-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/actions-audit-site/terms/">terms and refund policy</a>.</p>
+        <p class="small">After you pay, <a href="/actions-audit-site/send/">send your two files</a>.</p>
+      </div>
+      <p class="small">No account access and no login. Savings are estimates, not a guarantee. <a href="/actions-audit-site/#price">Price and refunds</a>. <a href="/actions-audit-site/questions/">Questions before you buy</a>.</p>
+    </div>
+
+    <h2 id="sources">Where the facts come from</h2>
+    <p class="small">We read these pages and the three threads linked above on December 30, 2026. The threads are what users wrote, and we have not checked their accounts. Settings and prices change, so look at the page before you act on a number.</p>
+    <ul class="small">
+      <li><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Actions billing</a></li>
+      <li><a href="https://docs.github.com/en/billing/how-tos/set-up-budgets">Setting up budgets</a></li>
+      <li><a href="https://docs.github.com/en/billing/concepts/billing-cycles">Billing cycles</a></li>
+      <li><a href="https://docs.github.com/en/billing/how-tos/troubleshooting/locked-account">Unlocking a locked account</a></li>
+      <li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Actions runner pricing</a></li>
+      <li><a href="https://docs.github.com/en/actions/how-tos/get-support">What to send GitHub Support about Actions</a></li>
+      <li><a href="https://docs.github.com/en/actions/reference/security/secure-use">Secure use, including self-hosted runners</a></li>
+      <li><a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners">Self-hosted runners reference</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Actions Audit is a service of MC AI Studio LLC. GitHub and GitHub Actions are trademarks of GitHub, Inc. This service is not affiliated with or endorsed by GitHub.</p>
+      <p><a href="/actions-audit-site/questions/">Questions</a> &middot; <a href="/actions-audit-site/terms/">Terms</a> &middot; <a href="/actions-audit-site/privacy/">Privacy</a></p>
+      <!-- CONTACT -->
+      <p>Contact: <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a></p>
+      <!-- /CONTACT -->
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
