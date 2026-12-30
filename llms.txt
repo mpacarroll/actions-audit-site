@@ -18,6 +18,7 @@ Sold by MC AI Studio LLC. Not affiliated with GitHub. The buyer sends two files,
 ## Tools and answers
 
 - [GitHub Actions cost calculator](https://mpacarroll.github.io/actions-audit-site/calculator/): Enter your minutes by runner type and see what GitHub Actions costs a month, at GitHub's published prices. Free, and nothing leaves your browser.
+- [CI budget worksheet for GitHub Actions](https://mpacarroll.github.io/actions-audit-site/ci-budget-worksheet/): A free spreadsheet that plans your GitHub Actions spending by workflow: this month, three months out, and what is left in the budget. Formulas included.
 - [GitHub Actions usage report reader](https://mpacarroll.github.io/actions-audit-site/tools/usage-reader/): Open your GitHub usage report in your browser and see what Actions costs by workflow, runner type, repository and day. Free, and nothing is uploaded.
 - [GitHub Actions cron schedule: next runs and cost](https://mpacarroll.github.io/actions-audit-site/tools/cron-cost/): Paste a cron line from a GitHub Actions workflow. See it in plain words, the next five runs, and what it costs a month. Nothing leaves your browser.
 - [GitHub Actions workflow checker](https://mpacarroll.github.io/actions-audit-site/tools/workflow-checker/): Paste a workflow file and get a list of what may be costing you money: double runs, macOS jobs, big matrices, missing caches. Free, and nothing is uploaded.
