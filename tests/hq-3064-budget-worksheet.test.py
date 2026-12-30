@@ -59,6 +59,12 @@ class Worksheet(unittest.TestCase):
         prices = {r[0]: r[1] for r in self.shown["Prices"].iter_rows(min_row=5, max_row=9, max_col=2, values_only=True)}
         self.assertEqual(prices, RATES)
 
+    def test_larger_runners_can_use_the_included_amount(self):
+        # GitHub's billing page: on Team and Enterprise Cloud their cost can draw from it.
+        note = " ".join(self.shown["Prices"][c].value for c in ("A18", "A19"))
+        self.assertIn("can use the included amount", note)
+        self.assertNotIn("never", note)
+
     def test_the_example_is_called_invented(self):
         self.assertIn("does not exist", self.shown["Example"]["A2"].value)
         self.assertIn("This team does not exist, and every number is invented", PAGE)

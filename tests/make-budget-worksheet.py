@@ -168,9 +168,10 @@ def prices_sheet(wb):
     for i, (name, amount) in enumerate(PLANS, 13):
         put(ws, f"A{i}", name).border = LINE
         put(ws, f"B{i}", amount, fmt=USD, right=True, fill=INPUT).border = LINE
-    put(ws, "A18", "Public repositories do not pay for standard runners. Larger runners cost more and never use the included amount.")
-    put(ws, "A19", "docs.github.com/en/billing/reference/actions-runner-pricing")
-    put(ws, "A20", "docs.github.com/en/billing/concepts/product-billing/github-actions")
+    put(ws, "A18", "Public repositories do not pay for standard runners, but do pay for larger ones, which need GitHub Team or Enterprise Cloud.")
+    put(ws, "A19", "In a private repository, a larger runner's cost can use the included amount.")
+    put(ws, "A20", "docs.github.com/en/billing/reference/actions-runner-pricing")
+    put(ws, "A21", "docs.github.com/en/billing/concepts/product-billing/github-actions")
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 1
     ws.sheet_properties.pageSetUpPr.fitToPage = True
 
